@@ -56,7 +56,7 @@ python3 script/validate_system.py --work-dir build/validation/my_acceptance
 - [实现说明](docs/IMPLEMENTATION.md)：运行模块、数据格式、修复过程和关键代码入口。
 - [100+4 研究报告](docs/RESEARCH_100_4.md)：宽条带、α 与编码约束的理论背景。
 - [WiseCode 的修复原理与 ARCS 的研究机会](docs/WISECODE_COMPARISON.md)（[PDF](dist/ARCS-WiseCode.pdf)）用架构图和单块故障示例讲解修复过程，分析优劣及七个候选对比指标。
-- [智能体调度的五种设计](docs/AGENT_DESIGN_PROPOSAL.md)（[PDF](dist/ARCS-Agent-Design.pdf)）用五个场景讨论智能体如何选择修复分工、可能改善什么，以及何时简单规则就够用。
+- [智能体调度的五种方案](docs/AGENT_DESIGN_PROPOSAL.md)（[PDF](dist/ARCS-Agent-Design.pdf)）对照五种调度决策，说明各自适用的模型、预期效果和主要风险。
 - [实验 001 完整报告](experiments/001_baseline/report.md)（[PDF](experiments/001_baseline/report.pdf)）：每块统一 32 MiB，8+4 至 36+4 的总修复时间基线。
 - [实验 002 完整报告](experiments/002_profile/report.md)（[PDF](experiments/002_profile/report.pdf)）：同一批修复的耗时分解与八组参数的堆叠条形图。
 - [实验 003 完整报告](experiments/003_decode_profile/report.md)（[PDF](experiments/003_decode_profile/report.pdf)）：检查库内微解码、索引树和重复矩阵准备的开销。
