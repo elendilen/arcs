@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "experiment": "001_baseline",
+  "status": "complete",
+  "time_definition": "coordinator request.timings_ms.end_to_end / 1000; excludes data generation, process startup and post-repair verification",
+  "valid_trials": 42,
+  "conditions": 14,
+  "repeats_per_condition": 3,
+  "selection_file": "../summary.json",
+  "selection_sha256": "3056931c133d4e268272e0ff1946f5caf21e98306b6de379fcdffb56b23155ce",
+  "historical_selection_experiment": "001_baseline_profile",
+  "attempts": 43,
+  "selected_outputs_have_recorded_byte_and_sha256_verification": true,
+  "note": "Analysis of existing verified repairs only; no new repair runs or phase attribution.",
+  "analyzer_sha256": "0df45c63ed187a0501a19c9e5920ec47973301f2d98247f83e650edcd0facb8f",
+  "figure": {
+    "files": [
+      "repair_time.png",
+      "repair_time.pdf"
+    ],
+    "chinese_font": true
+  }
+}

@@ -41,8 +41,36 @@ python3 script/run_local.py --k 36 --timeout 1800 --work-dir build/runs/quick36
 python3 script/validate_system.py --work-dir build/validation/my_acceptance
 ```
 
-## 代码与版本范围
+## 仓库内容
 
-仓库包含 ARCS 系统源码、随源码构建的依赖、配置示例、运行脚本和测试。运行生成的数据、个人配置、原参考工程、研究资料和实验记录保留在本地。原开发环境的研究资料入口为 `README.local.md`。
+`main` 保存系统代码、配置模板、测试、研究文档，以及实验 001 至 005 的方案、脚本、报告、图表和精简结果。构建产物、原始数据块、完整运行日志、本机配置和参考工程副本留在原开发环境。仅查看报告和图表无需下载原始数据。
 
-`source_manifest.json` 记录了源文件的来源及摘要。完整的 `script/check_sources.py` 来源核对需要原开发环境的参考归档，常规构建和测试可独立完成。
+历史报告中的归档路径保持原样。指向实验 001、002 的服务器环境记录、实验 005 的上游源码与控制器日志的链接仅在完整归档中可用。依赖逐节点日志的分析还需要原始记录。实验 005 使用 [HyperParaRC 的指定提交](https://github.com/ukulililixl/hyperpararc/tree/ab52bcbfba2448f7cefa9f184ebc83e8ee1c6d1c)，若需复现实验，应将该版本的源码放在 `experiments/005_hyperpararc/source/HyperParaRC/`。实验观测修改见 [observations.patch](experiments/005_hyperpararc/results/build/hyper/observations.patch)。
+
+## 阅读入口
+
+这里保留正式实验的全部报告和图表。实验 001 的 `results/pilot/` 是预试验，正式的 32 MiB 结果在 `results/block32_mib/`。
+
+- [技术总览](docs/TECHNICAL.md)：main idea、当前状态和重要变更。
+- [系统方案](docs/SYSTEM_PROPOSAL.md)：范围、修复流程、与 NCBlob 的关系及文件复用清单。
+- [实现说明](docs/IMPLEMENTATION.md)：运行模块、数据格式、修复过程和关键代码入口。
+- [100+4 研究报告](docs/RESEARCH_100_4.md)：宽条带、α 与编码约束的理论背景。
+- [WiseCode 的修复原理与 ARCS 的研究机会](docs/WISECODE_COMPARISON.md)（[PDF](dist/ARCS-WiseCode.pdf)）用架构图和单块故障示例讲解修复过程，分析优劣及七个候选对比指标。
+- [智能体调度设计审核稿](docs/AGENT_DESIGN_PROPOSAL.md)（[PDF](dist/ARCS-Agent-Design.pdf)）用一个 20+4 案例逐一讲解五种设计，说明如何区分调度改进与模型贡献。
+- [实验 001 完整报告](experiments/001_baseline/report.md)（[PDF](experiments/001_baseline/report.pdf)）：每块统一 32 MiB，8+4 至 36+4 的总修复时间基线。
+- [实验 002 完整报告](experiments/002_profile/report.md)（[PDF](experiments/002_profile/report.pdf)）：同一批修复的耗时分解与八组参数的堆叠条形图。
+- [实验 003 完整报告](experiments/003_decode_profile/report.md)（[PDF](experiments/003_decode_profile/report.pdf)）：检查库内微解码、索引树和重复矩阵准备的开销。
+- [实验 004 完整报告](experiments/004_parallel_scheduling/report.md)（[PDF](experiments/004_parallel_scheduling/report.pdf)）比较并行解码中的领取开销、分配策略和端到端收益。
+- [实验 005 完整报告](experiments/005_hyperpararc/report.md)（[PDF](experiments/005_hyperpararc/report.pdf)）测量 HyperParaRC 在线分配子块计算的时间，附[调度占比图](experiments/005_hyperpararc/results/analysis/figures/scheduling_share.png)和[耗时分解图](experiments/005_hyperpararc/results/analysis/figures/repair_seconds.png)。
+
+工作代码的来源和补丁见 `source_manifest.json`。完整运行 `script/check_sources.py` 需要原开发环境的参考归档。新实验统一放在 `experiments/<编号>/`。
+
+每份完整报告包含目的、设计、结果与结论，PDF 已嵌入中文字体和所有实验图片，下载单个 PDF 即可阅读。原方案与详细分析仍保留在各目录的 `PLAN.md`、`ANALYSIS.md`。修改 `report.md` 后，可运行以下命令重新导出 PDF，不会重新运行实验：
+
+```bash
+python3 experiments/export_reports.py 001_baseline 002_profile 003_decode_profile
+python3 experiments/004_parallel_scheduling/scripts/export_pdf.py
+python3 experiments/005_hyperpararc/scripts/export_pdf.py
+```
+
+导出依赖可安装在项目本地 `.deps/reporting/`，详见 [导出脚本](experiments/export_reports.py)。前三份报告的摘要见 `experiments/report_exports.json`，实验 004 和 005 的摘要见各自的 `results/report_export.json`。

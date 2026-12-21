@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-14",
+  "renderer": {
+    "weasyprint": "66.0",
+    "Markdown": "3.8.2",
+    "pypdf": "5.9.0",
+    "Pillow": "12.3.0"
+  },
+  "renderer_source": "f2c77c69c509900b93cbccf1b70db426f63d4cb2ea326af8ca51b15c92e0d0e6",
+  "script": "e923027f9c9d074dde32e23a115f3d395e7024f8f3c065be4bb0e444be064eb1",
+  "standalone_render": true,
+  "all_fonts_embedded": true,
+  "report": {
+    "experiment": "004_parallel_scheduling",
+    "title": "实验 004　并行解码中的调度瓶颈",
+    "markdown": "experiments/004_parallel_scheduling/report.md",
+    "markdown_sha256": "236e573ea1f22d975ad73ebb500973c29d9e63be54bce38a92dcdef783e425e7",
+    "pdf": "experiments/004_parallel_scheduling/report.pdf",
+    "pdf_sha256": "358ad4dfc0715b15f26e25a34fa4a953dd0ca042b9bbb4daa39520afce97d13e",
+    "pdf_bytes": 464346,
+    "pages": 4,
+    "source_images": 2,
+    "embedded_pdf_images": 2,
+    "image_draw_operations": 2,
+    "required_sections_text_verified": true,
+    "assets": [
+      {
+        "path": "experiments/004_parallel_scheduling/results/analysis/figures/decode_scaling.png",
+        "sha256": "f1d243ab7f78e2519e5d3e67a444822e9c012f870a61e5c5106cc36976b755ad"
+      },
+      {
+        "path": "experiments/004_parallel_scheduling/results/analysis/figures/repair_time.png",
+        "sha256": "92c614b28e7558871e7e506d0d6c6b674a49a9812496b72c2e3a9b62a332de13"
+      }
+    ]
+  }
+}

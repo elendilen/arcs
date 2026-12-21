@@ -1,0 +1,196 @@
+trial,module,symbol,samples,self_sample_pct
+k32_lost00_observed,/usr/lib/x86_64-linux-gnu/libc.so.6,[unresolved instruction],254,19.79734996102884
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",235,18.316445830085737
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,gf_w8_table_multiply_region,206,16.056118472330475
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,jerasure_invert_matrix,95,7.404520654715511
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,galois_single_multiply,73,5.689789555728761
+k32_lost00_observed,/usr/lib/x86_64-linux-gnu/libc.so.6,malloc@@GLIBC_2.2.5,36,2.8059236165237724
+k32_lost00_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::ptr::release()@@LIBRADOS_14.2.0,36,2.8059236165237724
+k32_lost00_observed,/usr/lib/x86_64-linux-gnu/libc.so.6,free@@GLIBC_2.2.5,31,2.416212003117693
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",30,2.338269680436477
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, ceph::buffer::v15_2_0::list> >*)",24,1.8706157443491815
+k32_lost00_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,"ceph::buffer::v15_2_0::ptr::ptr(ceph::buffer::v15_2_0::ptr const&, unsigned int, unsigned int)@@LIBRADOS_14.2.0",20,1.558846453624318
+k32_lost00_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,"ceph::buffer::v15_2_0::list::substr_of(ceph::buffer::v15_2_0::list const&, unsigned int, unsigned int)@@LIBRADOS_14.2.0",20,1.558846453624318
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"ec::ErasureCodeJerasure::decode_chunks(std::set<int, std::less<int>, std::allocator<int> > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >*)",19,1.4809041309431021
+k32_lost00_observed,/usr/lib/x86_64-linux-gnu/libc.so.6,munmap@@GLIBC_2.2.5,18,1.4029618082618862
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,gf_set_region_data,17,1.3250194855806703
+k32_lost00_observed,/usr/lib/x86_64-linux-gnu/libstdc++.so.6,"std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)@@GLIBCXX_3.4",17,1.3250194855806703
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::_Rb_tree_iterator<std::pair<int const, ceph::buffer::v15_2_0::list> > std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_emplace_hint_unique<std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<> >(std::_Rb_tree_const_iterator<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&) [clone .isra.0]",15,1.1691348402182384
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,jerasure_matrix_dotprod,15,1.1691348402182384
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,gf_w8_table_multiply,15,1.1691348402182384
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,[unresolved instruction],13,1.0132501948558068
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,gf_multby_one,9,0.7014809041309431
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<int const, ceph::buffer::v15_2_0::list> >, int const&)",8,0.6235385814497272
+k32_lost00_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,"ceph::buffer::v15_2_0::list::rebuild_aligned_size_and_memory(unsigned int, unsigned int, unsigned int)@@LIBRADOS_14.2.0",8,0.6235385814497272
+k32_lost00_observed,/usr/lib/x86_64-linux-gnu/libstdc++.so.6,operator delete(void*)@@GLIBCXX_3.4,7,0.5455962587685113
+k32_lost00_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::ptr::ptr(ceph::buffer::v15_2_0::ptr const&)@@LIBRADOS_14.2.0,6,0.4676539360872954
+k32_lost00_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::ptr_node::dispose_if_hypercombined(ceph::buffer::v15_2_0::ptr_node*)@@LIBRADOS_14.2.0,6,0.4676539360872954
+k32_lost00_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::ptr_node::cloner::operator()(ceph::buffer::v15_2_0::ptr_node const&)@@LIBRADOS_14.2.0,6,0.4676539360872954
+k32_lost00_observed,/usr/lib/x86_64-linux-gnu/libstdc++.so.6,[unresolved instruction],5,0.3897116134060795
+k32_lost00_observed,/usr/lib/x86_64-linux-gnu/libstdc++.so.6,operator new(unsigned long)@@GLIBCXX_3.4,5,0.3897116134060795
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,jerasure_matrix_decode,4,0.3117692907248636
+k32_lost00_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::ptr::c_str() const@@LIBRADOS_14.2.0,4,0.3117692907248636
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,__wrap_jerasure_matrix_decode,3,0.2338269680436477
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::pair<std::_Rb_tree_iterator<int>, bool> std::_Rb_tree<int, int, std::_Identity<int>, std::less<int>, std::allocator<int> >::_M_insert_unique<int const&>(int const&)",3,0.2338269680436477
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"ec::ErasureCodeClay::get_plane_vector(int, int*) const",3,0.2338269680436477
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,galois_w08_region_multiply,3,0.2338269680436477
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,galois_w32_region_xor,3,0.2338269680436477
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,jerasure_erasures_to_erased,3,0.2338269680436477
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,ec::EcAssert(bool),2,0.1558846453624318
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,jerasure_make_decoding_matrix,2,0.1558846453624318
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::_Rb_tree<int, std::pair<int const, int>, std::_Select1st<std::pair<int const, int> >, std::less<int>, std::allocator<std::pair<int const, int> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, int> >*) [clone .isra.0]",1,0.0779423226812159
+k32_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::operator[](int const&)",1,0.0779423226812159
+k32_lost00_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::ptr::c_str()@@LIBRADOS_14.2.0,1,0.0779423226812159
+k32_lost00_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::list::c_str()@@LIBRADOS_14.2.0,1,0.0779423226812159
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",1139,23.244897959183675
+k36_lost00_observed,/usr/lib/x86_64-linux-gnu/libc.so.6,[unresolved instruction],644,13.142857142857142
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,galois_single_multiply,489,9.979591836734693
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,jerasure_invert_matrix,484,9.877551020408163
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,gf_w8_table_multiply_region,281,5.73469387755102
+k36_lost00_observed,/usr/lib/x86_64-linux-gnu/libc.so.6,malloc@@GLIBC_2.2.5,221,4.510204081632653
+k36_lost00_observed,/usr/lib/x86_64-linux-gnu/libc.so.6,free@@GLIBC_2.2.5,167,3.4081632653061225
+k36_lost00_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::ptr::release()@@LIBRADOS_14.2.0,124,2.5306122448979593
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",102,2.0816326530612246
+k36_lost00_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,"ceph::buffer::v15_2_0::list::substr_of(ceph::buffer::v15_2_0::list const&, unsigned int, unsigned int)@@LIBRADOS_14.2.0",96,1.9591836734693877
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, ceph::buffer::v15_2_0::list> >*)",95,1.9387755102040816
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,gf_w8_table_multiply,90,1.836734693877551
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"ec::ErasureCodeJerasure::decode_chunks(std::set<int, std::less<int>, std::allocator<int> > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >*)",84,1.7142857142857142
+k36_lost00_observed,/usr/lib/x86_64-linux-gnu/libstdc++.so.6,"std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)@@GLIBCXX_3.4",83,1.6938775510204083
+k36_lost00_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,"ceph::buffer::v15_2_0::ptr::ptr(ceph::buffer::v15_2_0::ptr const&, unsigned int, unsigned int)@@LIBRADOS_14.2.0",82,1.6734693877551021
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,[unresolved instruction],81,1.653061224489796
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,jerasure_matrix_dotprod,66,1.346938775510204
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::_Rb_tree_iterator<std::pair<int const, ceph::buffer::v15_2_0::list> > std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_emplace_hint_unique<std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<> >(std::_Rb_tree_const_iterator<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&) [clone .isra.0]",61,1.2448979591836735
+k36_lost00_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::ptr::ptr(ceph::buffer::v15_2_0::ptr const&)@@LIBRADOS_14.2.0,52,1.0612244897959184
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,gf_set_region_data,47,0.9591836734693877
+k36_lost00_observed,/usr/lib/x86_64-linux-gnu/libstdc++.so.6,operator new(unsigned long)@@GLIBCXX_3.4,30,0.6122448979591837
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,gf_multby_one,29,0.5918367346938775
+k36_lost00_observed,/usr/lib/x86_64-linux-gnu/libstdc++.so.6,[unresolved instruction],27,0.5510204081632653
+k36_lost00_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::ptr::c_str()@@LIBRADOS_14.2.0,27,0.5510204081632653
+k36_lost00_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,"ceph::buffer::v15_2_0::list::rebuild_aligned_size_and_memory(unsigned int, unsigned int, unsigned int)@@LIBRADOS_14.2.0",25,0.5102040816326531
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<int const, ceph::buffer::v15_2_0::list> >, int const&)",22,0.4489795918367347
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,jerasure_matrix_decode,22,0.4489795918367347
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,jerasure_erasures_to_erased,21,0.42857142857142855
+k36_lost00_observed,/usr/lib/x86_64-linux-gnu/libstdc++.so.6,operator delete(void*)@@GLIBCXX_3.4,21,0.42857142857142855
+k36_lost00_observed,/usr/lib/x86_64-linux-gnu/libc.so.6,munmap@@GLIBC_2.2.5,19,0.3877551020408163
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,galois_w08_region_multiply,18,0.3673469387755102
+k36_lost00_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::ptr_node::cloner::operator()(ceph::buffer::v15_2_0::ptr_node const&)@@LIBRADOS_14.2.0,17,0.3469387755102041
+k36_lost00_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::ptr::c_str() const@@LIBRADOS_14.2.0,16,0.32653061224489793
+k36_lost00_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::ptr_node::dispose_if_hypercombined(ceph::buffer::v15_2_0::ptr_node*)@@LIBRADOS_14.2.0,16,0.32653061224489793
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"ec::ErasureCodeClay::get_plane_vector(int, int*) const",15,0.30612244897959184
+k36_lost00_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::list::c_str()@@LIBRADOS_14.2.0,14,0.2857142857142857
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::pair<std::_Rb_tree_iterator<int>, bool> std::_Rb_tree<int, int, std::_Identity<int>, std::less<int>, std::allocator<int> >::_M_insert_unique<int const&>(int const&)",13,0.2653061224489796
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"ec::ErasureCodeJerasureReedSolomonVandermonde::jerasure_decode(int*, char**, char**, int)",12,0.24489795918367346
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,galois_w32_region_xor,8,0.16326530612244897
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::_Rb_tree<int, int, std::_Identity<int>, std::less<int>, std::allocator<int> >::_M_erase(std::_Rb_tree_node<int>*)",6,0.12244897959183673
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,gf_w32_split_8_32_lazy_multiply_region,6,0.12244897959183673
+k36_lost00_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,[unresolved instruction],6,0.12244897959183673
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,__wrap_jerasure_matrix_decode,5,0.10204081632653061
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::operator[](int const&)",4,0.08163265306122448
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,jerasure_make_decoding_matrix,4,0.08163265306122448
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,ec::EcAssert(bool),2,0.04081632653061224
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,gf_w8_table_divide,2,0.04081632653061224
+k36_lost00_observed,/usr/lib/x86_64-linux-gnu/libstdc++.so.6,std::_Rb_tree_decrement(std::_Rb_tree_node_base*)@@GLIBCXX_3.4,2,0.04081632653061224
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::_Rb_tree<int, std::pair<int const, int>, std::_Select1st<std::pair<int const, int> >, std::less<int>, std::allocator<std::pair<int const, int> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, int> >*) [clone .isra.0]",1,0.02040816326530612
+k36_lost00_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,galois_single_divide,1,0.02040816326530612
+k36_lost00_observed,/usr/lib/x86_64-linux-gnu/libstdc++.so.6,std::_Rb_tree_increment(std::_Rb_tree_node_base const*)@@GLIBCXX_3.4,1,0.02040816326530612
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",1142,24.082665541965415
+k36_lost00_split,/usr/lib/x86_64-linux-gnu/libc.so.6,[unresolved instruction],637,13.43315056938001
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,jerasure_invert_matrix,458,9.658371994938845
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,galois_single_multiply,411,8.667229017292282
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,gf_w8_table_multiply_region,263,5.546183045128638
+k36_lost00_split,/usr/lib/x86_64-linux-gnu/libc.so.6,malloc@@GLIBC_2.2.5,203,4.280894137494728
+k36_lost00_split,/usr/lib/x86_64-linux-gnu/libc.so.6,free@@GLIBC_2.2.5,153,3.22648671446647
+k36_lost00_split,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::ptr::release()@@LIBRADOS_14.2.0,126,2.6571067060312106
+k36_lost00_split,/usr/lib/x86_64-linux-gnu/libstdc++.so.6,"std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)@@GLIBCXX_3.4",115,2.4251370729649935
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",106,2.235343736819907
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, ceph::buffer::v15_2_0::list> >*)",101,2.1299029945170815
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"ec::ErasureCodeJerasure::decode_chunks(std::set<int, std::less<int>, std::allocator<int> > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >*)",99,2.087726697595951
+k36_lost00_split,/usr/lib/x86_64-linux-gnu/librados.so.2,"ceph::buffer::v15_2_0::ptr::ptr(ceph::buffer::v15_2_0::ptr const&, unsigned int, unsigned int)@@LIBRADOS_14.2.0",99,2.087726697595951
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,gf_w8_table_multiply,82,1.7292281737663433
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,[unresolved instruction],79,1.6659637283846478
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::_Rb_tree_iterator<std::pair<int const, ceph::buffer::v15_2_0::list> > std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_emplace_hint_unique<std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<> >(std::_Rb_tree_const_iterator<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&) [clone .isra.0]",65,1.3707296499367356
+k36_lost00_split,/usr/lib/x86_64-linux-gnu/librados.so.2,"ceph::buffer::v15_2_0::list::substr_of(ceph::buffer::v15_2_0::list const&, unsigned int, unsigned int)@@LIBRADOS_14.2.0",65,1.3707296499367356
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,jerasure_matrix_dotprod,62,1.3074652045550401
+k36_lost00_split,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::ptr::ptr(ceph::buffer::v15_2_0::ptr const&)@@LIBRADOS_14.2.0,43,0.906790383804302
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,gf_set_region_data,35,0.7380851961197806
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,gf_multby_one,30,0.6326444538169549
+k36_lost00_split,/usr/lib/x86_64-linux-gnu/libstdc++.so.6,operator new(unsigned long)@@GLIBCXX_3.4,29,0.6115563053563897
+k36_lost00_split,/usr/lib/x86_64-linux-gnu/librados.so.2,"ceph::buffer::v15_2_0::list::rebuild_aligned_size_and_memory(unsigned int, unsigned int, unsigned int)@@LIBRADOS_14.2.0",28,0.5904681568958245
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<int const, ceph::buffer::v15_2_0::list> >, int const&)",26,0.5482918599746942
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,galois_w08_region_multiply,20,0.42176296921130324
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,jerasure_matrix_decode,20,0.42176296921130324
+k36_lost00_split,/usr/lib/x86_64-linux-gnu/libc.so.6,munmap@@GLIBC_2.2.5,20,0.42176296921130324
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,__wrap_jerasure_matrix_decode,18,0.3795866722901729
+k36_lost00_split,/usr/lib/x86_64-linux-gnu/libstdc++.so.6,[unresolved instruction],18,0.3795866722901729
+k36_lost00_split,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::ptr::c_str()@@LIBRADOS_14.2.0,18,0.3795866722901729
+k36_lost00_split,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::ptr_node::cloner::operator()(ceph::buffer::v15_2_0::ptr_node const&)@@LIBRADOS_14.2.0,17,0.3584985238296078
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"ec::ErasureCodeClay::get_plane_vector(int, int*) const",16,0.3374103753690426
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,jerasure_erasures_to_erased,15,0.31632222690847744
+k36_lost00_split,/usr/lib/x86_64-linux-gnu/libstdc++.so.6,operator delete(void*)@@GLIBCXX_3.4,15,0.31632222690847744
+k36_lost00_split,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::ptr_node::dispose_if_hypercombined(ceph::buffer::v15_2_0::ptr_node*)@@LIBRADOS_14.2.0,13,0.2741459299873471
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::pair<std::_Rb_tree_iterator<int>, bool> std::_Rb_tree<int, int, std::_Identity<int>, std::less<int>, std::allocator<int> >::_M_insert_unique<int const&>(int const&)",12,0.25305778152678193
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,ec::EcAssert(bool),12,0.25305778152678193
+k36_lost00_split,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::ptr::c_str() const@@LIBRADOS_14.2.0,12,0.25305778152678193
+k36_lost00_split,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::list::c_str()@@LIBRADOS_14.2.0,12,0.25305778152678193
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,galois_w32_region_xor,10,0.21088148460565162
+k36_lost00_split,/usr/lib/x86_64-linux-gnu/librados.so.2,[unresolved instruction],7,0.14761703922395614
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::operator[](int const&)",6,0.12652889076339097
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,jerasure_make_decoding_matrix,6,0.12652889076339097
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::_Rb_tree<int, int, std::_Identity<int>, std::less<int>, std::allocator<int> >::_M_erase(std::_Rb_tree_node<int>*)",4,0.08435259384226065
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,gf_w32_split_8_32_lazy_multiply_region,4,0.08435259384226065
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,gf_w8_table_divide,3,0.06326444538169548
+k36_lost00_split,/usr/lib/x86_64-linux-gnu/libstdc++.so.6,std::_Rb_tree_increment(std::_Rb_tree_node_base const*)@@GLIBCXX_3.4,3,0.06326444538169548
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::_Rb_tree<int, std::pair<int const, int>, std::_Select1st<std::pair<int const, int> >, std::less<int>, std::allocator<std::pair<int const, int> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, int> >*) [clone .isra.0]",1,0.021088148460565163
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"ec::ErasureCodeJerasureReedSolomonVandermonde::jerasure_decode(int*, char**, char**, int)",1,0.021088148460565163
+k36_lost00_split,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,galois_region_xor,1,0.021088148460565163
+k36_lost00_split,/usr/lib/x86_64-linux-gnu/libstdc++.so.6,std::_Rb_tree_decrement(std::_Rb_tree_node_base*)@@GLIBCXX_3.4,1,0.021088148460565163
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",1102,29.44949225013362
+k36_lost39_observed,/usr/lib/x86_64-linux-gnu/libc.so.6,[unresolved instruction],612,16.354890432923572
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,gf_w8_table_multiply_region,241,6.440406199893105
+k36_lost39_observed,/usr/lib/x86_64-linux-gnu/libc.so.6,malloc@@GLIBC_2.2.5,207,5.531801175841796
+k36_lost39_observed,/usr/lib/x86_64-linux-gnu/libc.so.6,free@@GLIBC_2.2.5,165,4.409406734366649
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",131,3.5008017103153395
+k36_lost39_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::ptr::release()@@LIBRADOS_14.2.0,125,3.3404596472474615
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, ceph::buffer::v15_2_0::list> >*)",105,2.8059861036878675
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"ec::ErasureCodeJerasure::decode_chunks(std::set<int, std::less<int>, std::allocator<int> > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >*)",98,2.6189203634420095
+k36_lost39_observed,/usr/lib/x86_64-linux-gnu/libstdc++.so.6,"std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)@@GLIBCXX_3.4",97,2.59219668626403
+k36_lost39_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,"ceph::buffer::v15_2_0::ptr::ptr(ceph::buffer::v15_2_0::ptr const&, unsigned int, unsigned int)@@LIBRADOS_14.2.0",87,2.324959914484233
+k36_lost39_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,"ceph::buffer::v15_2_0::list::substr_of(ceph::buffer::v15_2_0::list const&, unsigned int, unsigned int)@@LIBRADOS_14.2.0",83,2.2180652057723145
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,[unresolved instruction],78,2.084446819882416
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::_Rb_tree_iterator<std::pair<int const, ceph::buffer::v15_2_0::list> > std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_emplace_hint_unique<std::piecewise_construct_t const&, std::tuple<int const&>, std::tuple<> >(std::_Rb_tree_const_iterator<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::piecewise_construct_t const&, std::tuple<int const&>&&, std::tuple<>&&) [clone .isra.0]",66,1.7637626937466595
+k36_lost39_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::ptr::ptr(ceph::buffer::v15_2_0::ptr const&)@@LIBRADOS_14.2.0,44,1.1758417958311063
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,jerasure_matrix_dotprod,43,1.1491181186531267
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,gf_set_region_data,43,1.1491181186531267
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,gf_multby_one,34,0.9086050240513095
+k36_lost39_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::ptr::c_str()@@LIBRADOS_14.2.0,32,0.8551576696953501
+k36_lost39_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,"ceph::buffer::v15_2_0::list::rebuild_aligned_size_and_memory(unsigned int, unsigned int, unsigned int)@@LIBRADOS_14.2.0",31,0.8284339925173704
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<int const, ceph::buffer::v15_2_0::list> >, int const&)",29,0.774986638161411
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,jerasure_matrix_decode,24,0.6413682522715125
+k36_lost39_observed,/usr/lib/x86_64-linux-gnu/libstdc++.so.6,operator new(unsigned long)@@GLIBCXX_3.4,21,0.5611972207375735
+k36_lost39_observed,/usr/lib/x86_64-linux-gnu/libstdc++.so.6,[unresolved instruction],20,0.5344735435595938
+k36_lost39_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::ptr::c_str() const@@LIBRADOS_14.2.0,20,0.5344735435595938
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,jerasure_erasures_to_erased,19,0.5077498663816141
+k36_lost39_observed,/usr/lib/x86_64-linux-gnu/libc.so.6,munmap@@GLIBC_2.2.5,19,0.5077498663816141
+k36_lost39_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::ptr_node::cloner::operator()(ceph::buffer::v15_2_0::ptr_node const&)@@LIBRADOS_14.2.0,19,0.5077498663816141
+k36_lost39_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::list::c_str()@@LIBRADOS_14.2.0,18,0.48102618920363444
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"ec::ErasureCodeClay::get_plane_vector(int, int*) const",15,0.40085515766969537
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::operator[](int const&)",13,0.347407803313736
+k36_lost39_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,ceph::buffer::v15_2_0::ptr_node::dispose_if_hypercombined(ceph::buffer::v15_2_0::ptr_node*)@@LIBRADOS_14.2.0,13,0.347407803313736
+k36_lost39_observed,/usr/lib/x86_64-linux-gnu/libstdc++.so.6,operator delete(void*)@@GLIBCXX_3.4,12,0.32068412613575625
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::pair<std::_Rb_tree_iterator<int>, bool> std::_Rb_tree<int, int, std::_Identity<int>, std::less<int>, std::allocator<int> >::_M_insert_unique<int const&>(int const&)",11,0.29396044895777657
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,galois_w08_region_multiply,11,0.29396044895777657
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,galois_w32_region_xor,11,0.29396044895777657
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,__wrap_jerasure_matrix_decode,9,0.24051309460181722
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,ec::EcAssert(bool),9,0.24051309460181722
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,gf_w32_split_8_32_lazy_multiply_region,5,0.13361838588989844
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"ec::ErasureCodeJerasureReedSolomonVandermonde::jerasure_decode(int*, char**, char**, int)",4,0.10689470871191876
+k36_lost39_observed,/usr/lib/x86_64-linux-gnu/librados.so.2,[unresolved instruction],4,0.10689470871191876
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::_Rb_tree<int, int, std::_Identity<int>, std::less<int>, std::allocator<int> >::_M_erase(std::_Rb_tree_node<int>*)",2,0.05344735435595938
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,"std::_Rb_tree<int, std::pair<int const, int>, std::_Select1st<std::pair<int const, int> >, std::less<int>, std::allocator<std::pair<int const, int> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, int> >*) [clone .isra.0]",2,0.05344735435595938
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,gf_w8_table_multiply,2,0.05344735435595938
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,galois_single_multiply,1,0.02672367717797969
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,galois_region_xor,1,0.02672367717797969
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,jerasure_invert_matrix,1,0.02672367717797969
+k36_lost39_observed,/home/gc/projects/arcs/experiments/003_decode_profile/diagnose,jerasure_make_decoding_matrix,1,0.02672367717797969
+k36_lost39_observed,/usr/lib/x86_64-linux-gnu/libstdc++.so.6,std::_Rb_tree_increment(std::_Rb_tree_node_base const*)@@GLIBCXX_3.4,1,0.02672367717797969
+k36_lost39_observed,/usr/lib/x86_64-linux-gnu/libstdc++.so.6,std::_Rb_tree_decrement(std::_Rb_tree_node_base*)@@GLIBCXX_3.4,1,0.02672367717797969

@@ -1,0 +1,60 @@
+{
+  "method": "disjoint self-instruction sample subsets; map categories use inline frames from byte-identical Clay text; allocator/GF/buffer groups use resolved function names; no call-chain attribution",
+  "categories": {
+    "plane_index_tree": "平面索引树查找",
+    "other_clay_trees": "Clay 内其他树容器",
+    "malloc_free": "内存申请／释放函数自身",
+    "ceph_buffer": "Ceph 缓冲区函数自身",
+    "inverse_function": "矩阵求逆函数自身",
+    "gf_functions": "有限域函数自身",
+    "unresolved": "未定位指令"
+  },
+  "reports": [
+    {
+      "trial": "k36_lost00_observed",
+      "total_samples": 4900,
+      "counts": {
+        "plane_index_tree": 753,
+        "other_clay_trees": 488,
+        "malloc_free": 388,
+        "ceph_buffer": 469,
+        "inverse_function": 484,
+        "gf_functions": 971,
+        "unresolved": 758
+      },
+      "pct": {
+        "plane_index_tree": 15.36734693877551,
+        "other_clay_trees": 9.959183673469388,
+        "malloc_free": 7.918367346938775,
+        "ceph_buffer": 9.571428571428571,
+        "inverse_function": 9.877551020408163,
+        "gf_functions": 19.816326530612244,
+        "unresolved": 15.46938775510204
+      },
+      "not_shown_samples": 589
+    },
+    {
+      "trial": "k36_lost39_observed",
+      "total_samples": 3742,
+      "counts": {
+        "plane_index_tree": 731,
+        "other_clay_trees": 502,
+        "malloc_free": 372,
+        "ceph_buffer": 472,
+        "inverse_function": 1,
+        "gf_functions": 349,
+        "unresolved": 714
+      },
+      "pct": {
+        "plane_index_tree": 19.535008017103152,
+        "other_clay_trees": 13.415285943345804,
+        "malloc_free": 9.941207910208444,
+        "ceph_buffer": 12.613575628006414,
+        "inverse_function": 0.02672367717797969,
+        "gf_functions": 9.326563335114912,
+        "unresolved": 19.0807055050775
+      },
+      "not_shown_samples": 601
+    }
+  ]
+}

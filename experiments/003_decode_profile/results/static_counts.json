@@ -1,0 +1,35 @@
+{
+  "scope": "single failure; d=n-1; m=q=4; nu=0; source control-flow counts, not measured allocator events",
+  "configurations": [
+    {
+      "k": 32,
+      "m": 4,
+      "block_bytes": 33554432,
+      "alpha": 262144,
+      "subchunk_bytes": 128,
+      "repair_planes": 65536,
+      "pft_calls_expected_and_observed": 1769472,
+      "mds_calls_expected_and_observed": 65536,
+      "micro_decodes": 1835008,
+      "temporary_map_nodes_static": 15073280,
+      "temporary_vector_constructions_static": 5505024,
+      "plane_index_map_accesses_static": 7536640,
+      "u_buf_bytes_static": 1207959552
+    },
+    {
+      "k": 36,
+      "m": 4,
+      "block_bytes": 33554432,
+      "alpha": 1048576,
+      "subchunk_bytes": 32,
+      "repair_planes": 262144,
+      "pft_calls_expected_and_observed": 7864320,
+      "mds_calls_expected_and_observed": 262144,
+      "micro_decodes": 8126464,
+      "temporary_map_nodes_static": 67108864,
+      "temporary_vector_constructions_static": 24379392,
+      "plane_index_map_accesses_static": 33816576,
+      "u_buf_bytes_static": 1342177280
+    }
+  ]
+}

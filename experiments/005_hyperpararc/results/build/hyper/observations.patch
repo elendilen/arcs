@@ -1,0 +1,361 @@
+--- upstream/src/ParaCoordinator.cc
++++ experiment/src/ParaCoordinator.cc
+@@ -1,3 +1,4 @@
++#include "plan_cache.hh"
+ //#include "common/CmdDistributor.hh"
+ #include "common/Config.hh"
+ #include "common/Coordinator.hh"
+@@ -27,12 +28,30 @@
+     string scenario = string(argv[3]);
+     string configpath = "conf/sysSetting.xml";
+     Config* conf = new Config(configpath);
+-    GlobalData::getInstance()->testModel = PARALLEL_TUNING;
++
++    const char* mode = std::getenv("ARCS_MODE");
++    if (mode && std::string(mode) == "OFFLINE")
++        GlobalData::getInstance()->testModel = OFFLINE;
++    else if (!mode || std::string(mode) == "PARALLEL_TUNING")
++        GlobalData::getInstance()->testModel = PARALLEL_TUNING;
++    else
++        throw std::runtime_error("Invalid ARCS_MODE");
++    if (!std::getenv("ARCS_REPLAY_PLAN")) {
++        arcs_trace::mark(arcs_trace::model, GlobalData::getInstance()->testModel);
++        std::cout << "ARCS_MODE=" << (mode ? mode : "PARALLEL_TUNING") << std::endl;
++    }
++    
+     int ecn = conf->_ecn;
+     int eck = conf->_eck;
+     int ecw = conf->_ecw;
+     
++    if (const char* cached = std::getenv("ARCS_REPLAY_PLAN")) {
++        arcs_cache::replay(cached, conf->_coorIp);
++        delete conf;
++        return 0;
++    }
+     StripeStore* ss = new StripeStore(conf); 
++    arcs_trace::mark(arcs_trace::request);
+     Coordinator* coor = new Coordinator(conf, ss);
+     coor->initRepair(method, scenario, failnodeid);
+     struct timeval time1, time2, time3, time4, time5;
+--- upstream/src/common/Worker.cc
++++ experiment/src/common/Worker.cc
+@@ -512,6 +512,8 @@
+ }
+ 
+ void Worker::readRealBlock(int batchid, int stripeid, Task* task) {
++    arcs_trace::event(arcs_trace::thread_start, 0);
++    arcs_trace::Scope setup(arcs_trace::setup);
+     LOG << "[DEBUG] " << DEBUGKEY << task->dumpStr() << endl;
+     struct timeval time1, time2, time3;
+     gettimeofday(&time1, NULL);
+@@ -575,6 +577,7 @@
+     }
+     
+     int fd = open(fullpath.c_str(), O_RDONLY);
++    setup.finish();
+     int readLen = 0, readl = 0;
+ 
+     for (int i=0; i<pktnum; i++) {
+@@ -616,7 +619,7 @@
+             readLen = 0;
+             DataPacket* curpkt = new DataPacket(subpktbytes);
+             while (readLen < subpktbytes) {
+-                if ((readl = pread(fd,
++                if ((readl = arcs_trace::read_fragment(fd,
+                                 curpkt->getData() + readLen,
+                                 subpktbytes - readLen,
+                                 start)) < 0) {
+@@ -698,6 +701,8 @@
+ }
+ 
+ void Worker::sendOneByOne(int batchid, int stripeid, Task* task) {
++    arcs_trace::event(arcs_trace::thread_start, 0);
++    arcs_trace::Scope setup(arcs_trace::setup);
+     string key = "[Thread  " + to_string(pthread_self()) + " " + to_string(batchid) + ":" + to_string(stripeid) +"] ";
+     struct timeval time1, time2, time3;
+     gettimeofday(&time1, NULL);
+@@ -773,6 +778,7 @@
+     int subpktbytes = pktbytes / ecw;
+     int pktnum = blkbytes / pktbytes;
+ 
++    setup.finish();
+     // 4. send
+     redisReply* rReply;
+     int count = 0, replyid=0;
+@@ -791,7 +797,13 @@
+             LOG << key<<  " Before RPUSH  dagidx = " << dagidx  << endl;
+             for (auto sendto: sendtos) {
+                 redisContext* writeCtx = redisCtxMap[sendto];          
+-                redisAppendCommand(writeCtx, "RPUSH %s %b", key.c_str(), raw, rawlen); count++; replylist.push(sendto);
++                redisAppendCommand(writeCtx, "RPUSH %s %b", key.c_str(), raw, rawlen);
++                if (arcs_trace::detailed()) {
++                    unsigned int ip = sendto < _conf->_agentsIPs.size()
++                        ? _conf->_agentsIPs[sendto] : _conf->_repairIPs[sendto - _conf->_agentsIPs.size()];
++                    arcs_trace::event(arcs_trace::send_packet, 0, arcs_trace::packet_key(ip, dagidx), len);
++                }
++                count++; replylist.push(sendto);
+             }
+             LOG << key<<  " After RPUSH  dagidx = " << dagidx  << endl;
+             delete curslice;
+@@ -799,7 +811,7 @@
+                 int replynodeid = replylist.pop();
+                 redisContext* writeCtx = redisCtxMap[replynodeid];
+                 LOG << key << " Send Get Reply process: " << replyid << endl;
+-                redisGetReply(writeCtx, (void**)&rReply); replyid++;
++                { arcs_trace::Scope io(arcs_trace::send_io); redisGetReply(writeCtx, (void**)&rReply); } replyid++;
+                 if(rReply != NULL){
+                     freeReplyObject(rReply);
+                 }else{
+@@ -814,7 +826,7 @@
+         int replynodeid = replylist.pop();
+         redisContext* writeCtx = redisCtxMap[replynodeid];
+         // LOG << key << " Send Get Reply process: "  << i << "/" << count << endl;
+-        redisGetReply(writeCtx, (void**)&rReply); replyid++;
++        { arcs_trace::Scope io(arcs_trace::send_io); redisGetReply(writeCtx, (void**)&rReply); } replyid++;
+ 
+         if(rReply != NULL){
+             freeReplyObject(rReply);
+@@ -1150,6 +1162,8 @@
+ }
+ 
+ void Worker::recvList(int batchid, int stripeid, vector<int> dagidx_list) {
++    arcs_trace::event(arcs_trace::thread_start, 0);
++    arcs_trace::Scope setup(arcs_trace::setup);
+ 
+     struct timeval time1, time2, time3;
+     gettimeofday(&time1, NULL);
+@@ -1189,6 +1203,7 @@
+     int subpktbytes = pktbytes / ecw;
+     int pktnum = blkbytes / pktbytes;
+ 
++    setup.finish();
+     // 3. recv
+     int count=0;
+     int replyid=0;
+@@ -1205,7 +1220,11 @@
+     for (int i=replyid; i<count; i++) {
+         for (int j=0; j<dagidx_list.size(); j++) {
+             int dagidx = dagidx_list[j];
++            auto reply_begin = arcs_trace::start();
+             redisGetReply(readCtx, (void**)&rReply);
++            if (arcs_trace::detailed() && rReply && rReply->elements > 1)
++                arcs_trace::event(arcs_trace::recv_packet, reply_begin,
++                                  arcs_trace::packet_key(recv_ip, dagidx), rReply->element[1]->len - 4);
+             char* content = rReply->element[1]->str;
+             DataPacket* pkt = new DataPacket(content);
+             recvQueueMap[dagidx]->push(pkt);
+@@ -1220,6 +1239,8 @@
+ }
+ 
+ void Worker::computeOneByOne(int batchid, int stripeid, Task* task) {
++    arcs_trace::event(arcs_trace::thread_start, 0);
++    arcs_trace::Scope setup(arcs_trace::setup);
+ 
+     if (debug_compute)
+         task->dump();
+@@ -1312,6 +1333,7 @@
+     }
+     gettimeofday(&time2, NULL);
+ 
++    setup.finish();
+     // 2. perform ec computation
+     //LOG << "        Worker::compute.subpktbytes: " << subpktbytes << ", pktbytes: " << pktbytes << ", pktnum: " << pktnum << endl;
+ 
+@@ -1353,7 +1375,10 @@
+             code[0] = bufMap[dst];
+ 
+             // perform computation 
+-            Computation::Multi(code, data, matrix, 1, srclist.size(), subpktbytes, "Isal"); 
++            {
++                arcs_trace::Scope work(arcs_trace::compute);
++                Computation::Multi(code, data, matrix, 1, srclist.size(), subpktbytes, "Isal");
++            } 
+ 
+             // put the respkt into blockingqueue
+             if (same && diff) {
+@@ -1656,6 +1681,8 @@
+ }
+ 
+ void Worker::persist(int batchid, int stripeid, Task* task) {
++    arcs_trace::event(arcs_trace::thread_start, 0);
++    arcs_trace::Scope setup(arcs_trace::setup);
+ 
+     if (debug_persist)
+         task->dump();
+@@ -1676,9 +1703,12 @@
+     int subpktbytes = pktbytes / ecw;
+     int pktnum = blkbytes / pktbytes;
+ 
++    setup.finish();
++    auto open_begin = arcs_trace::start();
+     ofstream ofs(fullpath);
+     ofs.close();
+     ofs.open(fullpath, ios::app);
++    arcs_trace::event(arcs_trace::write_io, open_begin);
+ 
+     // 1. concatenate
+     for (int i=0; i<pktnum; i++) {
+@@ -1698,14 +1728,19 @@
+             DataPacket* curPkt = readqueue->pop();
+             int len = curPkt->getDatalen();
+             if (len) {
++                auto write_begin = arcs_trace::start();
+                 ofs.write(curPkt->getData(), len);
++                arcs_trace::event(arcs_trace::write_io, write_begin, 0, len);
+             } else
+                 break;
+             delete curPkt;
+         }
+     }
+ 
++    auto close_begin = arcs_trace::start();
+     ofs.close();
++    arcs_trace::event(arcs_trace::write_io, close_begin);
++    arcs_trace::sync_output(fullpath.c_str());
+     gettimeofday(&time2, NULL);
+     LOG << "[COMPUTE DONE] ["<< batchid << ":"<< stripeid << "]: " << " from " << getTimeString(time1) << " to "
+          << getTimeString(time2) << " for "<<  DistUtil::duration(time1, time2)  << endl; 
+--- upstream/src/util/BlockingQueue.hh
++++ experiment/src/util/BlockingQueue.hh
+@@ -19,15 +19,20 @@
+         {
+             unique_lock<mutex> lock(_mutex);
+             _queue.push_back(value);
++            if (std::is_same<T, DataPacket*>::value)
++                arcs_trace::event(arcs_trace::queue_push, 0, reinterpret_cast<uintptr_t>(this));
+         }
+         _cv.notify_one();
+     };
+     
+     T pop(){
++        const auto trace_start = std::is_same<T, DataPacket*>::value ? arcs_trace::start() : 0;
+         unique_lock<mutex> lock(_mutex);
+         _cv.wait(lock, [=]{ return !_queue.empty(); });
+         T toret(_queue.front());
+         _queue.pop_front();
++        if (trace_start)
++            arcs_trace::event(arcs_trace::queue_pop, trace_start, reinterpret_cast<uintptr_t>(this));
+         
+         return toret;
+     };
+--- upstream/src/sol/RepairBatch.cc
++++ experiment/src/sol/RepairBatch.cc
+@@ -1,3 +1,4 @@
++#include "plan_cache.hh"
+ #include "RepairBatch.hh"
+ #include <cstdlib>
+ 
+@@ -419,6 +420,11 @@
+     
+     LOG << "RepairBatch::genRepairTasks.time2-time3.generate tasks for nodes: " << DistUtil::duration(time2, time3) << endl;
+ 
++    arcs_trace::mark(arcs_trace::plan_ready);
++    size_t tasks = 0;
++    for (const auto& entry : batchtaskmap)
++        for (int count : entry.second->_num_list) tasks += count;
++    arcs_trace::mark(arcs_trace::plan_tasks, batchtaskmap.size(), tasks);
+     int threadnum = batchtaskmap.size();
+     thread thrds[threadnum];
+     int tid=0;
+@@ -431,6 +437,7 @@
+     for (int i=0; i<tid; i++) { 
+         thrds[i].join();
+     }
++    arcs_trace::mark(arcs_trace::dispatch_done);
+     gettimeofday(&time4, NULL);
+     LOG << "RepairBatch::genRepairTasks.time3-time4.send tasks for nodes: " << DistUtil::duration(time3, time4) << endl;
+ 
+@@ -450,6 +457,13 @@
+     gettimeofday(&time5, NULL);
+     LOG << "RepairBatch::genRepairTasks.time4-time5.wait finish flag: " << DistUtil::duration(time4, time5) << endl;
+ 
++    if (const char* plan = std::getenv("ARCS_SAVE_PLAN")) arcs_cache::save(plan, batchtaskmap);
++    if (const char* xml = std::getenv("ARCS_SAVE_XML")) {
++        if (_stripe_list.size() != 1 || fail2repair.size() != 1)
++            throw std::runtime_error("XML export requires one stripe and one standby");
++        arcs_cache::save_placement(xml, _stripe_list.front(), ecn, eck, ecw,
++                                   fail2repair.begin()->first, fail2repair.begin()->second);
++    }
+     // 3. clean
+     for (auto item: batchtaskmap) {
+         NodeBatchTask* nbtask = item.second;
+--- upstream/src/util/RedisUtil.cc
++++ experiment/src/util/RedisUtil.cc
+@@ -1,11 +1,11 @@
+ #include "RedisUtil.hh"
+ 
+ redisContext* RedisUtil::createContext(unsigned int ip) {
+-  return createContext(ip2Str(ip), 6379);
++  return createContext(ip2Str(ip), std::atoi(std::getenv("ARCS_REDIS_PORT")));
+ }
+ 
+ redisContext* RedisUtil::createContext(string ip) {
+-  return createContext(ip, 6379);
++  return createContext(ip, std::atoi(std::getenv("ARCS_REDIS_PORT")));
+ }
+ 
+ redisContext* RedisUtil::createContext(string ip, int port) {
+--- upstream/src/ec/NodeBatchTask.cc
++++ experiment/src/ec/NodeBatchTask.cc
+@@ -58,6 +58,7 @@
+         }
+     }
+ 
++    arcs_trace::mark(arcs_trace::wire_commands, ip, sendkeys.size() + 1);
+     int count=0;
+     int replyid=0;
+ 
+--- upstream/src/common/Stripe.cc
++++ experiment/src/common/Stripe.cc
+@@ -66,6 +66,7 @@
+     cout << "[DEBUG 111] fail_block_idx = " << _fail_blk_idx << endl;
+     _ecdag->dumpTOPO();
+     _ecdag->Concact(to);
++    arcs_trace::mark(arcs_trace::graph_ready);
+     return _ecdag;
+ }
+ 
+--- upstream/src/sol/BalanceSolution.cc
++++ experiment/src/sol/BalanceSolution.cc
+@@ -396,6 +396,8 @@
+     // get offline result and color
+     int repair_node_id = stripe->_new_node;
+     vector<int> itm_offline_coloring = getColoringByIdx(fail_block_idx);
++    if (itm_offline_coloring.size() != itm_idx.size())
++        throw std::runtime_error("offline plan size does not match DAG");
+     for (int i=0; i<itm_idx.size(); i++) {
+         int dagidx = itm_idx[i];
+         int blkidx = itm_offline_coloring[i];
+@@ -638,10 +640,14 @@
+             // 1.2 generate centralized coloring for the current stripe
+             if(initModel == OFFLINE_INIT)
+             {
++                arcs_trace::mark(arcs_trace::init_begin);
+                 genOfflineColoringForSingleFailure(curstripe, fail_node_id, scenario, loadtable);
++                arcs_trace::mark(arcs_trace::init_end);
+             }
+             else {
++                arcs_trace::mark(arcs_trace::init_begin);
+                 genBalanceColoringForSingleFailure(curstripe, fail_node_id, scenario, loadtable);
++                arcs_trace::mark(arcs_trace::init_end);
+             }
+ 
+             curstripe->dumpLoad(_cluster_size);
+@@ -709,6 +715,7 @@
+         // generate a batch based on current stripe list
+         // insert current batch into batch list or batch queue
+         if (enqueue) {
++            arcs_trace::mark(arcs_trace::placement_ready);
+             _batch_queue.push(curbatch);
+         } else {
+             _batch_list.push_back(curbatch);
+@@ -766,7 +773,9 @@
+     // Insert strips 
+     for (auto stripe : stripes)
+     {
++        arcs_trace::mark(arcs_trace::tune_begin);
+         genBalanceColoringForSingleFailure(stripe, fail_node_id, scenario, loadTable);
++        arcs_trace::mark(arcs_trace::tune_end);
+         batch->evaluateBatch(_cluster_size);
+         stripe->dumpLoad(_cluster_size);
+         stripe->dumpTrans();

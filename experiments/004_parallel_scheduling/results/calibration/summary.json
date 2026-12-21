@@ -1,0 +1,39 @@
+{
+  "condition": "k36 lost0 B32 MiB 8 processes b1 no added competition",
+  "comparison": "quiet removes per-claim clocks, schedule recording and schedule coverage verification. Byte and SHA check retained.",
+  "pairs": [
+    {
+      "round": 1,
+      "observed": "calibration_r1_quiet0__a01",
+      "quiet": "calibration_r1_quiet1__a01",
+      "observed_s": 4.8053049690206535,
+      "quiet_s": 4.374771973991301,
+      "overhead_pct": 9.841267101209805
+    },
+    {
+      "round": 2,
+      "observed": "calibration_r2_quiet0__a01",
+      "quiet": "calibration_r2_quiet1__a01",
+      "observed_s": 4.459194058028515,
+      "quiet_s": 4.377012511016801,
+      "overhead_pct": 1.8775716725704106
+    },
+    {
+      "round": 3,
+      "observed": "calibration_r3_quiet0__a01",
+      "quiet": "calibration_r3_quiet1__a01",
+      "observed_s": 4.552183017949574,
+      "quiet_s": 4.347919994965196,
+      "overhead_pct": 4.69794805840289
+    },
+    {
+      "round": 4,
+      "observed": "calibration_r4_quiet0__a01",
+      "quiet": "calibration_r4_quiet1__a01",
+      "observed_s": 4.280860749015119,
+      "quiet_s": 4.299537957995199,
+      "overhead_pct": -0.434400374239019
+    }
+  ],
+  "median_overhead_pct": 3.2877598654866502
+}

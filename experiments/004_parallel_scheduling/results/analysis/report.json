@@ -1,0 +1,272 @@
+{
+  "status": "complete",
+  "attempts": 334,
+  "passed": 330,
+  "failed_or_interrupted": 4,
+  "nonpassing_ids": [
+    "screen_k36_l00_p01_idle_b1_r1_replay__a01",
+    "screen_k36_l39_p08_busy_adaptive_r1__a01",
+    "confirm_k36_l39_p08_idle_b256_r5__a01",
+    "confirm_k36_l00_p08_busy_guided_r5__a01"
+  ],
+  "by_stage": {
+    "check": {
+      "expected": 11,
+      "attempts": 11,
+      "status": {
+        "passed": 11
+      }
+    },
+    "screen": {
+      "expected": 219,
+      "attempts": 221,
+      "status": {
+        "passed": 219,
+        "interrupted": 2
+      }
+    },
+    "confirm": {
+      "expected": 30,
+      "attempts": 32,
+      "status": {
+        "passed": 30,
+        "interrupted": 2
+      }
+    },
+    "network": {
+      "expected": 70,
+      "attempts": 70,
+      "status": {
+        "passed": 70
+      }
+    }
+  },
+  "missing": 0,
+  "pending_line": false,
+  "trials_sha256": "4e0a912440b9ac42b82d18aca09c4de1c394c9a309e48e30c0c1df36d0301b18",
+  "selection_sha256": "2e3546d8f656fc3e48067798cdcaed6a68b61b90d600a21f8599bf950f3fe3e7",
+  "selection_audit": {
+    "common": "b256",
+    "selected": {
+      "0_idle": "b16",
+      "0_busy": "guided",
+      "39_idle": "b256",
+      "39_busy": "b256"
+    },
+    "replay": {
+      "0_idle": [],
+      "0_busy": [],
+      "39_idle": [],
+      "39_busy": []
+    },
+    "relative_scores": {
+      "static": 1.3406724373231698,
+      "b1": 1.21087776322668,
+      "b16": 1.0439517488444712,
+      "b256": 1.0295714317606368,
+      "guided": 1.0434486929428228,
+      "adaptive": 1.13549171934745
+    },
+    "decode_medians_s": {
+      "0_idle": {
+        "static": 4.620704198023304,
+        "b1": 4.497608995006885,
+        "b16": 4.305143788049463,
+        "b256": 4.433516451041214,
+        "guided": 4.458773242018651,
+        "adaptive": 4.640484715986531
+      },
+      "0_busy": {
+        "static": 6.516021445975639,
+        "b1": 5.043534910015296,
+        "b16": 4.515245148038957,
+        "b256": 4.891129140043631,
+        "guided": 4.493593137012795,
+        "adaptive": 4.535345453012269
+      },
+      "39_idle": {
+        "static": 4.459766852960456,
+        "b1": 4.533602982992306,
+        "b16": 3.438098252983764,
+        "b256": 3.371321528975386,
+        "guided": 3.451051092997659,
+        "adaptive": 4.504627745016478
+      },
+      "39_busy": {
+        "static": 5.610834706982132,
+        "b1": 4.927080577996094,
+        "b16": 4.259297823999077,
+        "b256": 3.6999366219970398,
+        "guided": 4.123432584980037,
+        "adaptive": 4.13882846897468
+      }
+    }
+  },
+  "frozen_selection_verified": true,
+  "raw_checks": {
+    "offline": 260,
+    "coverage_checks": 9,
+    "schedules": 308,
+    "replayed_schedules": 77,
+    "network": 70,
+    "storage_observations": 70,
+    "storage_read_bytes": 0
+  },
+  "calibration": {
+    "status": "complete",
+    "attempts": 8,
+    "passed": 8,
+    "nonpassing_ids": [],
+    "pairs": [
+      {
+        "round": 1,
+        "observed": "calibration_r1_quiet0__a01",
+        "quiet": "calibration_r1_quiet1__a01",
+        "observed_s": 4.8053049690206535,
+        "quiet_s": 4.374771973991301,
+        "overhead_pct": 9.841267101209805
+      },
+      {
+        "round": 2,
+        "observed": "calibration_r2_quiet0__a01",
+        "quiet": "calibration_r2_quiet1__a01",
+        "observed_s": 4.459194058028515,
+        "quiet_s": 4.377012511016801,
+        "overhead_pct": 1.8775716725704106
+      },
+      {
+        "round": 3,
+        "observed": "calibration_r3_quiet0__a01",
+        "quiet": "calibration_r3_quiet1__a01",
+        "observed_s": 4.552183017949574,
+        "quiet_s": 4.347919994965196,
+        "overhead_pct": 4.69794805840289
+      },
+      {
+        "round": 4,
+        "observed": "calibration_r4_quiet0__a01",
+        "quiet": "calibration_r4_quiet1__a01",
+        "observed_s": 4.280860749015119,
+        "quiet_s": 4.299537957995199,
+        "overhead_pct": -0.434400374239019
+      }
+    ],
+    "median_overhead_pct": 3.2877598654866502,
+    "trials_sha256": "6ee03eba4a7ca6c723e2d7b285a99986158f2fae0c02b9c25cd15e1d221c0017"
+  },
+  "policy_gate_definition": "Network only, by scenario: median paired savings >=10%, strictly faster >=4 of 5 rounds. Same policy shares the same trial.",
+  "policy_gate": [
+    {
+      "kind": "policy_choice",
+      "stage": "network",
+      "k": 36,
+      "lost": 0,
+      "load": "idle",
+      "p": 8,
+      "base_p": 8,
+      "base_policy": "b256",
+      "target_policy": "b16",
+      "target_replay": false,
+      "same_policy_and_mode": false,
+      "time_key": "total_s",
+      "rounds": 5,
+      "complete": true,
+      "faster": 2,
+      "median_saved_s": -0.022174044999999865,
+      "min_saved_s": -0.42697795199999966,
+      "max_saved_s": 1.1527591810000004,
+      "median_saved_pct": -0.22007614702603354,
+      "min_saved_pct": -4.236356328373539,
+      "max_saved_pct": 10.314934356012136,
+      "policy_gate": false,
+      "median_decode_saved_pct": -2.4758268667456864,
+      "median_loop_saved_pct": -4.2681055158508565
+    },
+    {
+      "kind": "policy_choice",
+      "stage": "network",
+      "k": 36,
+      "lost": 0,
+      "load": "busy",
+      "p": 8,
+      "base_p": 8,
+      "base_policy": "b256",
+      "target_policy": "guided",
+      "target_replay": false,
+      "same_policy_and_mode": false,
+      "time_key": "total_s",
+      "rounds": 5,
+      "complete": true,
+      "faster": 2,
+      "median_saved_s": -0.07990796700000047,
+      "min_saved_s": -0.9803787419999992,
+      "max_saved_s": 0.6676167370000012,
+      "median_saved_pct": -0.7411979241530536,
+      "min_saved_pct": -9.41114495566334,
+      "max_saved_pct": 6.167064514522681,
+      "policy_gate": false,
+      "median_decode_saved_pct": -1.788123626878695,
+      "median_loop_saved_pct": -2.869558424411173
+    },
+    {
+      "kind": "policy_choice",
+      "stage": "network",
+      "k": 36,
+      "lost": 39,
+      "load": "idle",
+      "p": 8,
+      "base_p": 8,
+      "base_policy": "b256",
+      "target_policy": "b256",
+      "target_replay": false,
+      "same_policy_and_mode": true,
+      "time_key": "total_s",
+      "rounds": 5,
+      "complete": true,
+      "faster": 0,
+      "median_saved_s": 0.0,
+      "min_saved_s": 0.0,
+      "max_saved_s": 0.0,
+      "median_saved_pct": 0.0,
+      "min_saved_pct": 0.0,
+      "max_saved_pct": 0.0,
+      "policy_gate": false,
+      "median_decode_saved_pct": 0.0,
+      "median_loop_saved_pct": 0.0
+    },
+    {
+      "kind": "policy_choice",
+      "stage": "network",
+      "k": 36,
+      "lost": 39,
+      "load": "busy",
+      "p": 8,
+      "base_p": 8,
+      "base_policy": "b256",
+      "target_policy": "b256",
+      "target_replay": false,
+      "same_policy_and_mode": true,
+      "time_key": "total_s",
+      "rounds": 5,
+      "complete": true,
+      "faster": 0,
+      "median_saved_s": 0.0,
+      "min_saved_s": 0.0,
+      "max_saved_s": 0.0,
+      "median_saved_pct": 0.0,
+      "min_saved_pct": 0.0,
+      "max_saved_pct": 0.0,
+      "policy_gate": false,
+      "median_decode_saved_pct": 0.0,
+      "median_loop_saved_pct": 0.0
+    }
+  ],
+  "rules_change_across_scenarios": true,
+  "measurement": "Check excluded from comparisons. Decode and network wall times are separate. saved_pct=100*(base_s-target_s)/base_s, paired by round. Replay is a diagnostic, not a deployable policy. No per-process times summed.",
+  "figures": [
+    "decode_scaling.png",
+    "decode_scaling.pdf",
+    "repair_time.png",
+    "repair_time.pdf"
+  ]
+}

@@ -1,0 +1,5 @@
+stage,k,lost,p,load,policy,round,replay,key,id,cpus,started_utc,online_id,error,status,ended_utc
+screen,36,0,1,idle,b1,1,True,screen_k36_l00_p01_idle_b1_r1_replay,screen_k36_l00_p01_idle_b1_r1_replay__a01,[8],2026-12-14T11:32:39.813008+00:00,screen_k36_l00_p01_idle_b1_r1__a01,runner stopped before trial completion,interrupted,2026-12-14T11:33:33.549031+00:00
+screen,36,39,8,busy,adaptive,1,False,screen_k36_l39_p08_busy_adaptive_r1,screen_k36_l39_p08_busy_adaptive_r1__a01,"[44, 45, 46, 47, 48, 49, 50, 51]",2026-12-14T11:32:55.221728+00:00,,runner stopped before trial completion,interrupted,2026-12-14T11:33:33.550066+00:00
+confirm,36,39,8,idle,b256,5,False,confirm_k36_l39_p08_idle_b256_r5,confirm_k36_l39_p08_idle_b256_r5__a01,"[8, 9, 10, 11, 12, 13, 14, 15]",2026-12-14T11:46:12.658883+00:00,,runner stopped before trial completion,interrupted,2026-12-14T11:46:23.542520+00:00
+confirm,36,0,8,busy,guided,5,False,confirm_k36_l00_p08_busy_guided_r5,confirm_k36_l00_p08_busy_guided_r5__a01,"[44, 45, 46, 47, 48, 49, 50, 51]",2026-12-14T11:46:13.615628+00:00,,runner stopped before trial completion,interrupted,2026-12-14T11:46:23.545375+00:00

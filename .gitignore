@@ -22,10 +22,44 @@
 *.p12
 *.pfx
 
-# Local research material, generated data and test receipts
+# Local collaboration settings and packaged downloads
 /AGENTS.md
 /README.local.md
-/docs/
-/experiments/
-/dist/
-/test/validation*.json
+/dist/*
+!/dist/*.pdf
+!/dist/*.html
+!/dist/*.md
+
+# Keep the experiment reports and scripts. Select compact outputs explicitly.
+/experiments/*/build/
+/experiments/*/data/
+/experiments/*/source/**
+!/experiments/*/source/**/
+!/experiments/*/source/source_manifest.json
+!/experiments/001_baseline/source/block32_mib/source_manifest.json
+!/experiments/004_parallel_scheduling/source/clay.patch
+/experiments/003_decode_profile/diagnose
+/experiments/*/results/**
+!/experiments/*/results/**/
+!/experiments/*/results/analysis/**/*.csv
+!/experiments/*/results/analysis/**/*.json
+!/experiments/*/results/analysis/figures/**
+!/experiments/*/results/block32_mib/analysis/**/*.csv
+!/experiments/*/results/block32_mib/analysis/**/*.json
+!/experiments/*/results/block32_mib/analysis/figures/**
+!/experiments/*/results/figures/**
+!/experiments/*/results/report_export.json
+!/experiments/001_baseline/results/summary.json
+!/experiments/001_baseline/results/block32_mib/summary.json
+!/experiments/001_baseline/results/block32_mib/report_checks.json
+!/experiments/001_baseline/results/pilot/analysis/figures/**
+!/experiments/001_baseline/results/block32_mib/runs/*/verification.json
+!/experiments/003_decode_profile/results/*.csv
+!/experiments/003_decode_profile/results/*.json
+!/experiments/003_decode_profile/results/raw/*.json
+!/experiments/004_parallel_scheduling/results/trials.jsonl
+!/experiments/004_parallel_scheduling/results/selection.json
+!/experiments/004_parallel_scheduling/results/calibration/summary.json
+!/experiments/005_hyperpararc/results/build/hyper/observations.patch
+!/experiments/005_hyperpararc/results/run/protocol.json
+!/experiments/005_hyperpararc/results/run/matrix/*/*/result.json

@@ -1,0 +1,128 @@
+{
+  "case": "8+4-2048KiB-high",
+  "suite": "matrix",
+  "k": 8,
+  "m": 4,
+  "n": 12,
+  "alpha": 64,
+  "chunk_bytes": 2097152,
+  "subchunk_bytes": 32768,
+  "position": "high",
+  "failed": 4,
+  "timeout_seconds": 1200,
+  "system": "hyper",
+  "support": "ready",
+  "dataset": "experiments/005_hyperpararc/data/8+4-2048KiB/hyper",
+  "graph": {
+    "nodes": 384,
+    "leaves": 176,
+    "real_leaves": 176,
+    "extents": 44,
+    "requestor_collision": false,
+    "graph_s": 0.00194394
+  },
+  "read_extents": 44,
+  "real_leaves": 176,
+  "expected_read_bytes": 5767168,
+  "repeats": 3,
+  "online_probe": false,
+  "repeat": 3,
+  "mode": "PARALLEL_TUNING",
+  "status": "completed",
+  "peak_sum_rss_bytes": 229089280,
+  "port": 26846,
+  "returncode": 0,
+  "phase": "output_synced",
+  "stages_ns": {
+    "request": 525915935292303,
+    "graph_ready": 525915937576898,
+    "placement_ready": 525916023558035,
+    "plan_ready": 525916024771199,
+    "dispatch_done": 525916028001341,
+    "output_written": 525916044872940,
+    "output_synced": 525916052042180,
+    "init_begin": 525915937586199,
+    "init_end": 525915978840834,
+    "tune_begin": 525915979425018,
+    "tune_end": 525916022988426
+  },
+  "command": [
+    "/home/gc/projects/arcs/experiments/005_hyperpararc/results/build/hyper/ParaCoordinator",
+    "balance",
+    "4",
+    "standby"
+  ],
+  "wire_commands": 299,
+  "control_messages": [
+    {
+      "destination_ip": 1677732479,
+      "commands": 4
+    },
+    {
+      "destination_ip": 335555199,
+      "commands": 27
+    },
+    {
+      "destination_ip": 167783039,
+      "commands": 31
+    },
+    {
+      "destination_ip": 352332415,
+      "commands": 27
+    },
+    {
+      "destination_ip": 268446335,
+      "commands": 21
+    },
+    {
+      "destination_ip": 285223551,
+      "commands": 21
+    },
+    {
+      "destination_ip": 318777983,
+      "commands": 31
+    },
+    {
+      "destination_ip": 302000767,
+      "commands": 31
+    },
+    {
+      "destination_ip": 218114687,
+      "commands": 29
+    },
+    {
+      "destination_ip": 251669119,
+      "commands": 21
+    },
+    {
+      "destination_ip": 201337471,
+      "commands": 27
+    },
+    {
+      "destination_ip": 184560255,
+      "commands": 29
+    }
+  ],
+  "tasks": 79,
+  "verified": true,
+  "expected_sha256": "63084ddea4e78b02f9b60aaa85f29eefb322630791a7451b296fbbfa6843e175",
+  "repaired_sha256": "63084ddea4e78b02f9b60aaa85f29eefb322630791a7451b296fbbfa6843e175",
+  "repaired_bytes": 2097152,
+  "output_file": "results/run/matrix/rep-3/8+4-high/node-12/blocks/stripe-0-4.repair",
+  "total_seconds": 0.116749877,
+  "native_write_seconds": 0.109580637,
+  "model": 3,
+  "cpu_affinity": [
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59
+  ],
+  "detailed_trace": true,
+  "attempt_seconds_including_setup": 0.37612163298763335,
+  "memory_budget_bytes": 4294967296
+}

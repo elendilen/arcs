@@ -1,0 +1,62 @@
+{
+  "alpha": 1048576,
+  "block_bytes": 33554432,
+  "dropped_samples": 0,
+  "helper_bytes": 327155712,
+  "helper_count": 39,
+  "input_preparation": "offline full healthy-file staging then extraction of only legal quarter-blocks; not a repair I/O or network measurement",
+  "jerasure_counts": {
+    "mds": {
+      "calls": 0,
+      "data_erasure_cases": 0,
+      "decoding_matrix_inverse_branch": 0,
+      "parity_only_cases": 0
+    },
+    "note": "inverse counts predict the exact branch in unchanged jerasure_matrix_decode; they are not an internal wrapper on inversion",
+    "pft_2_2": {
+      "calls": 0,
+      "data_erasure_cases": 0,
+      "decoding_matrix_inverse_branch": 0,
+      "parity_only_cases": 0
+    },
+    "total_calls": 0
+  },
+  "k": 36,
+  "lost_index": 0,
+  "m": 4,
+  "measurement": {
+    "phases": [
+      {
+        "phase": "parameter_query",
+        "thread_cpu_s": 0.0003039380000000591,
+        "wall_s": 0.000303771
+      },
+      {
+        "phase": "adapter_repair_including_core_and_cleanup",
+        "thread_cpu_s": 18.142322577,
+        "wall_s": 18.143162612
+      }
+    ],
+    "thread_cpu_s": 18.142633731,
+    "wall_s": 18.143476379
+  },
+  "mode": "actual",
+  "observe": false,
+  "prepare_seconds_excluded": 1.023007096,
+  "process_peak_rss_kib": 2056572,
+  "sample_count": 0,
+  "sample_hz": 250,
+  "sampler_error": "",
+  "samples": [],
+  "sampling_kind": "thread CPU clock signal; interrupted instruction PC only, self samples, no call tree",
+  "schema_version": 1,
+  "source_run": "/home/gc/projects/arcs/experiments/001_baseline/results/block32_mib/runs/k36_lost00_r1",
+  "subchunk_bytes": 32,
+  "verification": {
+    "bytes_equal": true,
+    "expected_sha256": "354908277a77df57f9429124cab48d07d6e84c7428665669203627f5b647ee00",
+    "original_read_after_measurement": true,
+    "sha256": "354908277a77df57f9429124cab48d07d6e84c7428665669203627f5b647ee00",
+    "source_missing": true
+  }
+}

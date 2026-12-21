@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "purpose": "36+4 end-to-end extension acceptance; separate from formal performance statistics",
+  "status": "passed",
+  "k": 36,
+  "m": 4,
+  "alpha": 1048576,
+  "block_bytes": 33554432,
+  "logical_nodes": 40,
+  "physical_hosts": 1,
+  "verified_repairs": 3,
+  "lost_indices": [
+    0,
+    35,
+    39
+  ],
+  "helper_count": 39,
+  "helper_bytes": 327155712,
+  "estimated_repair_memory_mib": 3752,
+  "observed_max_worker_peak_rss_kib": 2089840,
+  "all_owned_processes_stopped": true,
+  "checks": [
+    {
+      "request_id": "repair_000",
+      "lost_index": 0,
+      "source_missing": true,
+      "bytes_equal": true,
+      "expected_sha256": "354908277a77df57f9429124cab48d07d6e84c7428665669203627f5b647ee00",
+      "actual_sha256": "354908277a77df57f9429124cab48d07d6e84c7428665669203627f5b647ee00",
+      "helper_count": 39,
+      "helper_bytes": 327155712,
+      "reported_status": "success"
+    },
+    {
+      "request_id": "repair_001",
+      "lost_index": 35,
+      "source_missing": true,
+      "bytes_equal": true,
+      "expected_sha256": "034af083bf540012ba6028f23461ac49841cfd2954abdcbea2a21068b614927f",
+      "actual_sha256": "034af083bf540012ba6028f23461ac49841cfd2954abdcbea2a21068b614927f",
+      "helper_count": 39,
+      "helper_bytes": 327155712,
+      "reported_status": "success"
+    },
+    {
+      "request_id": "repair_002",
+      "lost_index": 39,
+      "source_missing": true,
+      "bytes_equal": true,
+      "expected_sha256": "d052db35910ae6621f19b04fe98255bf70d85383f9c5d66cd71729a6bd89b16f",
+      "actual_sha256": "d052db35910ae6621f19b04fe98255bf70d85383f9c5d66cd71729a6bd89b16f",
+      "helper_count": 39,
+      "helper_bytes": 327155712,
+      "reported_status": "success"
+    }
+  ],
+  "verification_file": "build/validation/extension36/verification.json",
+  "source_manifest_sha256": "a6aae6bb9dca093f8b226dc93a2ee38d12a9e9d5d0824653d757eb7aaf73c2a0",
+  "ctest": "5/5 passed; codec guard covers previous32 and new36; k40 rejected"
+}

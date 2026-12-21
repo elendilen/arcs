@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-11",
+  "system_runtime_source_manifest_sha256": "a6aae6bb9dca093f8b226dc93a2ee38d12a9e9d5d0824653d757eb7aaf73c2a0",
+  "shared_runtime_snapshot": "../001_baseline/source/block32_mib/runtime/",
+  "source_and_library_snapshots": {
+    "diagnose": "45b99c348c90d88465b47a8cff0b962586432c0419103d3cd72ff86e15c41603",
+    "diagnose.cc": "6c4a83fd3d6a480e8c7b63bfc6988d994d934b4cdf50fd518f9698596c3373cc",
+    "libraries/libarcs_codec.a": "27274254601a1cdc478656e3d6f4be09fb575b21144ff49783382da3d880d13c",
+    "libraries/libarcs_common.a": "8d8e76b21519e4c1d313f981daf206a622ee38b2be7c2d54e21c6ddeafb0cc09",
+    "libraries/libec_jerasure.a": "0b11a3a842622e8d36827959e5c813b4ac27b23f7e692bb8feaea47d7e7106c5",
+    "map_clay_samples.py": "1c9d5940e69cc40a947b10399354220dad27b2b3d25eb651e963825b943a7a93",
+    "plot_results.py": "68fc18997b004c738a8fcab1d29355a7a73a1dc5d28a0d097f80ec77ccbf94f4",
+    "run.py": "93dfcf9f0ca584ac87f5c5f84eb67fbb8b3138670e725f2a407834dbac91ffd7",
+    "source_manifest.json": "a6aae6bb9dca093f8b226dc93a2ee38d12a9e9d5d0824653d757eb7aaf73c2a0",
+    "summarize_samples.py": "660ea1356bf812c805fc86a8ee06cde3b39a3f098c330eb4cc8e0becee037117"
+  },
+  "diagnostic_runs": 5,
+  "system_or_library_optimized": false,
+  "baseline_selection_unchanged": true
+}

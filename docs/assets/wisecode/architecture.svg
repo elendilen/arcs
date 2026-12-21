@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="390" viewBox="0 0 1080 390" role="img" aria-labelledby="title desc">
+  <title id="title">WiseCode 编码能力和两种独立的系统实现</title>
+  <desc id="desc">Ceph 存储进程调用纠删码插件。另一个独立原型由协调器下发修复任务，工作节点通过 gRPC 交换数据并计算。两套实现均按 WiseCode 规则选取所需子块和编解码。</desc>
+  <style>
+    text {font-family:"DejaVu Sans","Noto Sans CJK SC","Microsoft YaHei","Droid Sans Fallback",sans-serif; text-anchor:middle;fill:#18394b}
+    .head {font-size:26px;font-weight:bold}
+    .caption {font-size:21px}
+    .main {font-size:24px}
+    .line {stroke:#597988;stroke-width:3;fill:none}
+  </style>
+  <rect x="0" y="0" width="1080" height="390" fill="#fff"/>
+  <rect x="4" y="2" width="1072" height="88" rx="10" fill="#143f55"/>
+  <text x="540" y="37" class="head" style="fill:white">WiseCode 编码规则</text>
+  <text x="540" y="71" class="caption" style="fill:#f3fafb">根据故障位置选出所需子块　·　用预先选好的编码系数恢复数据</text>
+  <path class="line" d="M540 90 V110 H264 V128 M540 110 H816 V128"/>
+  <path d="M255 125 L273 125 L264 137 Z M807 125 L825 125 L816 137 Z" fill="#597988"/>
+  <rect x="4" y="139" width="520" height="245" rx="10" fill="#e8f5f1"/>
+  <rect x="556" y="139" width="520" height="245" rx="10" fill="#edf2fb"/>
+  <text x="264" y="174" class="head" style="fill:#056557">Ceph 存储系统</text>
+  <text x="816" y="174" class="head" style="fill:#275789">独立的调度原型</text>
+  <rect x="25" y="193" width="478" height="48" rx="6" fill="#fff" stroke="#add6cb"/>
+  <rect x="25" y="274" width="478" height="48" rx="6" fill="#fff" stroke="#add6cb"/>
+  <rect x="577" y="193" width="478" height="48" rx="6" fill="#fff" stroke="#bbcae1"/>
+  <rect x="577" y="274" width="478" height="48" rx="6" fill="#fff" stroke="#bbcae1"/>
+  <text x="264" y="225" class="main">存储进程收到恢复请求</text>
+  <text x="264" y="306" class="main">调用插件查询子块、执行编解码</text>
+  <text x="816" y="225" class="main">协调器选择策略、下发任务</text>
+  <text x="816" y="306" class="main">各节点读取、传输、计算</text>
+  <path class="line" d="M264 242 V264 M816 242 V264"/>
+  <path fill="#597988" d="M255 260 L273 260 L264 272 Z M807 260 L825 260 L816 272 Z"/>
+  <text x="264" y="361" class="caption" style="fill:#18594f">观察修复速度和正常读写受到的影响</text>
+  <text x="816" y="361" class="caption" style="fill:#294d74">比较多种传输和计算安排</text>
+</svg>

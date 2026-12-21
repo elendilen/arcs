@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-16",
+  "renderer": {
+    "weasyprint": "66.0",
+    "Markdown": "3.8.2",
+    "pypdf": "5.9.0",
+    "Pillow": "12.3.0"
+  },
+  "standalone_render": true,
+  "all_fonts_embedded": true,
+  "report": {
+    "experiment": "005_hyperpararc",
+    "title": "实验 005　并行修复的时间花在了哪里？",
+    "markdown": "experiments/005_hyperpararc/report.md",
+    "markdown_sha256": "cf8c414d594fd5d52a792ed004fb7b274c721eef4689cdb2ca82fc5fc1b83321",
+    "pdf": "experiments/005_hyperpararc/report.pdf",
+    "pdf_sha256": "8a69535bfd8304bd884e8e8e7f6005bcebeb5e1e03e20cc5d4335ce036c59bfc",
+    "pdf_bytes": 586394,
+    "pages": 3,
+    "source_images": 2,
+    "embedded_pdf_images": 2,
+    "image_draw_operations": 2,
+    "required_sections_text_verified": true,
+    "assets": [
+      {
+        "path": "experiments/005_hyperpararc/results/analysis/figures/scheduling_share.png",
+        "sha256": "09d7b78e545a9742442aa1161a8e99247814bfe5374b0f0342d143dca489cda9"
+      },
+      {
+        "path": "experiments/005_hyperpararc/results/analysis/figures/repair_seconds.png",
+        "sha256": "701f39e793a719f67166a71762c3da25bb0d7c469b75fce358ac3510cea400c8"
+      }
+    ]
+  }
+}

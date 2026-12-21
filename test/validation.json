@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "purpose": "system acceptance, not a performance experiment",
+  "topology": "one physical host, separate Redis TCP endpoints and Worker processes",
+  "unit_checks": {
+    "status": "passed",
+    "names": [
+      "codec",
+      "scheduler",
+      "protocol",
+      "storage",
+      "coordinator_output_guard"
+    ]
+  },
+  "gradient": [
+    {
+      "k": 8,
+      "m": 4,
+      "alpha": 64,
+      "block_bytes": 8388608,
+      "logical_nodes": 12,
+      "verified_fault_positions": [
+        0,
+        7,
+        11
+      ],
+      "helper_count": 11,
+      "helper_bytes": 23068672,
+      "status": "passed"
+    },
+    {
+      "k": 12,
+      "m": 4,
+      "alpha": 256,
+      "block_bytes": 8388608,
+      "logical_nodes": 16,
+      "verified_fault_positions": [
+        0,
+        11,
+        15
+      ],
+      "helper_count": 15,
+      "helper_bytes": 31457280,
+      "status": "passed"
+    },
+    {
+      "k": 16,
+      "m": 4,
+      "alpha": 1024,
+      "block_bytes": 8388608,
+      "logical_nodes": 20,
+      "verified_fault_positions": [
+        0,
+        15,
+        19
+      ],
+      "helper_count": 19,
+      "helper_bytes": 39845888,
+      "status": "passed"
+    },
+    {
+      "k": 20,
+      "m": 4,
+      "alpha": 4096,
+      "block_bytes": 8388608,
+      "logical_nodes": 24,
+      "verified_fault_positions": [
+        0,
+        19,
+        23
+      ],
+      "helper_count": 23,
+      "helper_bytes": 48234496,
+      "status": "passed"
+    },
+    {
+      "k": 24,
+      "m": 4,
+      "alpha": 16384,
+      "block_bytes": 8388608,
+      "logical_nodes": 28,
+      "verified_fault_positions": [
+        0,
+        23,
+        27
+      ],
+      "helper_count": 27,
+      "helper_bytes": 56623104,
+      "status": "passed"
+    },
+    {
+      "k": 28,
+      "m": 4,
+      "alpha": 65536,
+      "block_bytes": 8388608,
+      "logical_nodes": 32,
+      "verified_fault_positions": [
+        0,
+        27,
+        31
+      ],
+      "helper_count": 31,
+      "helper_bytes": 65011712,
+      "status": "passed"
+    },
+    {
+      "k": 32,
+      "m": 4,
+      "alpha": 262144,
+      "block_bytes": 8388608,
+      "logical_nodes": 36,
+      "verified_fault_positions": [
+        0,
+        31,
+        35
+      ],
+      "helper_count": 35,
+      "helper_bytes": 73400320,
+      "status": "passed"
+    }
+  ],
+  "main_acceptance": {
+    "path": "build/validation/acceptance_v1/acceptance.json",
+    "sha256": "98ae2f972f87c55a8f2e42b9cbc1d8da4dad87ce771ad801e04762a5d7e3fe4c",
+    "cases": 11,
+    "verified_repairs": 24,
+    "structured_failure_checks": 3
+  },
+  "post_output_guard_regression": {
+    "path": "build/validation/post_guard_regression/acceptance.json",
+    "cases": 4,
+    "verified_repairs": 3,
+    "structured_failure_checks": 3,
+    "status": "passed"
+  },
+  "historical_experiment_006": {
+    "mode": "check-only",
+    "verified_repairs": 21,
+    "results_rewritten": false
+  },
+  "source_manifest_sha256": "02f9d708d6b61f3701bd68020ba6b50cabd06a0b4e32e9aca699bca8c0b324da",
+  "status": "passed"
+}

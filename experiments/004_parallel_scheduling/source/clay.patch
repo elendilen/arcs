@@ -1,0 +1,69 @@
+--- ec/clay/erasure_code_clay.cc
++++ build/clay.cc
+@@ -1,3 +1,4 @@
++#include "dispatch.hh"
+ // -*- mode:C++; tab-width:8; c-basic-offset:2; indent-tabs-mode:t -*-
+ // vim: ts=8 sw=2 smarttab
+ /*
+@@ -484,10 +485,14 @@
+   }
+   EcAssert((unsigned)plane_ind == repair_subchunks);
+ 
++  EcAssert(q == 4 && m == 4 && nu == 0 && aloof_nodes.empty());
++  EcAssert(ordered_planes.size()==1 && ordered_planes.count(1)==1);
++  const size_t full4 = size_t(sub_chunk_no) * sub_chunksize;
++  four::Region region4(q*t+1, full4);
+   for (int i = 0; i < q * t; i++) {
+     if (U_buf[i].length() == 0) {
+       bufferptr buf(
+-          buffer::create_aligned(sub_chunk_no * sub_chunksize, SIMD_ALIGN));
++          buffer::create_static(sub_chunk_no * sub_chunksize, region4.slice(i)));
+       buf.zero();
+       U_buf[i].push_back(std::move(buf));
+     }
+@@ -510,11 +515,13 @@
+     erasures.insert(node);
+   }
+ 
+-  for (int order = 1;; order++) {
+-    if (ordered_planes.count(order) == 0) {
+-      break;
+-    }
+-    for (auto z : ordered_planes[order]) {
++  // Only the output bytes are shared. All children retain private Ceph metadata.
++  bufferlist out4;
++  out4.push_back(bufferptr(buffer::create_static(full4, region4.slice(q*t))));
++  recovered_data.at(lost_chunk).swap(out4);
++  std::vector<int> planes4(ordered_planes.at(1).begin(), ordered_planes.at(1).end());
++  four::dispatch(planes4.size(), [&](int index4) {
++      const int z = planes4[index4];
+       get_plane_vector(z, z_vec.data());
+ 
+       for (int y = 0; y < t; y++) {
+@@ -616,9 +623,11 @@
+                    &uncoupled_chunk[z * sub_chunksize],
+                    sub_chunksize);
+             count_retrieved_sub_chunks++;
++            four::mark(z);
+           } else {
+             EcAssert(y == lost_chunk / q);
+             EcAssert(node_sw == lost_chunk);
++            four::mark(z_sw);
+             EcAssert(helper_data.count(i) > 0);
+             pft_erasures.insert(i1);
+             known_subchunks[i0].substr_of(helper_data[i],
+@@ -641,8 +650,12 @@
+           }
+         }
+       } // recover all erasures
+-    } // planes of particular order
+-  } // order
++  });
++  auto merged4 = four::now();
++  recovered_data.at(lost_chunk).swap(out4);
++  std::memcpy(recovered_data.at(lost_chunk).c_str(), region4.slice(q*t), full4);
++  four::metrics["merge_s"] = four::now()-merged4;
++  U_buf.clear();
+ 
+   return 0;
+ }

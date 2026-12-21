@@ -1,0 +1,4233 @@
+{
+  "alpha": 262144,
+  "block_bytes": 33554432,
+  "dropped_samples": 0,
+  "helper_bytes": 293601280,
+  "helper_count": 35,
+  "input_preparation": "offline full healthy-file staging then extraction of only legal quarter-blocks; not a repair I/O or network measurement",
+  "jerasure_counts": {
+    "mds": {
+      "calls": 65536,
+      "data_erasure_cases": 65536,
+      "decoding_matrix_inverse_branch": 65536,
+      "parity_only_cases": 0
+    },
+    "note": "inverse counts predict the exact branch in unchanged jerasure_matrix_decode; they are not an internal wrapper on inversion",
+    "pft_2_2": {
+      "calls": 1769472,
+      "data_erasure_cases": 196608,
+      "decoding_matrix_inverse_branch": 0,
+      "parity_only_cases": 1572864
+    },
+    "total_calls": 1835008
+  },
+  "k": 32,
+  "lost_index": 0,
+  "m": 4,
+  "measurement": {
+    "phases": [
+      {
+        "phase": "parameter_query",
+        "thread_cpu_s": 0.00021933399999995995,
+        "wall_s": 0.000219247
+      },
+      {
+        "phase": "adapter_repair_including_core_and_cleanup",
+        "thread_cpu_s": 5.142449296,
+        "wall_s": 5.144342935
+      }
+    ],
+    "thread_cpu_s": 5.142674122000001,
+    "wall_s": 5.144569378
+  },
+  "mode": "actual",
+  "observe": true,
+  "prepare_seconds_excluded": 0.732130381,
+  "process_peak_rss_kib": 1841280,
+  "sample_count": 1283,
+  "sample_hz": 250,
+  "sampler_error": "",
+  "samples": [
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 108944,
+      "pc": 94641991084432,
+      "samples": 4,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 109024,
+      "pc": 94641991084512,
+      "samples": 2,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 109200,
+      "pc": 94641991084688,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 109296,
+      "pc": 94641991084784,
+      "samples": 2,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 110432,
+      "pc": 94641991085920,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 110688,
+      "pc": 94641991086176,
+      "samples": 2,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 110848,
+      "pc": 94641991086336,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 166714,
+      "pc": 94641991142202,
+      "samples": 1,
+      "symbol": "__wrap_jerasure_matrix_decode",
+      "symbol_addr": 94641991142176,
+      "symbol_offset": 26
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 166766,
+      "pc": 94641991142254,
+      "samples": 1,
+      "symbol": "__wrap_jerasure_matrix_decode",
+      "symbol_addr": 94641991142176,
+      "symbol_offset": 78
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 166774,
+      "pc": 94641991142262,
+      "samples": 1,
+      "symbol": "__wrap_jerasure_matrix_decode",
+      "symbol_addr": 94641991142176,
+      "symbol_offset": 86
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 235528,
+      "pc": 94641991211016,
+      "samples": 1,
+      "symbol": "std::pair<std::_Rb_tree_iterator<int>, bool> std::_Rb_tree<int, int, std::_Identity<int>, std::less<int>, std::allocator<int> >::_M_insert_unique<int const&>(int const&)",
+      "symbol_addr": 94641991210960,
+      "symbol_offset": 56
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 235605,
+      "pc": 94641991211093,
+      "samples": 1,
+      "symbol": "std::pair<std::_Rb_tree_iterator<int>, bool> std::_Rb_tree<int, int, std::_Identity<int>, std::less<int>, std::allocator<int> >::_M_insert_unique<int const&>(int const&)",
+      "symbol_addr": 94641991210960,
+      "symbol_offset": 133
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 235725,
+      "pc": 94641991211213,
+      "samples": 1,
+      "symbol": "std::pair<std::_Rb_tree_iterator<int>, bool> std::_Rb_tree<int, int, std::_Identity<int>, std::less<int>, std::allocator<int> >::_M_insert_unique<int const&>(int const&)",
+      "symbol_addr": 94641991210960,
+      "symbol_offset": 253
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 257696,
+      "pc": 94641991233184,
+      "samples": 1,
+      "symbol": "std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, ceph::buffer::v15_2_0::list> >*)",
+      "symbol_addr": 94641991233184,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 257733,
+      "pc": 94641991233221,
+      "samples": 1,
+      "symbol": "std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, ceph::buffer::v15_2_0::list> >*)",
+      "symbol_addr": 94641991233184,
+      "symbol_offset": 37
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 257742,
+      "pc": 94641991233230,
+      "samples": 3,
+      "symbol": "std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, ceph::buffer::v15_2_0::list> >*)",
+      "symbol_addr": 94641991233184,
+      "symbol_offset": 46
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 257759,
+      "pc": 94641991233247,
+      "samples": 2,
+      "symbol": "std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, ceph::buffer::v15_2_0::list> >*)",
+      "symbol_addr": 94641991233184,
+      "symbol_offset": 63
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 257763,
+      "pc": 94641991233251,
+      "samples": 1,
+      "symbol": "std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, ceph::buffer::v15_2_0::list> >*)",
+      "symbol_addr": 94641991233184,
+      "symbol_offset": 67
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 257776,
+      "pc": 94641991233264,
+      "samples": 2,
+      "symbol": "std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, ceph::buffer::v15_2_0::list> >*)",
+      "symbol_addr": 94641991233184,
+      "symbol_offset": 80
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 257803,
+      "pc": 94641991233291,
+      "samples": 1,
+      "symbol": "std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, ceph::buffer::v15_2_0::list> >*)",
+      "symbol_addr": 94641991233184,
+      "symbol_offset": 107
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 258102,
+      "pc": 94641991233590,
+      "samples": 1,
+      "symbol": "std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, ceph::buffer::v15_2_0::list> >*)",
+      "symbol_addr": 94641991233184,
+      "symbol_offset": 406
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 258310,
+      "pc": 94641991233798,
+      "samples": 1,
+      "symbol": "std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, ceph::buffer::v15_2_0::list> >*)",
+      "symbol_addr": 94641991233184,
+      "symbol_offset": 614
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 258376,
+      "pc": 94641991233864,
+      "samples": 1,
+      "symbol": "std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, ceph::buffer::v15_2_0::list> >*)",
+      "symbol_addr": 94641991233184,
+      "symbol_offset": 680
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 258630,
+      "pc": 94641991234118,
+      "samples": 1,
+      "symbol": "std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, ceph::buffer::v15_2_0::list> >*)",
+      "symbol_addr": 94641991233184,
+      "symbol_offset": 934
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 258699,
+      "pc": 94641991234187,
+      "samples": 1,
+      "symbol": "std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, ceph::buffer::v15_2_0::list> >*)",
+      "symbol_addr": 94641991233184,
+      "symbol_offset": 1003
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 258722,
+      "pc": 94641991234210,
+      "samples": 2,
+      "symbol": "std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, ceph::buffer::v15_2_0::list> >*)",
+      "symbol_addr": 94641991233184,
+      "symbol_offset": 1026
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 258789,
+      "pc": 94641991234277,
+      "samples": 1,
+      "symbol": "std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, ceph::buffer::v15_2_0::list> >*)",
+      "symbol_addr": 94641991233184,
+      "symbol_offset": 1093
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 258794,
+      "pc": 94641991234282,
+      "samples": 2,
+      "symbol": "std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, ceph::buffer::v15_2_0::list> >*)",
+      "symbol_addr": 94641991233184,
+      "symbol_offset": 1098
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 258802,
+      "pc": 94641991234290,
+      "samples": 1,
+      "symbol": "std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, ceph::buffer::v15_2_0::list> >*)",
+      "symbol_addr": 94641991233184,
+      "symbol_offset": 1106
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 258817,
+      "pc": 94641991234305,
+      "samples": 1,
+      "symbol": "std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, ceph::buffer::v15_2_0::list> >*)",
+      "symbol_addr": 94641991233184,
+      "symbol_offset": 1121
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 258881,
+      "pc": 94641991234369,
+      "samples": 1,
+      "symbol": "std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_erase(std::_Rb_tree_node<std::pair<int const, ceph::buffer::v15_2_0::list> >*)",
+      "symbol_addr": 94641991233184,
+      "symbol_offset": 1185
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 260448,
+      "pc": 94641991235936,
+      "samples": 1,
+      "symbol": "std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<int const, ceph::buffer::v15_2_0::list> >, int const&)",
+      "symbol_addr": 94641991235936,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 260613,
+      "pc": 94641991236101,
+      "samples": 3,
+      "symbol": "std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<int const, ceph::buffer::v15_2_0::list> >, int const&)",
+      "symbol_addr": 94641991235936,
+      "symbol_offset": 165
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 260623,
+      "pc": 94641991236111,
+      "samples": 1,
+      "symbol": "std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<int const, ceph::buffer::v15_2_0::list> >, int const&)",
+      "symbol_addr": 94641991235936,
+      "symbol_offset": 175
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 260772,
+      "pc": 94641991236260,
+      "samples": 2,
+      "symbol": "std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<int const, ceph::buffer::v15_2_0::list> >, int const&)",
+      "symbol_addr": 94641991235936,
+      "symbol_offset": 324
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 260778,
+      "pc": 94641991236266,
+      "samples": 1,
+      "symbol": "std::_Rb_tree<int, std::pair<int const, ceph::buffer::v15_2_0::list>, std::_Select1st<std::pair<int const, ceph::buffer::v15_2_0::list> >, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::_M_get_insert_hint_unique_pos(std::_Rb_tree_const_iterator<std::pair<int const, ceph::buffer::v15_2_0::list> >, int const&)",
+      "symbol_addr": 94641991235936,
+      "symbol_offset": 330
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 271499,
+      "pc": 94641991246987,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 275555,
+      "pc": 94641991251043,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::get_plane_vector(int, int*) const",
+      "symbol_addr": 94641991250992,
+      "symbol_offset": 51
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 275597,
+      "pc": 94641991251085,
+      "samples": 2,
+      "symbol": "ec::ErasureCodeClay::get_plane_vector(int, int*) const",
+      "symbol_addr": 94641991250992,
+      "symbol_offset": 93
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 279140,
+      "pc": 94641991254628,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 279144,
+      "pc": 94641991254632,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 279169,
+      "pc": 94641991254657,
+      "samples": 4,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 279209,
+      "pc": 94641991254697,
+      "samples": 2,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 279239,
+      "pc": 94641991254727,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 279244,
+      "pc": 94641991254732,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 279249,
+      "pc": 94641991254737,
+      "samples": 2,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 279258,
+      "pc": 94641991254746,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 279260,
+      "pc": 94641991254748,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 279307,
+      "pc": 94641991254795,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 279609,
+      "pc": 94641991255097,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",
+      "symbol_addr": 94641991254816,
+      "symbol_offset": 281
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 279628,
+      "pc": 94641991255116,
+      "samples": 4,
+      "symbol": "ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",
+      "symbol_addr": 94641991254816,
+      "symbol_offset": 300
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 279661,
+      "pc": 94641991255149,
+      "samples": 2,
+      "symbol": "ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",
+      "symbol_addr": 94641991254816,
+      "symbol_offset": 333
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 279724,
+      "pc": 94641991255212,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",
+      "symbol_addr": 94641991254816,
+      "symbol_offset": 396
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 279776,
+      "pc": 94641991255264,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",
+      "symbol_addr": 94641991254816,
+      "symbol_offset": 448
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 280052,
+      "pc": 94641991255540,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",
+      "symbol_addr": 94641991254816,
+      "symbol_offset": 724
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 280085,
+      "pc": 94641991255573,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",
+      "symbol_addr": 94641991254816,
+      "symbol_offset": 757
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 280171,
+      "pc": 94641991255659,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",
+      "symbol_addr": 94641991254816,
+      "symbol_offset": 843
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 280245,
+      "pc": 94641991255733,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",
+      "symbol_addr": 94641991254816,
+      "symbol_offset": 917
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 280419,
+      "pc": 94641991255907,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",
+      "symbol_addr": 94641991254816,
+      "symbol_offset": 1091
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 280423,
+      "pc": 94641991255911,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",
+      "symbol_addr": 94641991254816,
+      "symbol_offset": 1095
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 280620,
+      "pc": 94641991256108,
+      "samples": 4,
+      "symbol": "ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",
+      "symbol_addr": 94641991254816,
+      "symbol_offset": 1292
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 280644,
+      "pc": 94641991256132,
+      "samples": 2,
+      "symbol": "ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",
+      "symbol_addr": 94641991254816,
+      "symbol_offset": 1316
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 280653,
+      "pc": 94641991256141,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",
+      "symbol_addr": 94641991254816,
+      "symbol_offset": 1325
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 280812,
+      "pc": 94641991256300,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",
+      "symbol_addr": 94641991254816,
+      "symbol_offset": 1484
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 280879,
+      "pc": 94641991256367,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",
+      "symbol_addr": 94641991254816,
+      "symbol_offset": 1551
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 280928,
+      "pc": 94641991256416,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",
+      "symbol_addr": 94641991254816,
+      "symbol_offset": 1600
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 281015,
+      "pc": 94641991256503,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",
+      "symbol_addr": 94641991254816,
+      "symbol_offset": 1687
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 281134,
+      "pc": 94641991256622,
+      "samples": 2,
+      "symbol": "ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",
+      "symbol_addr": 94641991254816,
+      "symbol_offset": 1806
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 281146,
+      "pc": 94641991256634,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",
+      "symbol_addr": 94641991254816,
+      "symbol_offset": 1818
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 281221,
+      "pc": 94641991256709,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::decode_uncoupled(std::set<int, std::less<int>, std::allocator<int> > const&, int, int)",
+      "symbol_addr": 94641991254816,
+      "symbol_offset": 1893
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 282381,
+      "pc": 94641991257869,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 1053
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 283861,
+      "pc": 94641991259349,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 2533
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 284077,
+      "pc": 94641991259565,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 2749
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 284153,
+      "pc": 94641991259641,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 2825
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 284160,
+      "pc": 94641991259648,
+      "samples": 3,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 2832
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 284172,
+      "pc": 94641991259660,
+      "samples": 5,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 2844
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 284176,
+      "pc": 94641991259664,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 2848
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 284181,
+      "pc": 94641991259669,
+      "samples": 2,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 2853
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 284241,
+      "pc": 94641991259729,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 2913
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 284316,
+      "pc": 94641991259804,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 2988
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 284325,
+      "pc": 94641991259813,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 2997
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 284364,
+      "pc": 94641991259852,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 3036
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 284393,
+      "pc": 94641991259881,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 3065
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 284400,
+      "pc": 94641991259888,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 3072
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 284732,
+      "pc": 94641991260220,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 3404
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 284757,
+      "pc": 94641991260245,
+      "samples": 2,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 3429
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 284765,
+      "pc": 94641991260253,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 3437
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 284772,
+      "pc": 94641991260260,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 3444
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 284843,
+      "pc": 94641991260331,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 3515
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 284846,
+      "pc": 94641991260334,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 3518
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 284933,
+      "pc": 94641991260421,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 3605
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 284937,
+      "pc": 94641991260425,
+      "samples": 3,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 3609
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 284965,
+      "pc": 94641991260453,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 3637
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 284971,
+      "pc": 94641991260459,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 3643
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 285049,
+      "pc": 94641991260537,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 3721
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 285057,
+      "pc": 94641991260545,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 3729
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 285062,
+      "pc": 94641991260550,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 3734
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 285161,
+      "pc": 94641991260649,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 3833
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 285742,
+      "pc": 94641991261230,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 4414
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 285784,
+      "pc": 94641991261272,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 4456
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 285788,
+      "pc": 94641991261276,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 4460
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 285797,
+      "pc": 94641991261285,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 4469
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 285976,
+      "pc": 94641991261464,
+      "samples": 5,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 4648
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 285984,
+      "pc": 94641991261472,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 4656
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 285988,
+      "pc": 94641991261476,
+      "samples": 22,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 4660
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 285992,
+      "pc": 94641991261480,
+      "samples": 6,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 4664
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 286008,
+      "pc": 94641991261496,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 4680
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 286148,
+      "pc": 94641991261636,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 4820
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 286202,
+      "pc": 94641991261690,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 4874
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 286227,
+      "pc": 94641991261715,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 4899
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 286236,
+      "pc": 94641991261724,
+      "samples": 2,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 4908
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 289416,
+      "pc": 94641991264904,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 8088
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 289614,
+      "pc": 94641991265102,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 8286
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 289623,
+      "pc": 94641991265111,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 8295
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 289635,
+      "pc": 94641991265123,
+      "samples": 5,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 8307
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 289639,
+      "pc": 94641991265127,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 8311
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 289644,
+      "pc": 94641991265132,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 8316
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 289938,
+      "pc": 94641991265426,
+      "samples": 4,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 8610
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 289946,
+      "pc": 94641991265434,
+      "samples": 3,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 8618
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 289950,
+      "pc": 94641991265438,
+      "samples": 24,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 8622
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 289954,
+      "pc": 94641991265442,
+      "samples": 3,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 8626
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 289959,
+      "pc": 94641991265447,
+      "samples": 6,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 8631
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 289980,
+      "pc": 94641991265468,
+      "samples": 3,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 8652
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 290207,
+      "pc": 94641991265695,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 8879
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 290211,
+      "pc": 94641991265699,
+      "samples": 4,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 8883
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 290228,
+      "pc": 94641991265716,
+      "samples": 9,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 8900
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 290237,
+      "pc": 94641991265725,
+      "samples": 4,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 8909
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 290316,
+      "pc": 94641991265804,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 8988
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 290459,
+      "pc": 94641991265947,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 9131
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 290654,
+      "pc": 94641991266142,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 9326
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 290741,
+      "pc": 94641991266229,
+      "samples": 9,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 9413
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 290745,
+      "pc": 94641991266233,
+      "samples": 3,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 9417
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 290750,
+      "pc": 94641991266238,
+      "samples": 6,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 9422
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 290755,
+      "pc": 94641991266243,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 9427
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 290762,
+      "pc": 94641991266250,
+      "samples": 12,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 9434
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 290766,
+      "pc": 94641991266254,
+      "samples": 2,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 9438
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 290771,
+      "pc": 94641991266259,
+      "samples": 4,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 9443
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 290784,
+      "pc": 94641991266272,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 9456
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 290794,
+      "pc": 94641991266282,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 9466
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 290900,
+      "pc": 94641991266388,
+      "samples": 2,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 9572
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 290909,
+      "pc": 94641991266397,
+      "samples": 6,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 9581
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 290921,
+      "pc": 94641991266409,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 9593
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 290935,
+      "pc": 94641991266423,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 9607
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 290946,
+      "pc": 94641991266434,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 9618
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 291118,
+      "pc": 94641991266606,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 9790
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 291181,
+      "pc": 94641991266669,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 9853
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 291512,
+      "pc": 94641991267000,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 10184
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 291529,
+      "pc": 94641991267017,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 10201
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 291551,
+      "pc": 94641991267039,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 10223
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 291665,
+      "pc": 94641991267153,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 10337
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 292057,
+      "pc": 94641991267545,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 10729
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 292087,
+      "pc": 94641991267575,
+      "samples": 3,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 10759
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 292091,
+      "pc": 94641991267579,
+      "samples": 2,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 10763
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 292096,
+      "pc": 94641991267584,
+      "samples": 2,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 10768
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 292117,
+      "pc": 94641991267605,
+      "samples": 3,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 10789
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 292122,
+      "pc": 94641991267610,
+      "samples": 2,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 10794
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 292194,
+      "pc": 94641991267682,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 10866
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 292496,
+      "pc": 94641991267984,
+      "samples": 2,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 11168
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 292500,
+      "pc": 94641991267988,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 11172
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 293287,
+      "pc": 94641991268775,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 11959
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 293435,
+      "pc": 94641991268923,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 12107
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 293575,
+      "pc": 94641991269063,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 12247
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 293596,
+      "pc": 94641991269084,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 12268
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 293601,
+      "pc": 94641991269089,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 12273
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 295536,
+      "pc": 94641991271024,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeClay::repair_one_lost_chunk(std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, std::set<int, std::less<int>, std::allocator<int> >&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >&, int, std::vector<std::pair<int, int>, std::allocator<std::pair<int, int> > >&)",
+      "symbol_addr": 94641991256816,
+      "symbol_offset": 14208
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 329715,
+      "pc": 94641991305203,
+      "samples": 1,
+      "symbol": "ec::EcAssert(bool)",
+      "symbol_addr": 94641991305184,
+      "symbol_offset": 19
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 329729,
+      "pc": 94641991305217,
+      "samples": 1,
+      "symbol": "ec::EcAssert(bool)",
+      "symbol_addr": 94641991305184,
+      "symbol_offset": 33
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 332987,
+      "pc": 94641991308475,
+      "samples": 1,
+      "symbol": "std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >::operator[](int const&)",
+      "symbol_addr": 94641991308400,
+      "symbol_offset": 75
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 357344,
+      "pc": 94641991332832,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeJerasure::decode_chunks(std::set<int, std::less<int>, std::allocator<int> > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >*)",
+      "symbol_addr": 94641991332832,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 357642,
+      "pc": 94641991333130,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeJerasure::decode_chunks(std::set<int, std::less<int>, std::allocator<int> > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >*)",
+      "symbol_addr": 94641991332832,
+      "symbol_offset": 298
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 357740,
+      "pc": 94641991333228,
+      "samples": 2,
+      "symbol": "ec::ErasureCodeJerasure::decode_chunks(std::set<int, std::less<int>, std::allocator<int> > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >*)",
+      "symbol_addr": 94641991332832,
+      "symbol_offset": 396
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 357768,
+      "pc": 94641991333256,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeJerasure::decode_chunks(std::set<int, std::less<int>, std::allocator<int> > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >*)",
+      "symbol_addr": 94641991332832,
+      "symbol_offset": 424
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 357772,
+      "pc": 94641991333260,
+      "samples": 3,
+      "symbol": "ec::ErasureCodeJerasure::decode_chunks(std::set<int, std::less<int>, std::allocator<int> > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >*)",
+      "symbol_addr": 94641991332832,
+      "symbol_offset": 428
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 357776,
+      "pc": 94641991333264,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeJerasure::decode_chunks(std::set<int, std::less<int>, std::allocator<int> > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >*)",
+      "symbol_addr": 94641991332832,
+      "symbol_offset": 432
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 357802,
+      "pc": 94641991333290,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeJerasure::decode_chunks(std::set<int, std::less<int>, std::allocator<int> > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >*)",
+      "symbol_addr": 94641991332832,
+      "symbol_offset": 458
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 357818,
+      "pc": 94641991333306,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeJerasure::decode_chunks(std::set<int, std::less<int>, std::allocator<int> > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >*)",
+      "symbol_addr": 94641991332832,
+      "symbol_offset": 474
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 357860,
+      "pc": 94641991333348,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeJerasure::decode_chunks(std::set<int, std::less<int>, std::allocator<int> > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >*)",
+      "symbol_addr": 94641991332832,
+      "symbol_offset": 516
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 357890,
+      "pc": 94641991333378,
+      "samples": 2,
+      "symbol": "ec::ErasureCodeJerasure::decode_chunks(std::set<int, std::less<int>, std::allocator<int> > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >*)",
+      "symbol_addr": 94641991332832,
+      "symbol_offset": 546
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 357942,
+      "pc": 94641991333430,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeJerasure::decode_chunks(std::set<int, std::less<int>, std::allocator<int> > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >*)",
+      "symbol_addr": 94641991332832,
+      "symbol_offset": 598
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 357958,
+      "pc": 94641991333446,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeJerasure::decode_chunks(std::set<int, std::less<int>, std::allocator<int> > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >*)",
+      "symbol_addr": 94641991332832,
+      "symbol_offset": 614
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 358048,
+      "pc": 94641991333536,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeJerasure::decode_chunks(std::set<int, std::less<int>, std::allocator<int> > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >*)",
+      "symbol_addr": 94641991332832,
+      "symbol_offset": 704
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 358235,
+      "pc": 94641991333723,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeJerasure::decode_chunks(std::set<int, std::less<int>, std::allocator<int> > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >*)",
+      "symbol_addr": 94641991332832,
+      "symbol_offset": 891
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 358325,
+      "pc": 94641991333813,
+      "samples": 1,
+      "symbol": "ec::ErasureCodeJerasure::decode_chunks(std::set<int, std::less<int>, std::allocator<int> > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > > const&, std::map<int, ceph::buffer::v15_2_0::list, std::less<int>, std::allocator<std::pair<int const, ceph::buffer::v15_2_0::list> > >*)",
+      "symbol_addr": 94641991332832,
+      "symbol_offset": 981
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 368272,
+      "pc": 94641991343760,
+      "samples": 19,
+      "symbol": "galois_single_multiply",
+      "symbol_addr": 94641991343760,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 368297,
+      "pc": 94641991343785,
+      "samples": 20,
+      "symbol": "galois_single_multiply",
+      "symbol_addr": 94641991343760,
+      "symbol_offset": 25
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 368315,
+      "pc": 94641991343803,
+      "samples": 1,
+      "symbol": "galois_single_multiply",
+      "symbol_addr": 94641991343760,
+      "symbol_offset": 43
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 368330,
+      "pc": 94641991343818,
+      "samples": 4,
+      "symbol": "galois_single_multiply",
+      "symbol_addr": 94641991343760,
+      "symbol_offset": 58
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 368338,
+      "pc": 94641991343826,
+      "samples": 1,
+      "symbol": "galois_single_multiply",
+      "symbol_addr": 94641991343760,
+      "symbol_offset": 66
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 368363,
+      "pc": 94641991343851,
+      "samples": 4,
+      "symbol": "galois_single_multiply",
+      "symbol_addr": 94641991343760,
+      "symbol_offset": 91
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 368366,
+      "pc": 94641991343854,
+      "samples": 1,
+      "symbol": "galois_single_multiply",
+      "symbol_addr": 94641991343760,
+      "symbol_offset": 94
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 368372,
+      "pc": 94641991343860,
+      "samples": 1,
+      "symbol": "galois_single_multiply",
+      "symbol_addr": 94641991343760,
+      "symbol_offset": 100
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 368422,
+      "pc": 94641991343910,
+      "samples": 5,
+      "symbol": "galois_single_multiply",
+      "symbol_addr": 94641991343760,
+      "symbol_offset": 150
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 368424,
+      "pc": 94641991343912,
+      "samples": 1,
+      "symbol": "galois_single_multiply",
+      "symbol_addr": 94641991343760,
+      "symbol_offset": 152
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 368426,
+      "pc": 94641991343914,
+      "samples": 1,
+      "symbol": "galois_single_multiply",
+      "symbol_addr": 94641991343760,
+      "symbol_offset": 154
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 368428,
+      "pc": 94641991343916,
+      "samples": 15,
+      "symbol": "galois_single_multiply",
+      "symbol_addr": 94641991343760,
+      "symbol_offset": 156
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 368880,
+      "pc": 94641991344368,
+      "samples": 1,
+      "symbol": "galois_w08_region_multiply",
+      "symbol_addr": 94641991344368,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 368901,
+      "pc": 94641991344389,
+      "samples": 1,
+      "symbol": "galois_w08_region_multiply",
+      "symbol_addr": 94641991344368,
+      "symbol_offset": 21
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 368933,
+      "pc": 94641991344421,
+      "samples": 1,
+      "symbol": "galois_w08_region_multiply",
+      "symbol_addr": 94641991344368,
+      "symbol_offset": 53
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 369895,
+      "pc": 94641991345383,
+      "samples": 1,
+      "symbol": "galois_w32_region_xor",
+      "symbol_addr": 94641991345328,
+      "symbol_offset": 55
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 369915,
+      "pc": 94641991345403,
+      "samples": 1,
+      "symbol": "galois_w32_region_xor",
+      "symbol_addr": 94641991345328,
+      "symbol_offset": 75
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 369925,
+      "pc": 94641991345413,
+      "samples": 1,
+      "symbol": "galois_w32_region_xor",
+      "symbol_addr": 94641991345328,
+      "symbol_offset": 85
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 372441,
+      "pc": 94641991347929,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 153
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 372448,
+      "pc": 94641991347936,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 160
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 372472,
+      "pc": 94641991347960,
+      "samples": 2,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 184
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 372779,
+      "pc": 94641991348267,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 491
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 372824,
+      "pc": 94641991348312,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 536
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 372828,
+      "pc": 94641991348316,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 540
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 372856,
+      "pc": 94641991348344,
+      "samples": 2,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 568
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 372861,
+      "pc": 94641991348349,
+      "samples": 2,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 573
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 372863,
+      "pc": 94641991348351,
+      "samples": 4,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 575
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 372954,
+      "pc": 94641991348442,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 666
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 372968,
+      "pc": 94641991348456,
+      "samples": 3,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 680
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 372977,
+      "pc": 94641991348465,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 689
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 372986,
+      "pc": 94641991348474,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 698
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 372990,
+      "pc": 94641991348478,
+      "samples": 2,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 702
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 372993,
+      "pc": 94641991348481,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 705
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 373007,
+      "pc": 94641991348495,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 719
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 373437,
+      "pc": 94641991348925,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1149
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 373442,
+      "pc": 94641991348930,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1154
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 373584,
+      "pc": 94641991349072,
+      "samples": 2,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1296
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 373589,
+      "pc": 94641991349077,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1301
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 373593,
+      "pc": 94641991349081,
+      "samples": 8,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1305
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 373601,
+      "pc": 94641991349089,
+      "samples": 4,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1313
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 373617,
+      "pc": 94641991349105,
+      "samples": 6,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1329
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 373621,
+      "pc": 94641991349109,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1333
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 373660,
+      "pc": 94641991349148,
+      "samples": 5,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1372
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 373663,
+      "pc": 94641991349151,
+      "samples": 5,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1375
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 373666,
+      "pc": 94641991349154,
+      "samples": 12,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1378
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 373674,
+      "pc": 94641991349162,
+      "samples": 5,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1386
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 373678,
+      "pc": 94641991349166,
+      "samples": 2,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1390
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 373683,
+      "pc": 94641991349171,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1395
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 373712,
+      "pc": 94641991349200,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1424
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 373744,
+      "pc": 94641991349232,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1456
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 373750,
+      "pc": 94641991349238,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1462
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 373758,
+      "pc": 94641991349246,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1470
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 373960,
+      "pc": 94641991349448,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1672
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 374007,
+      "pc": 94641991349495,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1719
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 374021,
+      "pc": 94641991349509,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1733
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 374040,
+      "pc": 94641991349528,
+      "samples": 3,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1752
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 374045,
+      "pc": 94641991349533,
+      "samples": 2,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1757
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 374054,
+      "pc": 94641991349542,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1766
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 374058,
+      "pc": 94641991349546,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1770
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 374070,
+      "pc": 94641991349558,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1782
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 374227,
+      "pc": 94641991349715,
+      "samples": 1,
+      "symbol": "jerasure_invert_matrix",
+      "symbol_addr": 94641991347776,
+      "symbol_offset": 1939
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 374770,
+      "pc": 94641991350258,
+      "samples": 1,
+      "symbol": "jerasure_make_decoding_matrix",
+      "symbol_addr": 94641991350080,
+      "symbol_offset": 178
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 374789,
+      "pc": 94641991350277,
+      "samples": 1,
+      "symbol": "jerasure_make_decoding_matrix",
+      "symbol_addr": 94641991350080,
+      "symbol_offset": 197
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 376277,
+      "pc": 94641991351765,
+      "samples": 1,
+      "symbol": "jerasure_erasures_to_erased",
+      "symbol_addr": 94641991351696,
+      "symbol_offset": 69
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 376294,
+      "pc": 94641991351782,
+      "samples": 2,
+      "symbol": "jerasure_erasures_to_erased",
+      "symbol_addr": 94641991351696,
+      "symbol_offset": 86
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 377197,
+      "pc": 94641991352685,
+      "samples": 1,
+      "symbol": "jerasure_matrix_dotprod",
+      "symbol_addr": 94641991352480,
+      "symbol_offset": 205
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 377205,
+      "pc": 94641991352693,
+      "samples": 1,
+      "symbol": "jerasure_matrix_dotprod",
+      "symbol_addr": 94641991352480,
+      "symbol_offset": 213
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 377331,
+      "pc": 94641991352819,
+      "samples": 1,
+      "symbol": "jerasure_matrix_dotprod",
+      "symbol_addr": 94641991352480,
+      "symbol_offset": 339
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 377393,
+      "pc": 94641991352881,
+      "samples": 2,
+      "symbol": "jerasure_matrix_dotprod",
+      "symbol_addr": 94641991352480,
+      "symbol_offset": 401
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 377422,
+      "pc": 94641991352910,
+      "samples": 1,
+      "symbol": "jerasure_matrix_dotprod",
+      "symbol_addr": 94641991352480,
+      "symbol_offset": 430
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 377463,
+      "pc": 94641991352951,
+      "samples": 3,
+      "symbol": "jerasure_matrix_dotprod",
+      "symbol_addr": 94641991352480,
+      "symbol_offset": 471
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 377593,
+      "pc": 94641991353081,
+      "samples": 1,
+      "symbol": "jerasure_matrix_dotprod",
+      "symbol_addr": 94641991352480,
+      "symbol_offset": 601
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 377661,
+      "pc": 94641991353149,
+      "samples": 2,
+      "symbol": "jerasure_matrix_dotprod",
+      "symbol_addr": 94641991352480,
+      "symbol_offset": 669
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 377665,
+      "pc": 94641991353153,
+      "samples": 1,
+      "symbol": "jerasure_matrix_dotprod",
+      "symbol_addr": 94641991352480,
+      "symbol_offset": 673
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 377754,
+      "pc": 94641991353242,
+      "samples": 1,
+      "symbol": "jerasure_matrix_dotprod",
+      "symbol_addr": 94641991352480,
+      "symbol_offset": 762
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 377835,
+      "pc": 94641991353323,
+      "samples": 1,
+      "symbol": "jerasure_matrix_dotprod",
+      "symbol_addr": 94641991352480,
+      "symbol_offset": 843
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 377960,
+      "pc": 94641991353448,
+      "samples": 1,
+      "symbol": "jerasure_matrix_decode",
+      "symbol_addr": 94641991353440,
+      "symbol_offset": 8
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 378263,
+      "pc": 94641991353751,
+      "samples": 1,
+      "symbol": "jerasure_matrix_decode",
+      "symbol_addr": 94641991353440,
+      "symbol_offset": 311
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 378411,
+      "pc": 94641991353899,
+      "samples": 1,
+      "symbol": "jerasure_matrix_decode",
+      "symbol_addr": 94641991353440,
+      "symbol_offset": 459
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 378474,
+      "pc": 94641991353962,
+      "samples": 1,
+      "symbol": "jerasure_matrix_decode",
+      "symbol_addr": 94641991353440,
+      "symbol_offset": 522
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 409696,
+      "pc": 94641991385184,
+      "samples": 1,
+      "symbol": "gf_set_region_data",
+      "symbol_addr": 94641991385184,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 409914,
+      "pc": 94641991385402,
+      "samples": 1,
+      "symbol": "gf_set_region_data",
+      "symbol_addr": 94641991385184,
+      "symbol_offset": 218
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 409956,
+      "pc": 94641991385444,
+      "samples": 1,
+      "symbol": "gf_set_region_data",
+      "symbol_addr": 94641991385184,
+      "symbol_offset": 260
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 409969,
+      "pc": 94641991385457,
+      "samples": 1,
+      "symbol": "gf_set_region_data",
+      "symbol_addr": 94641991385184,
+      "symbol_offset": 273
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 409973,
+      "pc": 94641991385461,
+      "samples": 1,
+      "symbol": "gf_set_region_data",
+      "symbol_addr": 94641991385184,
+      "symbol_offset": 277
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 409977,
+      "pc": 94641991385465,
+      "samples": 1,
+      "symbol": "gf_set_region_data",
+      "symbol_addr": 94641991385184,
+      "symbol_offset": 281
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 410056,
+      "pc": 94641991385544,
+      "samples": 3,
+      "symbol": "gf_set_region_data",
+      "symbol_addr": 94641991385184,
+      "symbol_offset": 360
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 410067,
+      "pc": 94641991385555,
+      "samples": 8,
+      "symbol": "gf_set_region_data",
+      "symbol_addr": 94641991385184,
+      "symbol_offset": 371
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 410821,
+      "pc": 94641991386309,
+      "samples": 1,
+      "symbol": "gf_multby_one",
+      "symbol_addr": 94641991386208,
+      "symbol_offset": 101
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 411171,
+      "pc": 94641991386659,
+      "samples": 1,
+      "symbol": "gf_multby_one",
+      "symbol_addr": 94641991386208,
+      "symbol_offset": 451
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 411176,
+      "pc": 94641991386664,
+      "samples": 1,
+      "symbol": "gf_multby_one",
+      "symbol_addr": 94641991386208,
+      "symbol_offset": 456
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 411181,
+      "pc": 94641991386669,
+      "samples": 1,
+      "symbol": "gf_multby_one",
+      "symbol_addr": 94641991386208,
+      "symbol_offset": 461
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 411186,
+      "pc": 94641991386674,
+      "samples": 2,
+      "symbol": "gf_multby_one",
+      "symbol_addr": 94641991386208,
+      "symbol_offset": 466
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 411190,
+      "pc": 94641991386678,
+      "samples": 2,
+      "symbol": "gf_multby_one",
+      "symbol_addr": 94641991386208,
+      "symbol_offset": 470
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 411218,
+      "pc": 94641991386706,
+      "samples": 1,
+      "symbol": "gf_multby_one",
+      "symbol_addr": 94641991386208,
+      "symbol_offset": 498
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 489716,
+      "pc": 94641991465204,
+      "samples": 2,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 489728,
+      "pc": 94641991465216,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 489732,
+      "pc": 94641991465220,
+      "samples": 3,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 489740,
+      "pc": 94641991465228,
+      "samples": 9,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 490934,
+      "pc": 94641991466422,
+      "samples": 3,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 490960,
+      "pc": 94641991466448,
+      "samples": 3,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 490965,
+      "pc": 94641991466453,
+      "samples": 10,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 490969,
+      "pc": 94641991466457,
+      "samples": 9,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 490972,
+      "pc": 94641991466460,
+      "samples": 9,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 490980,
+      "pc": 94641991466468,
+      "samples": 64,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 490983,
+      "pc": 94641991466471,
+      "samples": 101,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 490987,
+      "pc": 94641991466475,
+      "samples": 3,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 491036,
+      "pc": 94641991466524,
+      "samples": 2,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+      "module_base": 94641990975488,
+      "module_offset": 491043,
+      "pc": 94641991466531,
+      "samples": 2,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 661311,
+      "pc": 139720021034815,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 661531,
+      "pc": 139720021035035,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 665248,
+      "pc": 139720021038752,
+      "samples": 7,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 665260,
+      "pc": 139720021038764,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 665292,
+      "pc": 139720021038796,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 665295,
+      "pc": 139720021038799,
+      "samples": 4,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 665349,
+      "pc": 139720021038853,
+      "samples": 6,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 665389,
+      "pc": 139720021038893,
+      "samples": 4,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 665407,
+      "pc": 139720021038911,
+      "samples": 4,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 665506,
+      "pc": 139720021039010,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 665539,
+      "pc": 139720021039043,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 665546,
+      "pc": 139720021039050,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 665555,
+      "pc": 139720021039059,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 665581,
+      "pc": 139720021039085,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 665600,
+      "pc": 139720021039104,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 665602,
+      "pc": 139720021039106,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 665604,
+      "pc": 139720021039108,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 665608,
+      "pc": 139720021039112,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 665610,
+      "pc": 139720021039114,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 666112,
+      "pc": 139720021039616,
+      "samples": 2,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 666122,
+      "pc": 139720021039626,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 666126,
+      "pc": 139720021039630,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 666141,
+      "pc": 139720021039645,
+      "samples": 2,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 666145,
+      "pc": 139720021039649,
+      "samples": 3,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 670748,
+      "pc": 139720021044252,
+      "samples": 3,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 670797,
+      "pc": 139720021044301,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 670882,
+      "pc": 139720021044386,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 670903,
+      "pc": 139720021044407,
+      "samples": 3,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 670907,
+      "pc": 139720021044411,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 670911,
+      "pc": 139720021044415,
+      "samples": 4,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 670918,
+      "pc": 139720021044422,
+      "samples": 2,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 670923,
+      "pc": 139720021044427,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 670952,
+      "pc": 139720021044456,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 670961,
+      "pc": 139720021044465,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 670969,
+      "pc": 139720021044473,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 670973,
+      "pc": 139720021044477,
+      "samples": 11,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 676011,
+      "pc": 139720021049515,
+      "samples": 2,
+      "symbol": "malloc",
+      "symbol_addr": 139720021049504,
+      "symbol_offset": 11
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 676044,
+      "pc": 139720021049548,
+      "samples": 4,
+      "symbol": "malloc",
+      "symbol_addr": 139720021049504,
+      "symbol_offset": 44
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 676065,
+      "pc": 139720021049569,
+      "samples": 2,
+      "symbol": "malloc",
+      "symbol_addr": 139720021049504,
+      "symbol_offset": 65
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 676074,
+      "pc": 139720021049578,
+      "samples": 1,
+      "symbol": "malloc",
+      "symbol_addr": 139720021049504,
+      "symbol_offset": 74
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 676357,
+      "pc": 139720021049861,
+      "samples": 5,
+      "symbol": "malloc",
+      "symbol_addr": 139720021049504,
+      "symbol_offset": 357
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 676366,
+      "pc": 139720021049870,
+      "samples": 1,
+      "symbol": "malloc",
+      "symbol_addr": 139720021049504,
+      "symbol_offset": 366
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 676383,
+      "pc": 139720021049887,
+      "samples": 1,
+      "symbol": "malloc",
+      "symbol_addr": 139720021049504,
+      "symbol_offset": 383
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 676386,
+      "pc": 139720021049890,
+      "samples": 4,
+      "symbol": "malloc",
+      "symbol_addr": 139720021049504,
+      "symbol_offset": 386
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 676393,
+      "pc": 139720021049897,
+      "samples": 1,
+      "symbol": "malloc",
+      "symbol_addr": 139720021049504,
+      "symbol_offset": 393
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 676396,
+      "pc": 139720021049900,
+      "samples": 6,
+      "symbol": "malloc",
+      "symbol_addr": 139720021049504,
+      "symbol_offset": 396
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 676400,
+      "pc": 139720021049904,
+      "samples": 4,
+      "symbol": "malloc",
+      "symbol_addr": 139720021049504,
+      "symbol_offset": 400
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 676413,
+      "pc": 139720021049917,
+      "samples": 3,
+      "symbol": "malloc",
+      "symbol_addr": 139720021049504,
+      "symbol_offset": 413
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 676418,
+      "pc": 139720021049922,
+      "samples": 2,
+      "symbol": "malloc",
+      "symbol_addr": 139720021049504,
+      "symbol_offset": 418
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 676832,
+      "pc": 139720021050336,
+      "samples": 1,
+      "symbol": "free",
+      "symbol_addr": 139720021050336,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 676846,
+      "pc": 139720021050350,
+      "samples": 3,
+      "symbol": "free",
+      "symbol_addr": 139720021050336,
+      "symbol_offset": 14
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 676855,
+      "pc": 139720021050359,
+      "samples": 5,
+      "symbol": "free",
+      "symbol_addr": 139720021050336,
+      "symbol_offset": 23
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 676866,
+      "pc": 139720021050370,
+      "samples": 2,
+      "symbol": "free",
+      "symbol_addr": 139720021050336,
+      "symbol_offset": 34
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 676869,
+      "pc": 139720021050373,
+      "samples": 3,
+      "symbol": "free",
+      "symbol_addr": 139720021050336,
+      "symbol_offset": 37
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 676873,
+      "pc": 139720021050377,
+      "samples": 4,
+      "symbol": "free",
+      "symbol_addr": 139720021050336,
+      "symbol_offset": 41
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 676885,
+      "pc": 139720021050389,
+      "samples": 4,
+      "symbol": "free",
+      "symbol_addr": 139720021050336,
+      "symbol_offset": 53
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 676898,
+      "pc": 139720021050402,
+      "samples": 1,
+      "symbol": "free",
+      "symbol_addr": 139720021050336,
+      "symbol_offset": 66
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 676942,
+      "pc": 139720021050446,
+      "samples": 1,
+      "symbol": "free",
+      "symbol_addr": 139720021050336,
+      "symbol_offset": 110
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 676950,
+      "pc": 139720021050454,
+      "samples": 7,
+      "symbol": "free",
+      "symbol_addr": 139720021050336,
+      "symbol_offset": 118
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 1174267,
+      "pc": 139720021547771,
+      "samples": 18,
+      "symbol": "munmap",
+      "symbol_addr": 139720021547760,
+      "symbol_offset": 11
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 1764996,
+      "pc": 139720022138500,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 1765011,
+      "pc": 139720022138515,
+      "samples": 4,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 1765145,
+      "pc": 139720022138649,
+      "samples": 15,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 1765166,
+      "pc": 139720022138670,
+      "samples": 6,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 1765182,
+      "pc": 139720022138686,
+      "samples": 2,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 1765206,
+      "pc": 139720022138710,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 1765994,
+      "pc": 139720022139498,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 1766001,
+      "pc": 139720022139505,
+      "samples": 3,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 1766022,
+      "pc": 139720022139526,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 1766029,
+      "pc": 139720022139533,
+      "samples": 5,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 1766127,
+      "pc": 139720022139631,
+      "samples": 9,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 1766147,
+      "pc": 139720022139651,
+      "samples": 12,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 1766719,
+      "pc": 139720022140223,
+      "samples": 1,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 1766739,
+      "pc": 139720022140243,
+      "samples": 3,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "module_base": 139720020373504,
+      "module_offset": 1768186,
+      "pc": 139720022141690,
+      "samples": 112,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+      "module_base": 139720022777856,
+      "module_offset": 651472,
+      "pc": 139720023429328,
+      "samples": 5,
+      "symbol": "",
+      "symbol_addr": 0,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+      "module_base": 139720022777856,
+      "module_offset": 707600,
+      "pc": 139720023485456,
+      "samples": 7,
+      "symbol": "operator delete(void*)",
+      "symbol_addr": 139720023485456,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+      "module_base": 139720022777856,
+      "module_offset": 715137,
+      "pc": 139720023492993,
+      "samples": 4,
+      "symbol": "operator new(unsigned long)",
+      "symbol_addr": 139720023492976,
+      "symbol_offset": 17
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+      "module_base": 139720022777856,
+      "module_offset": 715153,
+      "pc": 139720023493009,
+      "samples": 1,
+      "symbol": "operator new(unsigned long)",
+      "symbol_addr": 139720023492976,
+      "symbol_offset": 33
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+      "module_base": 139720022777856,
+      "module_offset": 812901,
+      "pc": 139720023590757,
+      "samples": 1,
+      "symbol": "std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)",
+      "symbol_addr": 139720023590656,
+      "symbol_offset": 101
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+      "module_base": 139720022777856,
+      "module_offset": 812920,
+      "pc": 139720023590776,
+      "samples": 1,
+      "symbol": "std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)",
+      "symbol_addr": 139720023590656,
+      "symbol_offset": 120
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+      "module_base": 139720022777856,
+      "module_offset": 812946,
+      "pc": 139720023590802,
+      "samples": 1,
+      "symbol": "std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)",
+      "symbol_addr": 139720023590656,
+      "symbol_offset": 146
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+      "module_base": 139720022777856,
+      "module_offset": 812964,
+      "pc": 139720023590820,
+      "samples": 3,
+      "symbol": "std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)",
+      "symbol_addr": 139720023590656,
+      "symbol_offset": 164
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+      "module_base": 139720022777856,
+      "module_offset": 812972,
+      "pc": 139720023590828,
+      "samples": 3,
+      "symbol": "std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)",
+      "symbol_addr": 139720023590656,
+      "symbol_offset": 172
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+      "module_base": 139720022777856,
+      "module_offset": 812980,
+      "pc": 139720023590836,
+      "samples": 5,
+      "symbol": "std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)",
+      "symbol_addr": 139720023590656,
+      "symbol_offset": 180
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+      "module_base": 139720022777856,
+      "module_offset": 813032,
+      "pc": 139720023590888,
+      "samples": 2,
+      "symbol": "std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)",
+      "symbol_addr": 139720023590656,
+      "symbol_offset": 232
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6",
+      "module_base": 139720022777856,
+      "module_offset": 813103,
+      "pc": 139720023590959,
+      "samples": 1,
+      "symbol": "std::_Rb_tree_insert_and_rebalance(bool, std::_Rb_tree_node_base*, std::_Rb_tree_node_base*, std::_Rb_tree_node_base&)",
+      "symbol_addr": 139720023590656,
+      "symbol_offset": 303
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 475008,
+      "pc": 139720030003072,
+      "samples": 2,
+      "symbol": "ceph::buffer::v15_2_0::ptr::ptr(ceph::buffer::v15_2_0::ptr const&)",
+      "symbol_addr": 139720030003072,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 475036,
+      "pc": 139720030003100,
+      "samples": 4,
+      "symbol": "ceph::buffer::v15_2_0::ptr::ptr(ceph::buffer::v15_2_0::ptr const&)",
+      "symbol_addr": 139720030003072,
+      "symbol_offset": 28
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 475088,
+      "pc": 139720030003152,
+      "samples": 3,
+      "symbol": "ceph::buffer::v15_2_0::ptr::ptr(ceph::buffer::v15_2_0::ptr const&, unsigned int, unsigned int)",
+      "symbol_addr": 139720030003152,
+      "symbol_offset": 0
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 475100,
+      "pc": 139720030003164,
+      "samples": 1,
+      "symbol": "ceph::buffer::v15_2_0::ptr::ptr(ceph::buffer::v15_2_0::ptr const&, unsigned int, unsigned int)",
+      "symbol_addr": 139720030003152,
+      "symbol_offset": 12
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 475112,
+      "pc": 139720030003176,
+      "samples": 1,
+      "symbol": "ceph::buffer::v15_2_0::ptr::ptr(ceph::buffer::v15_2_0::ptr const&, unsigned int, unsigned int)",
+      "symbol_addr": 139720030003152,
+      "symbol_offset": 24
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 475123,
+      "pc": 139720030003187,
+      "samples": 1,
+      "symbol": "ceph::buffer::v15_2_0::ptr::ptr(ceph::buffer::v15_2_0::ptr const&, unsigned int, unsigned int)",
+      "symbol_addr": 139720030003152,
+      "symbol_offset": 35
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 475133,
+      "pc": 139720030003197,
+      "samples": 14,
+      "symbol": "ceph::buffer::v15_2_0::ptr::ptr(ceph::buffer::v15_2_0::ptr const&, unsigned int, unsigned int)",
+      "symbol_addr": 139720030003152,
+      "symbol_offset": 45
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 475332,
+      "pc": 139720030003396,
+      "samples": 3,
+      "symbol": "ceph::buffer::v15_2_0::ptr::release()",
+      "symbol_addr": 139720030003392,
+      "symbol_offset": 4
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 475335,
+      "pc": 139720030003399,
+      "samples": 1,
+      "symbol": "ceph::buffer::v15_2_0::ptr::release()",
+      "symbol_addr": 139720030003392,
+      "symbol_offset": 7
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 475342,
+      "pc": 139720030003406,
+      "samples": 2,
+      "symbol": "ceph::buffer::v15_2_0::ptr::release()",
+      "symbol_addr": 139720030003392,
+      "symbol_offset": 14
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 475351,
+      "pc": 139720030003415,
+      "samples": 3,
+      "symbol": "ceph::buffer::v15_2_0::ptr::release()",
+      "symbol_addr": 139720030003392,
+      "symbol_offset": 23
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 475376,
+      "pc": 139720030003440,
+      "samples": 1,
+      "symbol": "ceph::buffer::v15_2_0::ptr::release()",
+      "symbol_addr": 139720030003392,
+      "symbol_offset": 48
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 475380,
+      "pc": 139720030003444,
+      "samples": 25,
+      "symbol": "ceph::buffer::v15_2_0::ptr::release()",
+      "symbol_addr": 139720030003392,
+      "symbol_offset": 52
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 475382,
+      "pc": 139720030003446,
+      "samples": 1,
+      "symbol": "ceph::buffer::v15_2_0::ptr::release()",
+      "symbol_addr": 139720030003392,
+      "symbol_offset": 54
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 475879,
+      "pc": 139720030003943,
+      "samples": 1,
+      "symbol": "ceph::buffer::v15_2_0::ptr::c_str() const",
+      "symbol_addr": 139720030003936,
+      "symbol_offset": 7
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 475891,
+      "pc": 139720030003955,
+      "samples": 3,
+      "symbol": "ceph::buffer::v15_2_0::ptr::c_str() const",
+      "symbol_addr": 139720030003936,
+      "symbol_offset": 19
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 475939,
+      "pc": 139720030004003,
+      "samples": 1,
+      "symbol": "ceph::buffer::v15_2_0::ptr::c_str()",
+      "symbol_addr": 139720030003984,
+      "symbol_offset": 19
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 482324,
+      "pc": 139720030010388,
+      "samples": 4,
+      "symbol": "ceph::buffer::v15_2_0::ptr_node::dispose_if_hypercombined(ceph::buffer::v15_2_0::ptr_node*)",
+      "symbol_addr": 139720030010384,
+      "symbol_offset": 4
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 482332,
+      "pc": 139720030010396,
+      "samples": 1,
+      "symbol": "ceph::buffer::v15_2_0::ptr_node::dispose_if_hypercombined(ceph::buffer::v15_2_0::ptr_node*)",
+      "symbol_addr": 139720030010384,
+      "symbol_offset": 12
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 482337,
+      "pc": 139720030010401,
+      "samples": 1,
+      "symbol": "ceph::buffer::v15_2_0::ptr_node::dispose_if_hypercombined(ceph::buffer::v15_2_0::ptr_node*)",
+      "symbol_addr": 139720030010384,
+      "symbol_offset": 17
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 483469,
+      "pc": 139720030011533,
+      "samples": 2,
+      "symbol": "ceph::buffer::v15_2_0::ptr_node::cloner::operator()(ceph::buffer::v15_2_0::ptr_node const&)",
+      "symbol_addr": 139720030011520,
+      "symbol_offset": 13
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 483484,
+      "pc": 139720030011548,
+      "samples": 1,
+      "symbol": "ceph::buffer::v15_2_0::ptr_node::cloner::operator()(ceph::buffer::v15_2_0::ptr_node const&)",
+      "symbol_addr": 139720030011520,
+      "symbol_offset": 28
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 483496,
+      "pc": 139720030011560,
+      "samples": 1,
+      "symbol": "ceph::buffer::v15_2_0::ptr_node::cloner::operator()(ceph::buffer::v15_2_0::ptr_node const&)",
+      "symbol_addr": 139720030011520,
+      "symbol_offset": 40
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 483501,
+      "pc": 139720030011565,
+      "samples": 2,
+      "symbol": "ceph::buffer::v15_2_0::ptr_node::cloner::operator()(ceph::buffer::v15_2_0::ptr_node const&)",
+      "symbol_addr": 139720030011520,
+      "symbol_offset": 45
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 486966,
+      "pc": 139720030015030,
+      "samples": 2,
+      "symbol": "ceph::buffer::v15_2_0::list::substr_of(ceph::buffer::v15_2_0::list const&, unsigned int, unsigned int)",
+      "symbol_addr": 139720030015024,
+      "symbol_offset": 6
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 486986,
+      "pc": 139720030015050,
+      "samples": 2,
+      "symbol": "ceph::buffer::v15_2_0::list::substr_of(ceph::buffer::v15_2_0::list const&, unsigned int, unsigned int)",
+      "symbol_addr": 139720030015024,
+      "symbol_offset": 26
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 486995,
+      "pc": 139720030015059,
+      "samples": 1,
+      "symbol": "ceph::buffer::v15_2_0::list::substr_of(ceph::buffer::v15_2_0::list const&, unsigned int, unsigned int)",
+      "symbol_addr": 139720030015024,
+      "symbol_offset": 35
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 487072,
+      "pc": 139720030015136,
+      "samples": 1,
+      "symbol": "ceph::buffer::v15_2_0::list::substr_of(ceph::buffer::v15_2_0::list const&, unsigned int, unsigned int)",
+      "symbol_addr": 139720030015024,
+      "symbol_offset": 112
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 487113,
+      "pc": 139720030015177,
+      "samples": 2,
+      "symbol": "ceph::buffer::v15_2_0::list::substr_of(ceph::buffer::v15_2_0::list const&, unsigned int, unsigned int)",
+      "symbol_addr": 139720030015024,
+      "symbol_offset": 153
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 487116,
+      "pc": 139720030015180,
+      "samples": 6,
+      "symbol": "ceph::buffer::v15_2_0::list::substr_of(ceph::buffer::v15_2_0::list const&, unsigned int, unsigned int)",
+      "symbol_addr": 139720030015024,
+      "symbol_offset": 156
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 487237,
+      "pc": 139720030015301,
+      "samples": 1,
+      "symbol": "ceph::buffer::v15_2_0::list::substr_of(ceph::buffer::v15_2_0::list const&, unsigned int, unsigned int)",
+      "symbol_addr": 139720030015024,
+      "symbol_offset": 277
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 487268,
+      "pc": 139720030015332,
+      "samples": 1,
+      "symbol": "ceph::buffer::v15_2_0::list::substr_of(ceph::buffer::v15_2_0::list const&, unsigned int, unsigned int)",
+      "symbol_addr": 139720030015024,
+      "symbol_offset": 308
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 487319,
+      "pc": 139720030015383,
+      "samples": 1,
+      "symbol": "ceph::buffer::v15_2_0::list::substr_of(ceph::buffer::v15_2_0::list const&, unsigned int, unsigned int)",
+      "symbol_addr": 139720030015024,
+      "symbol_offset": 359
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 487333,
+      "pc": 139720030015397,
+      "samples": 3,
+      "symbol": "ceph::buffer::v15_2_0::list::substr_of(ceph::buffer::v15_2_0::list const&, unsigned int, unsigned int)",
+      "symbol_addr": 139720030015024,
+      "symbol_offset": 373
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 492239,
+      "pc": 139720030020303,
+      "samples": 1,
+      "symbol": "ceph::buffer::v15_2_0::list::c_str()",
+      "symbol_addr": 139720030020288,
+      "symbol_offset": 15
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 492738,
+      "pc": 139720030020802,
+      "samples": 2,
+      "symbol": "ceph::buffer::v15_2_0::list::rebuild_aligned_size_and_memory(unsigned int, unsigned int, unsigned int)",
+      "symbol_addr": 139720030020672,
+      "symbol_offset": 130
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 492752,
+      "pc": 139720030020816,
+      "samples": 5,
+      "symbol": "ceph::buffer::v15_2_0::list::rebuild_aligned_size_and_memory(unsigned int, unsigned int, unsigned int)",
+      "symbol_addr": 139720030020672,
+      "symbol_offset": 144
+    },
+    {
+      "module": "/usr/lib/x86_64-linux-gnu/librados.so.2",
+      "module_base": 139720029528064,
+      "module_offset": 493266,
+      "pc": 139720030021330,
+      "samples": 1,
+      "symbol": "ceph::buffer::v15_2_0::list::rebuild_aligned_size_and_memory(unsigned int, unsigned int, unsigned int)",
+      "symbol_addr": 139720030020672,
+      "symbol_offset": 658
+    }
+  ],
+  "sampling_kind": "thread CPU clock signal; interrupted instruction PC only, self samples, no call tree",
+  "schema_version": 1,
+  "source_run": "/home/gc/projects/arcs/experiments/001_baseline/results/block32_mib/runs/k32_lost00_r1",
+  "subchunk_bytes": 128,
+  "verification": {
+    "bytes_equal": true,
+    "expected_sha256": "354908277a77df57f9429124cab48d07d6e84c7428665669203627f5b647ee00",
+    "original_read_after_measurement": true,
+    "sha256": "354908277a77df57f9429124cab48d07d6e84c7428665669203627f5b647ee00",
+    "source_missing": true
+  }
+}

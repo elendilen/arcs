@@ -1,0 +1,34 @@
+{
+  "healthy_inputs_verified": 171,
+  "source_stripes": 5,
+  "network_outputs_checked_again": 70,
+  "schedules_independently_checked": 312,
+  "binary_replays_identical": 77,
+  "unsuccessful": [
+    "screen_k36_l00_p01_idle_b1_r1_replay__a01",
+    "screen_k36_l39_p08_busy_adaptive_r1__a01",
+    "confirm_k36_l39_p08_idle_b256_r5__a01",
+    "confirm_k36_l00_p08_busy_guided_r5__a01"
+  ],
+  "files_verified": {
+    "results/trials.jsonl": "4e0a912440b9ac42b82d18aca09c4de1c394c9a309e48e30c0c1df36d0301b18",
+    "results/selection.json": "2e3546d8f656fc3e48067798cdcaed6a68b61b90d600a21f8599bf950f3fe3e7",
+    "results/calibration/summary.json": "29e228da69f0ae9e8eac8a9d1d84233914c9a1c758b30040cc472610d54ceeda",
+    "results/analysis/report.json": "7441007e8a9c83d483904756572b8abdbc3f3652e8684c2ee60308a6c2df9f8c",
+    "results/analysis/worker_costs.csv": "a20d9d465abf4817a78622e4fae253c7461ac6e18715509bf49f65b443a1e864",
+    "scripts/analyze.py": "4216352f41e2547618b8eb512de2c55ffe4ffb410760ab0766b2982e5724b80a",
+    "scripts/calibrate.py": "36650c844ec4419d3c23128a7b0300aa5f1ee93f967ebd6871b61ba89606a438",
+    "scripts/execute.py": "56c89b3cd1487f26c126938f8f8c10d61242ecccb3cf3631e7e57b5b6245003e",
+    "scripts/export_pdf.py": "e923027f9c9d074dde32e23a115f3d395e7024f8f3c065be4bb0e444be064eb1",
+    "scripts/generate.py": "57c81f76f3ea978e421505b7653fae94dc0a31a0b36995a2bd579f13a25382a5",
+    "scripts/network.py": "9f26d95f508f49de42b5adeb379a2543e91d8d0372ab087b998d52c1e64b22d5",
+    "scripts/observe.py": "d36386b3c2604cb22449f30601e61f02dbdf6b7aad32124c8196b56d03551103",
+    "scripts/plot_comparisons.py": "0ed0d3d7e37bf3b439fa75e07a81f1a5540036aee514b0267184eee7dcf159b8",
+    "scripts/provenance.py": "605fe0487405d7e9cf1702cacecf63909af7ac8309a66de89639d18c6f34975e",
+    "scripts/run.py": "5fb3f972674c90a26cbc7f46923bfa65f99a5d7ef708061d975cb6dd6a636d64",
+    "scripts/test_analyze.py": "40c083754982b2c2931eae2f53cf873a0bb01db5f7ef6ce1a0b746e64f724fb5",
+    "scripts/test_network.py": "d25ef88fc24a6ea76f37e35149c9f949cd29f2f3c799dbaf09e0c67b87878c20",
+    "scripts/test_runner.py": "07bc4c6695b2ed1f31b3e82621f7a71b221a3143af4ef9245625816a633d2aea",
+    "scripts/verify_evidence.py": "0ba3625c9aece2a04832cf128b25f060480444c494d4d0600f7ac002c37833ca"
+  }
+}

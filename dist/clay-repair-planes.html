@@ -1,0 +1,96 @@
+<div id="clay-planes-learn">
+  <style>
+    #clay-planes-learn {
+      --read:var(--viz-series-1); --use:var(--viz-series-2); --done:var(--viz-series-3);
+      --edge:color-mix(in srgb,var(--foreground) 17%,var(--background));
+      display:grid; gap:14px; color:var(--foreground);
+    }
+    #clay-planes-learn .clay-grid { display:grid; grid-template-columns: minmax(48px,.62fr) repeat(4,minmax(0,1fr)); gap:6px; align-items:stretch }
+    #clay-planes-learn .clay-hd { display:grid; text-align:center; align-content:center; gap:1px; font-weight:500 }
+    #clay-planes-learn .clay-cell { display:grid; align-content:center; justify-items:center; border-radius:7px; min-height:54px; background:var(--background); border:1px solid var(--edge); gap:1px }
+    #clay-planes-learn .clay-cell small { font-size:12px }
+    #clay-planes-learn .clay-cell b { font-size:16px; font-weight:500 }
+    #clay-planes-learn .clay-cell.tint { background:color-mix(in srgb,var(--ink) 12%,var(--background)); border-color:color-mix(in srgb,var(--ink) 67%,var(--background)) }
+    #clay-planes-learn .read { --ink:var(--read) }
+    #clay-planes-learn .use { --ink:var(--use) }
+    #clay-planes-learn .done { --ink:var(--done) }
+    #clay-planes-learn .clay-cell.lost { border:1px dashed var(--red); background:color-mix(in srgb,var(--red) 6%,var(--background)) }
+    #clay-planes-learn .clay-cell.idle {color:var(--muted-foreground)}
+    #clay-planes-learn .clay-flow { display:grid; grid-template-columns: minmax(0,1fr) minmax(65px,.65fr) minmax(0,1fr); gap:5px; align-items:center; text-align:center; font-weight:500 }
+    #clay-planes-learn .clay-link {display:grid; justify-items:center; gap:2px; font-size:12px; font-weight:400}
+    #clay-planes-learn .clay-link svg { width:100%; max-width:108px; height:12px; color:var(--use) }
+    #clay-planes-learn .clay-lines {display:grid; gap:8px; padding:10px 0 1px; border-top:1px solid var(--edge)}
+    @media (max-width:430px) {
+      #clay-planes-learn .clay-grid { gap:3px }
+      #clay-planes-learn .clay-flow { font-size:13px }
+    }
+  </style>
+  <h3>Clay 2+2 · 修复丢失的块 A</h3>
+  <div class="viz-controls" role="group" aria-label="修复阶段">
+    <button class="btn" type="button" aria-pressed="true">1 选取子块</button>
+    <button class="btn" type="button" aria-pressed="false">2 跨平面解耦</button>
+    <button class="btn" type="button" aria-pressed="false">3 逐行 RS 解码</button>
+    <button class="btn" type="button" aria-pressed="false">4 恢复整块</button>
+  </div>
+  <div class="clay-grid" role="img"></div>
+  <div class="clay-lines" aria-live="polite"></div>
+  <script>
+    (()=>{
+      const el=document.getElementById('clay-planes-learn');
+      const buttons=[...el.querySelectorAll('button')];
+      const grid=el.querySelector('.clay-grid'), lines=el.querySelector('.clay-lines');
+      const actions=[
+        [['平面 0','读取','B₀、C₀、D₀'],['平面 1','读取','B₁、C₁、D₁']],
+        [['D₀、C₁','配对解耦','D′₀、C′₁'],['C₀、D₁','直接沿用','C′₀、D′₁']],
+        [['C′₀、D′₀','RS 解码','A₀、B′₀'],['C′₁、D′₁','RS 解码','A₁、B′₁']],
+        [['B₀、B′₀','配对求解','A₂'],['B₁、B′₁','配对求解','A₃']]
+      ];
+      function cell(step,row,col){
+        const name='ABCD'[col], label='₀₁₂₃'[row];
+        if(col===0) {
+          if(step===3||step===2&&row<2)return ['done',name+label,row<2?'已恢复':'新恢复'];
+          return ['lost',name+label,'丢失'];
+        }
+        if(row>1)return ['idle',name+label,'未读取'];
+        if(step===0)return ['read',name+label,'读取'];
+        if(col===1){
+          if(step===1)return ['read',name+label,'保留'];
+          if(step===2)return ['use','B′'+label,'中间值'];
+          return ['use','B'+label,'参与求解'];
+        }
+        if(step===1)return (col===3-row)?['use',name+label,'配对']:['read',name+label,'沿用'];
+        if(step===2)return ['read',name+'′'+label,'RS 输入'];
+        return ['idle',name+label,'已使用'];
+      }
+      function draw(value){
+        const s=Number.isInteger(value)&&value>=0&&value<4?value:0;
+        buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===s)));
+        let markup='<div></div>';
+        for(const c of 'ABCD')markup+='<div class="clay-hd">'+c+'<span class="text-small text-muted">'+('AB'.includes(c)?'数据块':'校验块')+'</span></div>';
+        const spoken=[];
+        for(let r=0;r<4;r++){
+          markup+='<div class="clay-hd">平面 '+r+'</div>';
+          spoken.push('平面 '+r);
+          for(let c=0;c<4;c++){
+            const [kind,n,t]=cell(s,r,c);
+            const cls=['read','use','done'].includes(kind)?kind+' tint':kind;
+            markup+='<div class="clay-cell '+cls+'"><b>'+n+'</b><small>'+t+'</small></div>';
+            spoken.push(n+' '+t);
+          }
+        }
+        grid.innerHTML=markup;
+        grid.setAttribute('aria-label',spoken.join('，'));
+        lines.innerHTML=actions[s].map(([a,b,c])=>'<div class="clay-flow"><span>'+a+'</span><span class="clay-link">'+b+'<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="1%" y1="6" x2="97%" y2="6"/><svg x="97%" overflow="visible"><path d="M-6 1L0 6L-6 11"/></svg></svg></span><span>'+c+'</span></div>').join('');
+      }
+      buttons.forEach((b,i)=>b.addEventListener('click',()=>{
+        draw(i);
+        window.openai?.setWidgetState?.({modelContent:{clayStage:b.textContent},privateContent:{step:i}})?.catch(()=>{});
+      }));
+      draw(window.openai?.widgetState?.privateContent?.step);
+      window.addEventListener('openai:set_globals',e=>{
+        const g=e.detail?.globals;
+        if(g&&Object.hasOwn(g,'widgetState'))draw(g.widgetState?.privateContent?.step);
+      });
+    })();
+  </script>
+</div>

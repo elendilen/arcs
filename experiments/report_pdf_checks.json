@@ -1,0 +1,28 @@
+{
+  "date": "2026-12-11",
+  "reports": [
+    {
+      "experiment": "001_baseline",
+      "pdfimages_embedded_main_images": 1,
+      "all_fonts_embedded_subset_and_unicode": true
+    },
+    {
+      "experiment": "002_profile",
+      "pdfimages_embedded_main_images": 10,
+      "all_fonts_embedded_subset_and_unicode": true
+    },
+    {
+      "experiment": "003_decode_profile",
+      "pdfimages_embedded_main_images": 2,
+      "all_fonts_embedded_subset_and_unicode": true
+    }
+  ],
+  "standalone_render_test": "passed: PDF copies rendered outside project; tables, Chinese and images visually checked",
+  "visual_pages_checked": [
+    "001:2",
+    "002:2",
+    "002:7",
+    "003:4"
+  ],
+  "report_and_asset_hashes_verified": true
+}

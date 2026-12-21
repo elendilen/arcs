@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "diagnostic_decodes": 5,
+  "byte_and_sha_verification": "5/5 passed",
+  "observed_cases": 4,
+  "sampler_errors": 0,
+  "dropped_samples": 0,
+  "microdecode_counts_match_static_prediction": true,
+  "plain_to_observed_wall_ratio_single_pair": 1.0813744949511916,
+  "single_pair_note": "This is one calibration pair, not a precise or repeated estimate of observation overhead. Diagnostic timings do not replace baseline timings.",
+  "split_core_fraction": 0.9861313268615438,
+  "sampling_note": "Self samples of interrupted instruction PCs; no inclusive call stack. Dynamic and ELF symbol-size matches are used, unresolved PCs retained.",
+  "raw_sha256": {
+    "k32_lost00_observed.json": "810db32d664c24aecaa130ee63e3c67c9c661e57b74c45fd393b23becd1bfe2b",
+    "k36_lost00_observed.json": "4b2c5db5f0de433e19278f29b79943174d8d4790cf61d8192791bcdd7f6c6843",
+    "k36_lost00_plain.json": "e441afc8f45bbe1cf7d7ad10a40f6d1119434666ddcd0633cd5bbe33784fb347",
+    "k36_lost00_split.json": "bf8150678a1500cf643d6a653ec6c3136ff3f269746941fe448cb37cb37dd0aa",
+    "k36_lost39_observed.json": "6048e940282ea419a0b5fea33f2c69a4dd2800e6f722e273ab108bdbc00f06ca"
+  }
+}

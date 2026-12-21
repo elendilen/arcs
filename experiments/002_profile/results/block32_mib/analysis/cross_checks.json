@@ -1,0 +1,17 @@
+{
+  "formal_trials": 48,
+  "conditions": 16,
+  "attempts": 48,
+  "repeats": 3,
+  "trace_max_closure_error_ns": 0,
+  "total_time_max_analyzer_delta_s": 3.552713678800501e-15,
+  "management_upper_below_io_lower_all_trials": true,
+  "storage_read_samples": 1200,
+  "storage_read_bytes_total": 0,
+  "runtime_binary_and_snapshot_fingerprints_match": true,
+  "all_owned_processes_stopped": true,
+  "baseline_figure_pairs": 1,
+  "profile_figure_pairs": 10,
+  "summary_sha256": "b8df8f746f0e96b867573bfb07faccc0d6441905e920d477fd1c0e0e2d20dc2a",
+  "attribution_sha256": "e5aed16911f9ff0d89cfd01aae76d6f2636d854d86aae53ca059bdc92d18a78e"
+}

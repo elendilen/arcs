@@ -1,0 +1,13 @@
+trial,category,samples,pct_of_all_cpu_samples
+k32_lost00_observed,plane_index_tree,149,11.61340607950117
+k32_lost00_observed,other_tree_container,116,9.041309431021045
+k32_lost00_observed,other_clay_instructions,3,0.2338269680436477
+k36_lost00_observed,plane_index_tree,753,15.36734693877551
+k36_lost00_observed,other_tree_container,488,9.959183673469388
+k36_lost00_observed,other_clay_instructions,15,0.30612244897959184
+k36_lost00_split,plane_index_tree,787,16.596372838464784
+k36_lost00_split,other_tree_container,461,9.72163644032054
+k36_lost00_split,other_clay_instructions,16,0.3374103753690426
+k36_lost39_observed,plane_index_tree,731,19.535008017103152
+k36_lost39_observed,other_tree_container,502,13.415285943345804
+k36_lost39_observed,other_clay_instructions,15,0.40085515766969537

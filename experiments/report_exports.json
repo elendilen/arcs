@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-11",
+  "renderer": {
+    "weasyprint": "66.0",
+    "Markdown": "3.8.2",
+    "pypdf": "5.9.0",
+    "Pillow": "12.3.0"
+  },
+  "exporter_sha256": "f2c77c69c509900b93cbccf1b70db426f63d4cb2ea326af8ca51b15c92e0d0e6",
+  "network_required_to_read_pdf": false,
+  "reports": [
+    {
+      "experiment": "001_baseline",
+      "title": "实验 001 报告：初始方案的修复时间",
+      "markdown": "experiments/001_baseline/report.md",
+      "markdown_sha256": "e8b50beeba75cec08df33e4a09b57b502f066502dcb9a5715e0a698baa204e99",
+      "pdf": "experiments/001_baseline/report.pdf",
+      "pdf_sha256": "e0b3d83c4995ac39ebd05047e3cf9a8f074d20fa0e1dd38953d2023a90ef86a1",
+      "pdf_bytes": 164813,
+      "pages": 3,
+      "source_images": 1,
+      "embedded_pdf_images": 1,
+      "image_draw_operations": 1,
+      "required_sections_text_verified": true,
+      "assets": [
+        {
+          "path": "experiments/001_baseline/results/block32_mib/analysis/figures/repair_time.png",
+          "sha256": "bb99bdd2e66ddce2acfecea8bb9119cecf14f24683cf6641e8622e3470c01878"
+        }
+      ]
+    },
+    {
+      "experiment": "002_profile",
+      "title": "实验 002 报告：宽条带修复的耗时分解",
+      "markdown": "experiments/002_profile/report.md",
+      "markdown_sha256": "e65a50f74cc935fe36e2064ba6d2032831d13d3bdcb1865bd674da19089a9e52",
+      "pdf": "experiments/002_profile/report.pdf",
+      "pdf_sha256": "d927e3c58e2fc45e48db9167e74f4645b87f439c9b9227deb76ad7ca09cb39f3",
+      "pdf_bytes": 1346675,
+      "pages": 13,
+      "source_images": 10,
+      "embedded_pdf_images": 10,
+      "image_draw_operations": 10,
+      "required_sections_text_verified": true,
+      "assets": [
+        {
+          "path": "experiments/002_profile/results/block32_mib/analysis/figures/io_vs_management.png",
+          "sha256": "27f4f21e1ae7e6c627f52375b04d617502e6bef62fdc14d54253e85dacdd1491"
+        },
+        {
+          "path": "experiments/002_profile/results/block32_mib/analysis/figures/breakdown_overview.png",
+          "sha256": "47f979db074206cfdce3d5b54ecd6551cafcdf42f18af9f28e4e0a8aa9536896"
+        },
+        {
+          "path": "experiments/002_profile/results/block32_mib/analysis/figures/breakdown_8_4.png",
+          "sha256": "18b692d7305517b5214a12599755b2b9a073de47e5ae8c10cdcfebc024503667"
+        },
+        {
+          "path": "experiments/002_profile/results/block32_mib/analysis/figures/breakdown_12_4.png",
+          "sha256": "dc5d1fc8e4514537505c9f61903f62dc5d50d880f22a26b8ac88d66e513bd4af"
+        },
+        {
+          "path": "experiments/002_profile/results/block32_mib/analysis/figures/breakdown_16_4.png",
+          "sha256": "0acb9d0719250bceb8cd042d4f03a7bdbe4073725b2253e11a4dedbbdecad511"
+        },
+        {
+          "path": "experiments/002_profile/results/block32_mib/analysis/figures/breakdown_20_4.png",
+          "sha256": "d937deb2b0a0b6ccc90271a5f8e4f8eef733c74019457589baf56ac580aab2a7"
+        },
+        {
+          "path": "experiments/002_profile/results/block32_mib/analysis/figures/breakdown_24_4.png",
+          "sha256": "862ba34ad6693c3ad2904706c73e9df043d1f369a314926d117e06dd04620d6c"
+        },
+        {
+          "path": "experiments/002_profile/results/block32_mib/analysis/figures/breakdown_28_4.png",
+          "sha256": "95afcfb849a32d47b9d467544a9330082531808d99b741aa54e14d96fd13e688"
+        },
+        {
+          "path": "experiments/002_profile/results/block32_mib/analysis/figures/breakdown_32_4.png",
+          "sha256": "3637969e8720de7469aec439b95b06adbfddebf30d57ef92903e42fb880a6f9d"
+        },
+        {
+          "path": "experiments/002_profile/results/block32_mib/analysis/figures/breakdown_36_4.png",
+          "sha256": "7bd59fec6fb2bef825a2368314a0d25941c1a547891b9487e42f11b41e3bfe1f"
+        }
+      ]
+    },
+    {
+      "experiment": "003_decode_profile",
+      "title": "实验 003 报告：为什么整体解码占比高",
+      "markdown": "experiments/003_decode_profile/report.md",
+      "markdown_sha256": "e2479e7edb7332c2e163253ac2081915c5b6590621bdd6d3a70a3dfda7953dc7",
+      "pdf": "experiments/003_decode_profile/report.pdf",
+      "pdf_sha256": "97dbf51e450b353f44d61b4912943e7fb67449a832bd8382a5e06b3e490d416b",
+      "pdf_bytes": 327474,
+      "pages": 5,
+      "source_images": 2,
+      "embedded_pdf_images": 2,
+      "image_draw_operations": 2,
+      "required_sections_text_verified": true,
+      "assets": [
+        {
+          "path": "experiments/003_decode_profile/results/figures/outer_breakdown.png",
+          "sha256": "d4a76e4974f23b89049db11f34a68165957ecad05e2c5605134234ccb392e8eb"
+        },
+        {
+          "path": "experiments/003_decode_profile/results/figures/cpu_hotspots.png",
+          "sha256": "fe8ca933900221f464d0dbd59e45fae670f68157218b3b071dc406c5be159629"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "source": "/home/gc/projects/arcs/ec/clay/erasure_code_clay.cc",
+  "source_sha256": "8e4230d9df6363ba76c45d0893700f0668e179d98b5232ad7166710d8b7a6657",
+  "original_object": "/home/gc/projects/arcs/build/ec/CMakeFiles/arcs_codec.dir/clay/erasure_code_clay.cc.o",
+  "debug_object": "/home/gc/projects/arcs/experiments/003_decode_profile/build/clay_debug.o",
+  "original_compile_command": "/usr/bin/c++ -I/home/gc/projects/arcs -I/home/gc/projects/arcs/ec/include -I/home/gc/projects/arcs/lib/json/include -I/home/gc/projects/arcs/ec -I/home/gc/projects/arcs/ec/clay -I/home/gc/projects/arcs/ec/jerasure -isystem /home/gc/projects/arcs/.deps/clay_limit_ceph/usr/include -isystem /home/gc/projects/arcs/lib/ec/gf-complete/include -isystem /home/gc/projects/arcs/lib/ec/jerasure/include -O3 -DNDEBUG -fPIC -std=gnu++20 -o ec/CMakeFiles/arcs_codec.dir/clay/erasure_code_clay.cc.o -c /home/gc/projects/arcs/ec/clay/erasure_code_clay.cc",
+  "debug_compile_argv": [
+    "/usr/bin/c++",
+    "-g",
+    "-I/home/gc/projects/arcs",
+    "-I/home/gc/projects/arcs/ec/include",
+    "-I/home/gc/projects/arcs/lib/json/include",
+    "-I/home/gc/projects/arcs/ec",
+    "-I/home/gc/projects/arcs/ec/clay",
+    "-I/home/gc/projects/arcs/ec/jerasure",
+    "-isystem",
+    "/home/gc/projects/arcs/.deps/clay_limit_ceph/usr/include",
+    "-isystem",
+    "/home/gc/projects/arcs/lib/ec/gf-complete/include",
+    "-isystem",
+    "/home/gc/projects/arcs/lib/ec/jerasure/include",
+    "-O3",
+    "-DNDEBUG",
+    "-fPIC",
+    "-std=gnu++20",
+    "-o",
+    "/home/gc/projects/arcs/experiments/003_decode_profile/build/clay_debug.o",
+    "-c",
+    "/home/gc/projects/arcs/ec/clay/erasure_code_clay.cc"
+  ],
+  "sections": {
+    ".text": {
+      "sha256": {
+        "original": "bad31c69a5698c25eddd21563b4a0aaa9f4f672316e4ebfdfa02427bc20056ed",
+        "debug": "bad31c69a5698c25eddd21563b4a0aaa9f4f672316e4ebfdfa02427bc20056ed"
+      },
+      "equal": true
+    },
+    ".text.unlikely": {
+      "sha256": {
+        "original": "60d0bfd8c4ed66f0867161e6f244f6b4bab5e99660b23afd052e84ef7b6bf3c0",
+        "debug": "60d0bfd8c4ed66f0867161e6f244f6b4bab5e99660b23afd052e84ef7b6bf3c0"
+      },
+      "equal": true
+    }
+  },
+  "line_mapping_usable": true,
+  "debug_object_sha256": "b02049d39ea9812898d37ea4c95f2c18db91923ee8cf72374639503e534cfa8b",
+  "original_object_sha256": "5983400220a401a9e2ef2dcf9dc213a80ea8f7c56029f98893fed1959c077220"
+}

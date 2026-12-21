@@ -1,0 +1,243 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "checks": [
+    {
+      "request_id": "repair_000",
+      "lost_index": 0,
+      "source_missing": true,
+      "bytes_equal": true,
+      "expected_sha256": "354908277a77df57f9429124cab48d07d6e84c7428665669203627f5b647ee00",
+      "actual_sha256": "354908277a77df57f9429124cab48d07d6e84c7428665669203627f5b647ee00",
+      "helper_count": 19,
+      "helper_bytes": 159383552,
+      "reported_status": "success"
+    }
+  ],
+  "environment": "single-host virtual nodes; shared CPU, NIC and disks",
+  "failure_injection": "none",
+  "run_id": "local_27a4058acc794186",
+  "k": 16,
+  "m": 4,
+  "block_bytes": 33554432,
+  "logical_nodes": 20,
+  "physical_hosts": 1,
+  "stripes": 1,
+  "max_inflight": 1,
+  "coordinator_returncode": 0,
+  "coordinator_wall_seconds": 2.7210393290006323,
+  "elapsed_seconds": 15.382644251003512,
+  "all_owned_processes_stopped": true,
+  "owned_process_exit_codes": [
+    {
+      "pid": 1979487,
+      "program": "redis-server",
+      "returncode": 0
+    },
+    {
+      "pid": 1979488,
+      "program": "redis-server",
+      "returncode": 0
+    },
+    {
+      "pid": 1979489,
+      "program": "redis-server",
+      "returncode": 0
+    },
+    {
+      "pid": 1979490,
+      "program": "redis-server",
+      "returncode": 0
+    },
+    {
+      "pid": 1979491,
+      "program": "redis-server",
+      "returncode": 0
+    },
+    {
+      "pid": 1979492,
+      "program": "redis-server",
+      "returncode": 0
+    },
+    {
+      "pid": 1979493,
+      "program": "redis-server",
+      "returncode": 0
+    },
+    {
+      "pid": 1979494,
+      "program": "redis-server",
+      "returncode": 0
+    },
+    {
+      "pid": 1979495,
+      "program": "redis-server",
+      "returncode": 0
+    },
+    {
+      "pid": 1979496,
+      "program": "redis-server",
+      "returncode": 0
+    },
+    {
+      "pid": 1979497,
+      "program": "redis-server",
+      "returncode": 0
+    },
+    {
+      "pid": 1979498,
+      "program": "redis-server",
+      "returncode": 0
+    },
+    {
+      "pid": 1979499,
+      "program": "redis-server",
+      "returncode": 0
+    },
+    {
+      "pid": 1979503,
+      "program": "redis-server",
+      "returncode": 0
+    },
+    {
+      "pid": 1979513,
+      "program": "redis-server",
+      "returncode": 0
+    },
+    {
+      "pid": 1979515,
+      "program": "redis-server",
+      "returncode": 0
+    },
+    {
+      "pid": 1979517,
+      "program": "redis-server",
+      "returncode": 0
+    },
+    {
+      "pid": 1979520,
+      "program": "redis-server",
+      "returncode": 0
+    },
+    {
+      "pid": 1979521,
+      "program": "redis-server",
+      "returncode": 0
+    },
+    {
+      "pid": 1979528,
+      "program": "redis-server",
+      "returncode": 0
+    },
+    {
+      "pid": 1979587,
+      "program": "clay_tool",
+      "returncode": 0
+    },
+    {
+      "pid": 1979659,
+      "program": "data_worker",
+      "returncode": 0
+    },
+    {
+      "pid": 1979660,
+      "program": "data_worker",
+      "returncode": 0
+    },
+    {
+      "pid": 1979661,
+      "program": "data_worker",
+      "returncode": 0
+    },
+    {
+      "pid": 1979662,
+      "program": "data_worker",
+      "returncode": 0
+    },
+    {
+      "pid": 1979663,
+      "program": "data_worker",
+      "returncode": 0
+    },
+    {
+      "pid": 1979664,
+      "program": "data_worker",
+      "returncode": 0
+    },
+    {
+      "pid": 1979665,
+      "program": "data_worker",
+      "returncode": 0
+    },
+    {
+      "pid": 1979666,
+      "program": "data_worker",
+      "returncode": 0
+    },
+    {
+      "pid": 1979667,
+      "program": "data_worker",
+      "returncode": 0
+    },
+    {
+      "pid": 1979668,
+      "program": "data_worker",
+      "returncode": 0
+    },
+    {
+      "pid": 1979669,
+      "program": "data_worker",
+      "returncode": 0
+    },
+    {
+      "pid": 1979670,
+      "program": "data_worker",
+      "returncode": 0
+    },
+    {
+      "pid": 1979671,
+      "program": "data_worker",
+      "returncode": 0
+    },
+    {
+      "pid": 1979672,
+      "program": "data_worker",
+      "returncode": 0
+    },
+    {
+      "pid": 1979673,
+      "program": "data_worker",
+      "returncode": 0
+    },
+    {
+      "pid": 1979674,
+      "program": "data_worker",
+      "returncode": 0
+    },
+    {
+      "pid": 1979675,
+      "program": "data_worker",
+      "returncode": 0
+    },
+    {
+      "pid": 1979676,
+      "program": "data_worker",
+      "returncode": 0
+    },
+    {
+      "pid": 1979677,
+      "program": "data_worker",
+      "returncode": 0
+    },
+    {
+      "pid": 1979678,
+      "program": "data_worker",
+      "returncode": 0
+    },
+    {
+      "pid": 1979719,
+      "program": "coordinator",
+      "returncode": 0
+    }
+  ]
+}

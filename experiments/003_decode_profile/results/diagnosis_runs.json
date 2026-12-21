@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "purpose": "offline diagnosis of existing decode implementation; not an end-to-end repair benchmark",
+  "status": "passed",
+  "build_command": [
+    "c++",
+    "-O3",
+    "-DNDEBUG",
+    "-std=c++20",
+    "-D_FILE_OFFSET_BITS=64",
+    "-I.",
+    "-Iec/include",
+    "-Ilib/json/include",
+    "-I.deps/clay_limit_ceph/usr/include",
+    "/home/gc/projects/arcs/experiments/003_decode_profile/scripts/diagnose.cc",
+    "build/ec/libarcs_codec.a",
+    "build/lib/ec/libec_jerasure.a",
+    "build/libarcs_common.a",
+    "/usr/lib/x86_64-linux-gnu/librados.so.2",
+    "-lcrypto",
+    "-ldl",
+    "-pthread",
+    "-Wl,--export-dynamic",
+    "-Wl,--wrap=jerasure_matrix_decode",
+    "-o",
+    "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose"
+  ],
+  "source_sha256": "6c4a83fd3d6a480e8c7b63bfc6988d994d934b4cdf50fd518f9698596c3373cc",
+  "runner_sha256": "93dfcf9f0ca584ac87f5c5f84eb67fbb8b3138670e725f2a407834dbac91ffd7",
+  "binary_sha256": "45b99c348c90d88465b47a8cff0b962586432c0419103d3cd72ff86e15c41603",
+  "library_sha256": {
+    "build/ec/libarcs_codec.a": "27274254601a1cdc478656e3d6f4be09fb575b21144ff49783382da3d880d13c",
+    "build/lib/ec/libec_jerasure.a": "0b11a3a842622e8d36827959e5c813b4ac27b23f7e692bb8feaea47d7e7106c5",
+    "build/libarcs_common.a": "8d8e76b21519e4c1d313f981daf206a622ee38b2be7c2d54e21c6ddeafb0cc09",
+    "/usr/lib/x86_64-linux-gnu/librados.so.2": "f88ad5218d5b8ba432dc7485e178159c17dd33436b87de8dcb013c89a03f2085"
+  },
+  "runs": [
+    {
+      "id": "k36_lost00_plain",
+      "command": [
+        "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+        "/home/gc/projects/arcs/experiments/001_baseline/results/block32_mib/runs/k36_lost00_r1",
+        "/home/gc/projects/arcs/experiments/003_decode_profile/results/raw/k36_lost00_plain.json",
+        "actual",
+        "0"
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "launcher_wall_s": 19.263223663001554,
+      "measured_wall_s": 18.143476379,
+      "sample_count": 0,
+      "output_sha256": "e441afc8f45bbe1cf7d7ad10a40f6d1119434666ddcd0633cd5bbe33784fb347"
+    },
+    {
+      "id": "k36_lost00_observed",
+      "command": [
+        "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+        "/home/gc/projects/arcs/experiments/001_baseline/results/block32_mib/runs/k36_lost00_r1",
+        "/home/gc/projects/arcs/experiments/003_decode_profile/results/raw/k36_lost00_observed.json",
+        "actual",
+        "1"
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "launcher_wall_s": 20.567280383998877,
+      "measured_wall_s": 19.619892606,
+      "sample_count": 4900,
+      "output_sha256": "4b2c5db5f0de433e19278f29b79943174d8d4790cf61d8192791bcdd7f6c6843"
+    },
+    {
+      "id": "k36_lost39_observed",
+      "command": [
+        "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+        "/home/gc/projects/arcs/experiments/001_baseline/results/block32_mib/runs/k36_lost39_r1",
+        "/home/gc/projects/arcs/experiments/003_decode_profile/results/raw/k36_lost39_observed.json",
+        "actual",
+        "1"
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "launcher_wall_s": 16.707478828000603,
+      "measured_wall_s": 14.991823588,
+      "sample_count": 3742,
+      "output_sha256": "6048e940282ea419a0b5fea33f2c69a4dd2800e6f722e273ab108bdbc00f06ca"
+    },
+    {
+      "id": "k32_lost00_observed",
+      "command": [
+        "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+        "/home/gc/projects/arcs/experiments/001_baseline/results/block32_mib/runs/k32_lost00_r1",
+        "/home/gc/projects/arcs/experiments/003_decode_profile/results/raw/k32_lost00_observed.json",
+        "actual",
+        "1"
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "launcher_wall_s": 5.980265603007865,
+      "measured_wall_s": 5.144569378,
+      "sample_count": 1283,
+      "output_sha256": "810db32d664c24aecaa130ee63e3c67c9c661e57b74c45fd393b23becd1bfe2b"
+    },
+    {
+      "id": "k36_lost00_split",
+      "command": [
+        "/home/gc/projects/arcs/experiments/003_decode_profile/diagnose",
+        "/home/gc/projects/arcs/experiments/001_baseline/results/block32_mib/runs/k36_lost00_r1",
+        "/home/gc/projects/arcs/experiments/003_decode_profile/results/raw/k36_lost00_split.json",
+        "split",
+        "1"
+      ],
+      "status": "passed",
+      "returncode": 0,
+      "launcher_wall_s": 19.915523867995944,
+      "measured_wall_s": 18.994318517,
+      "sample_count": 4742,
+      "output_sha256": "bf8150678a1500cf643d6a653ec6c3136ff3f269746941fe448cb37cb37dd0aa"
+    }
+  ]
+}

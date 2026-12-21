@@ -1,0 +1,1147 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-09",
+  "project": "ARCS",
+  "reference_migration_manifest": "reference/migration_manifest.json",
+  "reference_migration_sha256": "9880513e75d97ae682da353a6ef1fb89e46da81c7cddf8d9c052e5e825805d08",
+  "reference_mappings": [
+    {
+      "original_path": "/home/gc/projects/arcs/NCBlob",
+      "current_path": "reference/NCBlob",
+      "verified_files": 291
+    },
+    {
+      "original_path": "/home/gc/projects/arcs/reexp",
+      "current_path": "reference/reexp",
+      "verified_files": 7567
+    }
+  ],
+  "policy": {
+    "jerasure_gf_complete": "byte-identical to archived NCBlob",
+    "clay": "only experiment-006 fast-power condition",
+    "adapted": "source relation plus current hash, not a claim of identical implementation",
+    "rust_bridge": "file-only Rust implementation with thin C ABI; rebuilt from source",
+    "scope": "runtime sources and config templates; docs, results, build output excluded"
+  },
+  "files": [
+    {
+      "path": "CMakeLists.txt",
+      "sha256": "3bb19c22370a0089f714cc7941b58195cde719cd951d6519fca23ce4b6b4a792",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/CMakeLists.txt",
+          "sha256": "ebdf3423427b507e41dcb750793b5672b9b78f8ba89dd1b42c86a55d286e9dd1"
+        }
+      ]
+    },
+    {
+      "path": "common/shared_vec.hpp",
+      "sha256": "51d0d42208a11357ea5a0bc66ccd985fc31281c368ace8d24a69f837b50cc408",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/common/shared_vec.hpp",
+          "sha256": "51d0d42208a11357ea5a0bc66ccd985fc31281c368ace8d24a69f837b50cc408"
+        }
+      ]
+    },
+    {
+      "path": "common/span.hpp",
+      "sha256": "029baef408fe462b22b1b39c4e2b645433b5ca6478e840dc1014342d55e9e254",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/common/span.hpp",
+          "sha256": "029baef408fe462b22b1b39c4e2b645433b5ca6478e840dc1014342d55e9e254"
+        }
+      ]
+    },
+    {
+      "path": "common/types.cc",
+      "sha256": "6a5408bb9c5ede23fa1459b97b29b9fb0863a41ac74fb4af51eb36fc714e79aa",
+      "reuse": "new"
+    },
+    {
+      "path": "common/types.hh",
+      "sha256": "50a6d2f0fd797f6afc753bd76d92b8fb7456a6b22f4553ab0e756a8260f2b115",
+      "reuse": "new"
+    },
+    {
+      "path": "configs/local.example.json",
+      "sha256": "186cfbcd06464772c2cbc3d50d9bc843329470e208c150b92b95c8327a57e734",
+      "reuse": "new"
+    },
+    {
+      "path": "coordinator.cc",
+      "sha256": "5bd2a3ce282bc50ce32acc12992985484b7b8c4ad9d618d2d3a2fc6f76668719",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/coordinator.cc",
+          "sha256": "9094c4c9138d49d436001b66a6f54e2ff54cc0ef3fce61b78ad92ab7531a3b22"
+        }
+      ]
+    },
+    {
+      "path": "core/coord_core.cc",
+      "sha256": "a53f32c1a9901a7402e8d257481999fddb6d9a72da50556fdaa446fd6cf7cd56",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/core/coord_core.cc",
+          "sha256": "502255724bf55ca8a57c75bd3a8e9323ece92e1b9a0a8e9e1a94625d599de851"
+        }
+      ]
+    },
+    {
+      "path": "core/coord_core.hh",
+      "sha256": "698b6ebf76b10f6ea0e45c90b8a3fbce9a628ef4dc4218e930b14a624913f507",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/core/coord_core.hh",
+          "sha256": "6ccd4a7fd155c7a915a413a8b64cc73bc8a618cb0d3394b5e7249c3a373af5fe"
+        }
+      ]
+    },
+    {
+      "path": "core/store_core.hpp",
+      "sha256": "f8cb1a4fee3efac9f7497de980e26aa37773fcfe9b273c3b564e1c83698aa3ae",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/core/store_core.hpp",
+          "sha256": "925927f6a31550bfce45e753e41112355a511115110e1e62ad26638c35d7f30c"
+        }
+      ]
+    },
+    {
+      "path": "core/worker_core.cc",
+      "sha256": "69b918389d516160b8a0b4f18e65a38b2efd757c75f41f37d9237e42fb768eef",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/core/worker_core.cc",
+          "sha256": "150b1ec35bb48065662d97fef3d84de24a93da0c7118439c4e81211dc377c452"
+        }
+      ]
+    },
+    {
+      "path": "core/worker_core.hh",
+      "sha256": "318104e7bd6489b764091f7c3a5f44331157e61a54a6723a5a6e1eb8a8ecf4af",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/core/worker_core.hh",
+          "sha256": "c416f6bba12b738341d9542fa6397943620a5b3f51f9d1c1433c3737ace165af"
+        }
+      ]
+    },
+    {
+      "path": "data_worker.cc",
+      "sha256": "32944b9d498f8fb09759713249121dd7b8ac7b691034042abe52fef7558bff3a",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/data_worker.cc",
+          "sha256": "008bf17fd985364b1d03614d53cb0387c3211a4c87e83b9f1a0fcf5fa3cc6114"
+        }
+      ]
+    },
+    {
+      "path": "ec/CMakeLists.txt",
+      "sha256": "e7b1b2fbd35a98492d41497d7c21fd9b72231f54f5e6cf9d9f707307af538e78",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/ec/CMakeLists.txt",
+          "sha256": "184dabece13ffe46d7c9eb3d4c3e86e1addbf57f034b17a25b1e4315843775c9"
+        }
+      ]
+    },
+    {
+      "path": "ec/clay/erasure_code_clay.cc",
+      "sha256": "8e4230d9df6363ba76c45d0893700f0668e179d98b5232ad7166710d8b7a6657",
+      "reuse": "approved_patch",
+      "sources": [
+        {
+          "path": "reference/NCBlob/ec/clay/erasure_code_clay.cc",
+          "sha256": "5516ba431907c88673823ebdd540210684e5f901d5fd5110f5a9ac585465bf97"
+        }
+      ],
+      "change": "skip unused final square when exponent becomes zero; fast exponentiation retained"
+    },
+    {
+      "path": "ec/clay/erasure_code_clay.hh",
+      "sha256": "d42ea98a2a5459312b1bb0495572622c3e1240ec1cdcde95da7f9d98a16ea13b",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/ec/clay/erasure_code_clay.hh",
+          "sha256": "d42ea98a2a5459312b1bb0495572622c3e1240ec1cdcde95da7f9d98a16ea13b"
+        }
+      ]
+    },
+    {
+      "path": "ec/clay/erasure_code_clay_factory.cc",
+      "sha256": "e02db74faf3a907d2d640dcf530efb7742bc3ddac5c0da8b427eb8084346ea05",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/ec/clay/erasure_code_clay_factory.cc",
+          "sha256": "e02db74faf3a907d2d640dcf530efb7742bc3ddac5c0da8b427eb8084346ea05"
+        }
+      ]
+    },
+    {
+      "path": "ec/ec_intf.cc",
+      "sha256": "624d91feb325b3dcd47fe54d1e19ba3293d53837ac55938b1f442fc582ba88ba",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/ec/ec_intf.cc",
+          "sha256": "4fe1464faa1d71cd2d2d45d082c3787424d90473f714e3f126f405376f5cb791"
+        }
+      ]
+    },
+    {
+      "path": "ec/erasure_code.cc",
+      "sha256": "0c4bdd957ff3710afd2d4506f5f7400ee3a0439edfc9128b8526fa27dbebba33",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/ec/erasure_code.cc",
+          "sha256": "0c4bdd957ff3710afd2d4506f5f7400ee3a0439edfc9128b8526fa27dbebba33"
+        }
+      ]
+    },
+    {
+      "path": "ec/include/clay_codec.hh",
+      "sha256": "20a3e796b82b0cbd746358f1c46d2f0c3bead68fb53b69f0713d35ed50d924d3",
+      "reuse": "new"
+    },
+    {
+      "path": "ec/include/ec_intf.hh",
+      "sha256": "1f9cff46f25d4b241eb4bb4ff8476a3fde6b693962a678deb3b4f22718b68a13",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/ec/include/ec_intf.hh",
+          "sha256": "fbebf89931028140957a1b6e7a26ac606e6e2a3615b96a00f2f81d060e7565cc"
+        }
+      ]
+    },
+    {
+      "path": "ec/include/erasure_code.hh",
+      "sha256": "030cd144a5e0f663c502ffc18acbfce6f7ae9f814fb9579ee3f49111cade77f3",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/ec/include/erasure_code.hh",
+          "sha256": "030cd144a5e0f663c502ffc18acbfce6f7ae9f814fb9579ee3f49111cade77f3"
+        }
+      ]
+    },
+    {
+      "path": "ec/include/erasure_code_factory.hpp",
+      "sha256": "d18119cdaab2fa42715c05fd254f90667cd562580376c3ec5982e4dacf8c6217",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/ec/include/erasure_code_factory.hpp",
+          "sha256": "d18119cdaab2fa42715c05fd254f90667cd562580376c3ec5982e4dacf8c6217"
+        }
+      ]
+    },
+    {
+      "path": "ec/include/erasure_code_intf.hpp",
+      "sha256": "d306a8c7b539ab94c73f08ec570925e14e90bf201336d4d6059ba52145378285",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/ec/include/erasure_code_intf.hpp",
+          "sha256": "d306a8c7b539ab94c73f08ec570925e14e90bf201336d4d6059ba52145378285"
+        }
+      ]
+    },
+    {
+      "path": "ec/include/exception.hpp",
+      "sha256": "d665d7af0a199b7ad947ecbbe07a05eb1e615c1d88b7b9442868a1a3540fa85f",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/ec/include/exception.hpp",
+          "sha256": "d665d7af0a199b7ad947ecbbe07a05eb1e615c1d88b7b9442868a1a3540fa85f"
+        }
+      ]
+    },
+    {
+      "path": "ec/jerasure/erasure_code_jerasure.cc",
+      "sha256": "e86fb62fa1a3051a75f411b7997115ace6d0b94653f1a57c8a943d7675834f83",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/ec/jerasure/erasure_code_jerasure.cc",
+          "sha256": "e86fb62fa1a3051a75f411b7997115ace6d0b94653f1a57c8a943d7675834f83"
+        }
+      ]
+    },
+    {
+      "path": "ec/jerasure/erasure_code_jerasure.hh",
+      "sha256": "cbfd3037d5937e428e1a82a27e9435ef82c6ea850dad1e456e656f742a08b94f",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/ec/jerasure/erasure_code_jerasure.hh",
+          "sha256": "cbfd3037d5937e428e1a82a27e9435ef82c6ea850dad1e456e656f742a08b94f"
+        }
+      ]
+    },
+    {
+      "path": "ec/jerasure/erasure_code_jerasure_factory.cc",
+      "sha256": "35826a36aff6c8c32f417ca5522dffe7931289c290517dc37eca45b7e20d85ec",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/ec/jerasure/erasure_code_jerasure_factory.cc",
+          "sha256": "35826a36aff6c8c32f417ca5522dffe7931289c290517dc37eca45b7e20d85ec"
+        }
+      ]
+    },
+    {
+      "path": "ec/str_util.cc",
+      "sha256": "8b22a085e2a1c228b1c33776e20ad58481a89e40ac88866f398e86b7a9c60b84",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/ec/str_util.cc",
+          "sha256": "8b22a085e2a1c228b1c33776e20ad58481a89e40ac88866f398e86b7a9c60b84"
+        }
+      ]
+    },
+    {
+      "path": "ec/str_util.hh",
+      "sha256": "926739d25ab1a371daf441ca9ad9eb36678385dcf2b63698d223c0c437eb7d3b",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/ec/str_util.hh",
+          "sha256": "926739d25ab1a371daf441ca9ad9eb36678385dcf2b63698d223c0c437eb7d3b"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/CMakeLists.txt",
+      "sha256": "dbab6b4a266e689613256f71ed2a3d7995a597b3cefd29e1fd61c0c8afe84771",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/CMakeLists.txt",
+          "sha256": "dbab6b4a266e689613256f71ed2a3d7995a597b3cefd29e1fd61c0c8afe84771"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/AUTHORS",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/AUTHORS",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/COPYING",
+      "sha256": "cb9790699b4a3d56a43bba1dd859f7f41361cd224e8745a24eef933ea134a280",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/COPYING",
+          "sha256": "cb9790699b4a3d56a43bba1dd859f7f41361cd224e8745a24eef933ea134a280"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/License.txt",
+      "sha256": "cb9790699b4a3d56a43bba1dd859f7f41361cd224e8745a24eef933ea134a280",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/License.txt",
+          "sha256": "cb9790699b4a3d56a43bba1dd859f7f41361cd224e8745a24eef933ea134a280"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/README",
+      "sha256": "30b3ba8f13d7ae13c0172792115ca4e92a3d352a7df98753d9f36c60526bc911",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/README",
+          "sha256": "30b3ba8f13d7ae13c0172792115ca4e92a3d352a7df98753d9f36c60526bc911"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/include/gf_complete.h",
+      "sha256": "f2c3a9651262c053565b395296489b76815d5b5921c099400a1bc3daf1ba0e8d",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/include/gf_complete.h",
+          "sha256": "f2c3a9651262c053565b395296489b76815d5b5921c099400a1bc3daf1ba0e8d"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/include/gf_cpu.h",
+      "sha256": "97472c962d47a5fea923e5c42c4a417f3118fd9afcf41f95b21d75c14fcd61a6",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/include/gf_cpu.h",
+          "sha256": "97472c962d47a5fea923e5c42c4a417f3118fd9afcf41f95b21d75c14fcd61a6"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/include/gf_general.h",
+      "sha256": "5f721e4f28a99bb9f64dce937b0b421589310ae153ea18feda49b8ac249200fe",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/include/gf_general.h",
+          "sha256": "5f721e4f28a99bb9f64dce937b0b421589310ae153ea18feda49b8ac249200fe"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/include/gf_int.h",
+      "sha256": "510f40eab0854ad8eeb4ba1c6dc05296fa41b3047034d0815b50850f2465447d",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/include/gf_int.h",
+          "sha256": "510f40eab0854ad8eeb4ba1c6dc05296fa41b3047034d0815b50850f2465447d"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/include/gf_method.h",
+      "sha256": "50d3ff156524fc790d53ba90f3973b4eb24a53bff3c4204d86779697dc3396ef",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/include/gf_method.h",
+          "sha256": "50d3ff156524fc790d53ba90f3973b4eb24a53bff3c4204d86779697dc3396ef"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/include/gf_rand.h",
+      "sha256": "23c89b54299db38414fab6ffe4ce9f4bee1de2120f6c330845f55aeb62b04314",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/include/gf_rand.h",
+          "sha256": "23c89b54299db38414fab6ffe4ce9f4bee1de2120f6c330845f55aeb62b04314"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/include/gf_w16.h",
+      "sha256": "729f165b2ac2dd21436574f8258cc4c123dd5e3883a03fb2c6df5596c7297a0d",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/include/gf_w16.h",
+          "sha256": "729f165b2ac2dd21436574f8258cc4c123dd5e3883a03fb2c6df5596c7297a0d"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/include/gf_w32.h",
+      "sha256": "29c5be5e634390a9434c447f242d058435117939e7016ce5e78fca21f4ef1989",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/include/gf_w32.h",
+          "sha256": "29c5be5e634390a9434c447f242d058435117939e7016ce5e78fca21f4ef1989"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/include/gf_w4.h",
+      "sha256": "bdcea46497c326ea56f8a9c90c13e73d9ee1ecf642b49604596adf1d770b611c",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/include/gf_w4.h",
+          "sha256": "bdcea46497c326ea56f8a9c90c13e73d9ee1ecf642b49604596adf1d770b611c"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/include/gf_w64.h",
+      "sha256": "ab56179879fc40d9c041d1ad4a4ea43d4ea76c3e0742cebc13fe4a62ab582a7d",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/include/gf_w64.h",
+          "sha256": "ab56179879fc40d9c041d1ad4a4ea43d4ea76c3e0742cebc13fe4a62ab582a7d"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/include/gf_w8.h",
+      "sha256": "c3b9ea75f4ffa083dc76b8e8e4a8636095144e5974e5dec16f17b8c2022ea737",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/include/gf_w8.h",
+          "sha256": "c3b9ea75f4ffa083dc76b8e8e4a8636095144e5974e5dec16f17b8c2022ea737"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/src/gf.c",
+      "sha256": "1b77adffc4d8cc10b1f8018f8aad1941144811bdc6d06fcf301d768f9a82cac1",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/src/gf.c",
+          "sha256": "1b77adffc4d8cc10b1f8018f8aad1941144811bdc6d06fcf301d768f9a82cac1"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/src/gf_cpu.c",
+      "sha256": "08a4c641bc06aedce439a50d866ede8fdf117aadf97712eaba1fbfa746a4451b",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/src/gf_cpu.c",
+          "sha256": "08a4c641bc06aedce439a50d866ede8fdf117aadf97712eaba1fbfa746a4451b"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/src/gf_general.c",
+      "sha256": "90119b4973661c52681fae2d32c136425afdf1a3dc58fa97fc01d4a75d9da807",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/src/gf_general.c",
+          "sha256": "90119b4973661c52681fae2d32c136425afdf1a3dc58fa97fc01d4a75d9da807"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/src/gf_method.c",
+      "sha256": "fd62be9a40f320d38382b492dcdcd93891a0e9c40bbfb444c14351aa2d40704f",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/src/gf_method.c",
+          "sha256": "fd62be9a40f320d38382b492dcdcd93891a0e9c40bbfb444c14351aa2d40704f"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/src/gf_rand.c",
+      "sha256": "d3019cfe130a6cadf4ae9c0bbd49f739ac2f208411cf84f87ab449d27403f341",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/src/gf_rand.c",
+          "sha256": "d3019cfe130a6cadf4ae9c0bbd49f739ac2f208411cf84f87ab449d27403f341"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/src/gf_w128.c",
+      "sha256": "4357a6aeb02e24251ec0f0161d909c6ebb7ab04e76b17c89015bcfdf59f46971",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/src/gf_w128.c",
+          "sha256": "4357a6aeb02e24251ec0f0161d909c6ebb7ab04e76b17c89015bcfdf59f46971"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/src/gf_w16.c",
+      "sha256": "789577ac17969efcc3d608987d9b8f1e0c48c7b424d04e9c6aea9f9c264565e4",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/src/gf_w16.c",
+          "sha256": "789577ac17969efcc3d608987d9b8f1e0c48c7b424d04e9c6aea9f9c264565e4"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/src/gf_w32.c",
+      "sha256": "e24bd982254280426e75feeda909d22a61dd1038999fb2c98d2fe816389cc3d6",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/src/gf_w32.c",
+          "sha256": "e24bd982254280426e75feeda909d22a61dd1038999fb2c98d2fe816389cc3d6"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/src/gf_w4.c",
+      "sha256": "c90382137e88393193c31fe64cb3b30ae99dd0687af97379c233879c1a7e5ab9",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/src/gf_w4.c",
+          "sha256": "c90382137e88393193c31fe64cb3b30ae99dd0687af97379c233879c1a7e5ab9"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/src/gf_w64.c",
+      "sha256": "afed86014bdf673c2f93fbd466b6ee0277aef55109c98bb51cfd36842ac8fa76",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/src/gf_w64.c",
+          "sha256": "afed86014bdf673c2f93fbd466b6ee0277aef55109c98bb51cfd36842ac8fa76"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/src/gf_w8.c",
+      "sha256": "16c4f27c1c61fce061101aac716e530b1a60ef8134c6a41a460983b6f7aca165",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/src/gf_w8.c",
+          "sha256": "16c4f27c1c61fce061101aac716e530b1a60ef8134c6a41a460983b6f7aca165"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/src/gf_wgen.c",
+      "sha256": "7a6162ddebcece883b1d92d18b8b80057a3db96747dfc96912c1d1d3a4e3e13c",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/src/gf_wgen.c",
+          "sha256": "7a6162ddebcece883b1d92d18b8b80057a3db96747dfc96912c1d1d3a4e3e13c"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/src/neon/gf_w16_neon.c",
+      "sha256": "129c255c1a9ce94e0441eeaf052b7569b2decd047931a4b45805b75a501624e2",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/src/neon/gf_w16_neon.c",
+          "sha256": "129c255c1a9ce94e0441eeaf052b7569b2decd047931a4b45805b75a501624e2"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/src/neon/gf_w32_neon.c",
+      "sha256": "bd915d9f2574b5a0649cd34780d9a870a045fb8d1887024f63945e28a91e2fa1",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/src/neon/gf_w32_neon.c",
+          "sha256": "bd915d9f2574b5a0649cd34780d9a870a045fb8d1887024f63945e28a91e2fa1"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/src/neon/gf_w4_neon.c",
+      "sha256": "4960ca8f787720a302e9bf5002ae69312e02eaf3534b3d4a8522f37a2fbed148",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/src/neon/gf_w4_neon.c",
+          "sha256": "4960ca8f787720a302e9bf5002ae69312e02eaf3534b3d4a8522f37a2fbed148"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/src/neon/gf_w64_neon.c",
+      "sha256": "9c524231ae4e98bba9d6dde0453ac84e5adc472753891b98882be84839465a72",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/src/neon/gf_w64_neon.c",
+          "sha256": "9c524231ae4e98bba9d6dde0453ac84e5adc472753891b98882be84839465a72"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/gf-complete/src/neon/gf_w8_neon.c",
+      "sha256": "5c4a68396bb7be06b569b2862032588664fc050c886a040ab751c4db5acc5b1b",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/gf-complete/src/neon/gf_w8_neon.c",
+          "sha256": "5c4a68396bb7be06b569b2862032588664fc050c886a040ab751c4db5acc5b1b"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/jerasure/AUTHORS",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/jerasure/AUTHORS",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/jerasure/COPYING",
+      "sha256": "83b6b3ff237848fbccfa889bb52cfb13c331c1f83544b907617c7f8f31eb1769",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/jerasure/COPYING",
+          "sha256": "83b6b3ff237848fbccfa889bb52cfb13c331c1f83544b907617c7f8f31eb1769"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/jerasure/License.txt",
+      "sha256": "83b6b3ff237848fbccfa889bb52cfb13c331c1f83544b907617c7f8f31eb1769",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/jerasure/License.txt",
+          "sha256": "83b6b3ff237848fbccfa889bb52cfb13c331c1f83544b907617c7f8f31eb1769"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/jerasure/README",
+      "sha256": "554da5b3d47a92e48abec5f2c44b287561944392c67c80b9b140b3499b4744ce",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/jerasure/README",
+          "sha256": "554da5b3d47a92e48abec5f2c44b287561944392c67c80b9b140b3499b4744ce"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/jerasure/include/cauchy.h",
+      "sha256": "c0c1602e942f2c4e100f66130c44d282130bf5813a417d1f9c66e36ddca5b16b",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/jerasure/include/cauchy.h",
+          "sha256": "c0c1602e942f2c4e100f66130c44d282130bf5813a417d1f9c66e36ddca5b16b"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/jerasure/include/galois.h",
+      "sha256": "a1dc10ba791075b281b1477c7d33b3456a5b2da42dc1b12af84a5a918e9170bc",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/jerasure/include/galois.h",
+          "sha256": "a1dc10ba791075b281b1477c7d33b3456a5b2da42dc1b12af84a5a918e9170bc"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/jerasure/include/jerasure.h",
+      "sha256": "a6332be8149e5094b7bdafe50935d8d45922ff52188a6ced6c5b1ae4225041c9",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/jerasure/include/jerasure.h",
+          "sha256": "a6332be8149e5094b7bdafe50935d8d45922ff52188a6ced6c5b1ae4225041c9"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/jerasure/include/liberation.h",
+      "sha256": "3307daa043821462c2ca908d2518be43e61ce8d2efed4f52cf3bacc528017ae7",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/jerasure/include/liberation.h",
+          "sha256": "3307daa043821462c2ca908d2518be43e61ce8d2efed4f52cf3bacc528017ae7"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/jerasure/include/reed_sol.h",
+      "sha256": "6b6decdc41bf2e4849de0f12cbd492b1beccf8bb6494cee7f04a9e05a46726ec",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/jerasure/include/reed_sol.h",
+          "sha256": "6b6decdc41bf2e4849de0f12cbd492b1beccf8bb6494cee7f04a9e05a46726ec"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/jerasure/include/timing.h",
+      "sha256": "e898f5c26e167894c470c1cb5f54431c0e68ef21483a6056bde12296f5506388",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/jerasure/include/timing.h",
+          "sha256": "e898f5c26e167894c470c1cb5f54431c0e68ef21483a6056bde12296f5506388"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/jerasure/src/cauchy.c",
+      "sha256": "0f9541619e77b31b1f37babf743c559ca968d1c0824283e67e53d27f711cb7a4",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/jerasure/src/cauchy.c",
+          "sha256": "0f9541619e77b31b1f37babf743c559ca968d1c0824283e67e53d27f711cb7a4"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/jerasure/src/cauchy_best_r6.c",
+      "sha256": "fd8def5161fe9bc04d30376cc966a798b33529ccf1ecd88af68f2fdc2d9346dc",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/jerasure/src/cauchy_best_r6.c",
+          "sha256": "fd8def5161fe9bc04d30376cc966a798b33529ccf1ecd88af68f2fdc2d9346dc"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/jerasure/src/galois.c",
+      "sha256": "16d50869e179cc364294c526d1360108402c7c9ddb9150c093977172287b1903",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/jerasure/src/galois.c",
+          "sha256": "16d50869e179cc364294c526d1360108402c7c9ddb9150c093977172287b1903"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/jerasure/src/jerasure.c",
+      "sha256": "9b0f7c6cf9a5a90eacb456d1b75ae6555f585901085432b4b2769f7ea492246c",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/jerasure/src/jerasure.c",
+          "sha256": "9b0f7c6cf9a5a90eacb456d1b75ae6555f585901085432b4b2769f7ea492246c"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/jerasure/src/liberation.c",
+      "sha256": "151cd6d649dba31a286437ec9b9b19696696099317004ba7bc71c48888427018",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/jerasure/src/liberation.c",
+          "sha256": "151cd6d649dba31a286437ec9b9b19696696099317004ba7bc71c48888427018"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/jerasure/src/reed_sol.c",
+      "sha256": "cc60ce67bb3901b528bdecfe8da9bc492372a1e417f2c163977a54d8d0815ee6",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/jerasure/src/reed_sol.c",
+          "sha256": "cc60ce67bb3901b528bdecfe8da9bc492372a1e417f2c163977a54d8d0815ee6"
+        }
+      ]
+    },
+    {
+      "path": "lib/ec/jerasure/src/timing.c",
+      "sha256": "e570040e403ed9a3c4d3966d0232bd2b672bc8f563999fc7021c5b9387f6fb80",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/ec/jerasure/src/timing.c",
+          "sha256": "e570040e403ed9a3c4d3966d0232bd2b672bc8f563999fc7021c5b9387f6fb80"
+        }
+      ]
+    },
+    {
+      "path": "lib/json/LICENSE.MIT",
+      "sha256": "86b998c792894ccb911a1cb7994f7a9652894e7a094c0b5e45be2f553f45cf14",
+      "reuse": "new"
+    },
+    {
+      "path": "lib/json/include/nlohmann/json.hpp",
+      "sha256": "5b4b37308d67f9820b5926486374246054fdd06baae85309b820a8315f23caca",
+      "reuse": "vendored_dependency",
+      "dependency": "nlohmann/json",
+      "version": "3.11.3",
+      "license": "MIT; copyright and SPDX identifier retained in header; see lib/json/LICENSE.MIT",
+      "original_path": "/home/gc/projects/tbr/lib/toml/tests/extlib/json/single_include/nlohmann/json.hpp",
+      "upstream": "https://github.com/nlohmann/json/releases/tag/v3.11.3"
+    },
+    {
+      "path": "lib/rust_part/CMakeLists.txt",
+      "sha256": "91153dba71715adee1f203cd7809906dfeb3281d8529eb540ec424a7ff105789",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/rust_part/CMakeLists.txt",
+          "sha256": "ef1cc2264c627283e70b15d3011a882173b9c0241eab21b8f13866560893ad4f"
+        }
+      ]
+    },
+    {
+      "path": "lib/rust_part/Cargo.lock",
+      "sha256": "2227b0e33adc44fb6852e41d0f749ed249a1336dff0f768ad23983bf5d247e91",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/rust_part/Cargo.lock",
+          "sha256": "d1acf88dc659dd1555e65d9a1ed7ac8304d65eaa14bdfc55f6a329136187f124"
+        }
+      ]
+    },
+    {
+      "path": "lib/rust_part/Cargo.toml",
+      "sha256": "29b4f49f617d7a193fb8cc4df3e02207e4c5c3a2d9808da589ebc06341f732f3",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/rust_part/Cargo.toml",
+          "sha256": "d7182d21ef5cf2c1ef4479289a14ada26e714b726479837bb34dc087ce059b39"
+        }
+      ]
+    },
+    {
+      "path": "lib/rust_part/src/ffi/local_file_system.rs",
+      "sha256": "bc1f69eb1cf832b20ab2a0b385a0cf117789a44ca49819cf4b9dab6c7b4b824d",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/rust_part/src/ffi/local_file_system.rs",
+          "sha256": "d309ab3d0118e81b445825f8ff9026708ca91aed27d24253dd1589b8501c67ce"
+        }
+      ]
+    },
+    {
+      "path": "lib/rust_part/src/ffi/mod.rs",
+      "sha256": "c0589f3cf78a49734d878f5265985f5a983979b8befc8862309967d033528255",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/rust_part/src/ffi/mod.rs",
+          "sha256": "194b32859ceac11f499ae3b25fad2708cc9eba42fa5af534a327e86af6722bdb"
+        }
+      ]
+    },
+    {
+      "path": "lib/rust_part/src/lib.rs",
+      "sha256": "bd4a7024fe70f025e68e4731ab6c790356bd2dcdbcda045827e6e452208ddf0b",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/rust_part/src/lib.rs",
+          "sha256": "dcf829236cbd2d92db8a1a6b7a95fba565819cba341e23eb95370815bb92c89d"
+        }
+      ]
+    },
+    {
+      "path": "lib/rust_part/src/store_impl/local_filesystem.rs",
+      "sha256": "640f3e5c4f1aa4ed6c90cf752ec338fdd083d572ba2275983563f159429a4866",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/rust_part/src/store_impl/local_filesystem.rs",
+          "sha256": "a080e317ae5508ac33baa18c00561a4f0ff352da28cd0d5cfceb3fc2935267ba"
+        }
+      ]
+    },
+    {
+      "path": "lib/rust_part/src/store_impl/mod.rs",
+      "sha256": "aaf51b6156e1b2725fb3e1fad0cabb269027c4ffe50a3abda5d6b591daeea237",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/rust_part/src/store_impl/mod.rs",
+          "sha256": "472f1720a090f8d088414b76b56c46da54c2b6c6bd2c8b94ad2c0cb17dfe0ff3"
+        }
+      ]
+    },
+    {
+      "path": "lib/thread_pool/include/BS_thread_pool.hpp",
+      "sha256": "6d2dd5c25c103aab83e7fe3de71b26a8bcb6c9101084ec4079dc23f411a707ed",
+      "reuse": "unchanged",
+      "sources": [
+        {
+          "path": "reference/NCBlob/lib/thread_pool/include/BS_thread_pool.hpp",
+          "sha256": "6d2dd5c25c103aab83e7fe3de71b26a8bcb6c9101084ec4079dc23f411a707ed"
+        }
+      ]
+    },
+    {
+      "path": "metrics/recorder.cc",
+      "sha256": "d3e07c53083e01b29d16920d5edc69834c4a576112f420a35f9dae62ac95fe60",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/reexp/tbr/common/stat.hpp",
+          "sha256": "450a9a940630e886b340f6cf1cdbf392021eb1e5fa694c75c262193a51bffa26"
+        }
+      ]
+    },
+    {
+      "path": "metrics/recorder.hh",
+      "sha256": "1bb5a484fc8a8701d98e2fdaaac387e911d00f05024e045cd0ff3c5f80de40e6",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/reexp/tbr/common/stat.hpp",
+          "sha256": "450a9a940630e886b340f6cf1cdbf392021eb1e5fa694c75c262193a51bffa26"
+        }
+      ]
+    },
+    {
+      "path": "protocol/BlockCommand.cc",
+      "sha256": "ae6d71abb2a64d2efa4a1326e975e10b5596dbcb929675f886fb3bf1819e71b4",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/protocol/BlockCommand.cc",
+          "sha256": "d258a19ff6215d19557cd9ed95af04e4bb0a1c758c34f55b89b2d12b0790c509"
+        }
+      ]
+    },
+    {
+      "path": "protocol/BlockCommand.hh",
+      "sha256": "c375c0c5aace327fe1648b70cc746924826f88a5fc82340cb8cac8399d38630f",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/protocol/BlockCommand.hh",
+          "sha256": "5bfb4c59c870b566a4572267f34b2ec7ef5d7452f106e80181109a4e33be46b6"
+        }
+      ]
+    },
+    {
+      "path": "protocol/comm.cc",
+      "sha256": "da0f20b029aa74e8b756e9771efe24b6f767857e94e5ba6bd55cd4294f39baf9",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/protocol/comm.hh",
+          "sha256": "8e9707344ce2c82c1d90a49b73af9b64af1ca6811b68183e56e65df74ceddc33"
+        }
+      ]
+    },
+    {
+      "path": "protocol/comm.hh",
+      "sha256": "2f7e86ea6e25e147eaaf41efcaef28282806dcb5a5de0f56d759cdf2b7b58f5c",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/protocol/comm.hh",
+          "sha256": "8e9707344ce2c82c1d90a49b73af9b64af1ca6811b68183e56e65df74ceddc33"
+        }
+      ]
+    },
+    {
+      "path": "scheduler/policy.cc",
+      "sha256": "46b160afe497ba0d6352b3eb638943b546d72a24780b1b09610ed4fcfd1ac910",
+      "reuse": "new"
+    },
+    {
+      "path": "scheduler/policy.hh",
+      "sha256": "cb9e0e27f08cfdb63924f81f0ff024e91509671a075697e45317880473eb8731",
+      "reuse": "new"
+    },
+    {
+      "path": "script/bootstrap_redis.py",
+      "sha256": "59f9f01ab6699341465340a84ca31ea7a2b7c945ccc1a2d2f02a8290497cdb9b",
+      "reuse": "new"
+    },
+    {
+      "path": "script/check_sources.py",
+      "sha256": "4a378b6e8a2c877b31f929b1a64ec635e005a657a6770b920e35a7cf09598ae4",
+      "reuse": "new"
+    },
+    {
+      "path": "script/clay_tool.cc",
+      "sha256": "3bc63c2080c01645ada102a10713d9edc301180832520b05a46eb9e47d8a41c6",
+      "reuse": "new"
+    },
+    {
+      "path": "script/run_local.py",
+      "sha256": "d1d08ac8effd501b56b72ed1b5e2f75f31d2d50b5fe7dbcce44e9b16b6da6f60",
+      "reuse": "new"
+    },
+    {
+      "path": "script/validate_system.py",
+      "sha256": "63115e27b61bd3971c22d08d30029fd476a659f82cc5a76f3ff53535677db394",
+      "reuse": "new"
+    },
+    {
+      "path": "task/BlockTasks.cc",
+      "sha256": "9b3d08bda452a73c84c4557dcc87bccc894a7f74ba0c61f94ab42add8bcd9e0c",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/task/BlockTasks.cc",
+          "sha256": "4242614c1e9ba4fe6396525fd6e6cd8b8fb0246dd6f15175953f1c0efa281425"
+        }
+      ]
+    },
+    {
+      "path": "task/Tasks.hh",
+      "sha256": "0249a696be663ada93d9a936c73f5ea7b1aca1d8462370ad7c839f47af701147",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "reference/NCBlob/task/Tasks.hh",
+          "sha256": "e16b349f4c9c1546a0c960155c96a7ca5dcb2b52faac6cc126d9b24b60c6478d"
+        }
+      ]
+    },
+    {
+      "path": "test/codec_test.cc",
+      "sha256": "c2c587bd91d04b6f7c769c5f21e00518e599a59a27d05198f7549e94b85f5d53",
+      "reuse": "new"
+    },
+    {
+      "path": "test/coordinator_guard_test.cc",
+      "sha256": "41fde5299e67dedd915336de5200bcc93fa6800a67d70e70e721eb3fff7e521b",
+      "reuse": "new"
+    },
+    {
+      "path": "test/protocol_test.cc",
+      "sha256": "9803a63747c824dc5f0d07f800668ef71c42395163a1e73fd76e06d8aa35c2fc",
+      "reuse": "new"
+    },
+    {
+      "path": "test/scheduler_test.cc",
+      "sha256": "a575b2514cf1a7cda0e7ef20e070725dc4b309a6de4fb35f9143315f178a8371",
+      "reuse": "new"
+    },
+    {
+      "path": "test/storage_test.cc",
+      "sha256": "e7e97282d2e7f6b839a7dc61092f38e47cd70d5eaefb0120a82e7662e5bce7b1",
+      "reuse": "new"
+    }
+  ]
+}
