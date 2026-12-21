@@ -1,0 +1,15 @@
+[package]
+name = "arcs_local_store"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+# A small stable C ABI replaces the five original cxx bridges. The actual
+# file operations below retain NCBlob's seek/read_exact/write_all behavior.
+# No external crates or prebuilt Rust artifacts are required.
+
+[profile.release]
+panic = "unwind"

@@ -1,0 +1,31 @@
+# Local dependencies, frozen upstream copies and compiler output
+/.deps/
+/reference/
+/build/
+/build-*/
+/cmake-build-*/
+/compile_commands.json
+**/target/
+**/__pycache__/
+*.py[cod]
+
+# Editor and per-machine configuration
+/.vscode/
+/.idea/
+/configs/*
+!/configs/*.example.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local research material, generated data and test receipts
+/AGENTS.md
+/README.local.md
+/docs/
+/experiments/
+/dist/
+/test/validation*.json

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "run_id": "example",
+  "name_space": "arcs",
+  "control": {"host": "127.0.0.1", "port": 18000, "password": ""},
+  "nodes": [
+    {"id": "n0", "redis": {"host": "127.0.0.1", "port": 18000}, "data_dir": "../build/example/n0"},
+    {"id": "n1", "redis": {"host": "127.0.0.1", "port": 18001}, "data_dir": "../build/example/n1"},
+    {"id": "n2", "redis": {"host": "127.0.0.1", "port": 18002}, "data_dir": "../build/example/n2"},
+    {"id": "n3", "redis": {"host": "127.0.0.1", "port": 18003}, "data_dir": "../build/example/n3"}
+  ],
+  "worker_threads": 2,
+  "worker_queue_limit": 64,
+  "worker_memory_bytes": 1073741824,
+  "max_inflight": 1,
+  "memory_budget_bytes": 2147483648,
+  "io_timeout_ms": 30000,
+  "data_ttl_seconds": 600,
+  "metrics_dir": "../build/example/metrics"
+}
