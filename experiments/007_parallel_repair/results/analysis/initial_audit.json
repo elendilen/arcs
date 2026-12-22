@@ -1,0 +1,19 @@
+{
+  "run": "main-20261222-165828",
+  "unix_kernel": "5.15.0-25-generic",
+  "cpu_count": 144,
+  "compiler": "11.4.0",
+  "binary": "ca33b90f22632782829a7bc93a3bb769238b1e6a94221d04089bb9661d7b3891",
+  "trials": 48,
+  "failures": 0,
+  "verified_mib": 1056,
+  "verified_blocks": 132,
+  "comparisons": 184324,
+  "early_rp_frames": 6,
+  "input_manifest_sha256": {
+    "20": "9f66c5118f0cb07b7d1d0243ff2face80f07399f2693dbd814a5db13dd66c553",
+    "32": "c9400c1b4dbf900ee97d51e9935d53f13737ec60d665233f648b79854430fcd8"
+  },
+  "source_manifest_sha256": "0619464ea76da240f4de2c591e9352e34053a3c099428801c4a399ed7fc0771a",
+  "invalid_timestamps": "Six 32+4 RP first-arrival stamps unavailable. Repeated the entire matrix."
+}

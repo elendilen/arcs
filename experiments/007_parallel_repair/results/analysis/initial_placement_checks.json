@@ -1,0 +1,37 @@
+{
+  "binary": "ca33b90f22632782829a7bc93a3bb769238b1e6a94221d04089bb9661d7b3891",
+  "cases": [
+    {
+      "coloring_passes": 2,
+      "count": 1,
+      "k": 20,
+      "lost": 0,
+      "mismatches": 0,
+      "vertices_checked": 46081
+    },
+    {
+      "coloring_passes": 2,
+      "count": 1,
+      "k": 20,
+      "lost": 16,
+      "mismatches": 0,
+      "vertices_checked": 46081
+    },
+    {
+      "coloring_passes": 4,
+      "count": 2,
+      "k": 20,
+      "lost": 0,
+      "mismatches": 0,
+      "vertices_checked": 92162
+    }
+  ],
+  "checked": [
+    "vertex ids",
+    "input order",
+    "GF coefficients",
+    "topological order",
+    "final node assignments including requestor",
+    "per-node load"
+  ]
+}

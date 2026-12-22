@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-22",
+  "report": {
+    "experiment": "007_parallel_repair",
+    "title": "实验 007　WiseCode 与 Clay 并行修复对比",
+    "markdown": "experiments/007_parallel_repair/report.md",
+    "markdown_sha256": "015dd1d9931fbafe3f3512cb86da10dd82ef43d691208ac433d210b0081c4179",
+    "pdf": "experiments/007_parallel_repair/report.pdf",
+    "pdf_sha256": "b9e0490e10a1a9a672d04efab927f7a05d6927e90957b40e9a44ae3cb4b51667",
+    "pdf_bytes": 327101,
+    "pages": 3,
+    "source_images": 2,
+    "embedded_pdf_images": 2,
+    "image_draw_operations": 2,
+    "required_sections_text_verified": true,
+    "assets": [
+      {
+        "path": "experiments/007_parallel_repair/results/analysis/figures/comparison.png",
+        "sha256": "42a43f55e9203dbb1c6306227f2ab2f1a5c953b6ca6b94dedceb1a8b9ee4f810"
+      },
+      {
+        "path": "experiments/007_parallel_repair/results/analysis/figures/hyper_time.png",
+        "sha256": "878c49b78dc8b96057c09ee3134fb760bfe322486f8b5b26818854236e76a3c8"
+      }
+    ]
+  }
+}

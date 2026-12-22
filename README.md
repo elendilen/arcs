@@ -43,7 +43,7 @@ python3 script/validate_system.py --work-dir build/validation/my_acceptance
 
 ## 仓库内容
 
-`main` 保存系统代码、配置模板、测试、研究文档，以及实验 001 至 006 的方案、脚本、报告、图表和精简结果。构建产物、原始数据块、完整运行日志、本机配置和参考工程副本留在原开发环境。仅查看报告和图表无需下载原始数据。
+`main` 保存系统代码、配置模板、测试、研究文档，以及实验 001 至 007 的方案、脚本、报告、图表和精简结果。构建产物、原始数据块、完整运行日志、本机配置和参考工程副本留在原开发环境。仅查看报告和图表无需下载原始数据。
 
 历史报告中的归档路径保持原样。指向实验 001、002 的服务器环境记录、实验 005 的上游源码与控制器日志的链接仅在完整归档中可用。依赖逐节点日志的分析还需要原始记录。实验 005 使用 [HyperParaRC 的指定提交](https://github.com/ukulililixl/hyperpararc/tree/ab52bcbfba2448f7cefa9f184ebc83e8ee1c6d1c)，若需复现实验，应将该版本的源码放在 `experiments/005_hyperpararc/source/HyperParaRC/`。实验观测修改见 [observations.patch](experiments/005_hyperpararc/results/build/hyper/observations.patch)。
 
@@ -63,6 +63,7 @@ python3 script/validate_system.py --work-dir build/validation/my_acceptance
 - [实验 004 完整报告](experiments/004_parallel_scheduling/report.md)（[PDF](experiments/004_parallel_scheduling/report.pdf)）比较并行解码中的领取开销、分配策略和端到端收益。
 - [实验 005 完整报告](experiments/005_hyperpararc/report.md)（[PDF](experiments/005_hyperpararc/report.pdf)）测量 HyperParaRC 在线分配子块计算的时间，附[调度占比图](experiments/005_hyperpararc/results/analysis/figures/scheduling_share.png)和[耗时分解图](experiments/005_hyperpararc/results/analysis/figures/repair_seconds.png)。
 - [实验 006 完整报告](experiments/006_wisecode/report.md)（[PDF](experiments/006_wisecode/report.pdf)）比较 WiseCode 独立复现与 Clay 在 20+4、32+4 的存储开销、单块写回时间与整节点吞吐。
+- [实验 007 完整报告](experiments/007_parallel_repair/report.md)（[PDF](experiments/007_parallel_repair/report.pdf)）比较 WiseCode 和 Clay + HyperParaRC 在线并行修复。含[单块与整节点对照](experiments/007_parallel_repair/results/analysis/figures/comparison.png)、[耗时分解](experiments/007_parallel_repair/results/analysis/figures/hyper_time.png)及[复现步骤](experiments/007_parallel_repair/PLAN.md)。
 
 工作代码的来源和补丁见 `source_manifest.json`。完整运行 `script/check_sources.py` 需要原开发环境的参考归档。新实验统一放在 `experiments/<编号>/`。
 
@@ -74,6 +75,9 @@ python3 experiments/004_parallel_scheduling/scripts/export_pdf.py
 python3 experiments/005_hyperpararc/scripts/export_pdf.py
 # 实验 006 从经核对的 ANALYSIS.md 生成报告和 PDF
 python3 experiments/006_wisecode/scripts/report.py
+# 实验 007 可直接用公开的逐轮数据重画图表并导出报告
+python3 experiments/007_parallel_repair/scripts/analyze.py
+python3 experiments/007_parallel_repair/scripts/report.py
 ```
 
-导出依赖可安装在项目本地 `.deps/reporting/`，详见 [导出脚本](experiments/export_reports.py)。前三份报告的摘要见 `experiments/report_exports.json`，实验 004 至 006 的摘要见各自的 `results/report_export.json`。
+导出依赖可安装在项目本地 `.deps/reporting/`，详见 [导出脚本](experiments/export_reports.py)。前三份报告的摘要见 `experiments/report_exports.json`，实验 004 至 007 的摘要见各自的 `results/report_export.json`。
