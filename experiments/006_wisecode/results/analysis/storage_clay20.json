@@ -1,0 +1,11 @@
+{
+  "code": "clay",
+  "k": 20,
+  "stripes": 8,
+  "block_bytes": 8388608,
+  "data_bytes": 1342177280,
+  "parity_bytes": 268435456,
+  "logical_bytes": 1610612736,
+  "allocated_bytes": 1610612736,
+  "data_digest": "49614da789a2dbb85817af6e5280bfc969fd8e57041f987a98a69f4d3bdf784f"
+}

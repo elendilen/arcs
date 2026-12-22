@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-22",
+  "report": {
+    "experiment": "006_wisecode",
+    "title": "实验 006　WiseCode 与 Clay 的直接修复对比",
+    "markdown": "experiments/006_wisecode/report.md",
+    "markdown_sha256": "4ac3d2fa0a0150299d9f92d6c6a02ab471dc53b6aa99333ad73ea29705a0cb83",
+    "pdf": "experiments/006_wisecode/report.pdf",
+    "pdf_sha256": "3384d7dc0d35142de007159ca22e46f80be4b5aaae97894c0add1828d4aaa2c3",
+    "pdf_bytes": 379268,
+    "pages": 3,
+    "source_images": 2,
+    "embedded_pdf_images": 2,
+    "image_draw_operations": 2,
+    "required_sections_text_verified": true,
+    "assets": [
+      {
+        "path": "experiments/006_wisecode/results/analysis/figures/repair.png",
+        "sha256": "495e15e8150349c167241cfe90355405dbc7c8ab4cbfea17a8b6ca5b2e803d8f"
+      },
+      {
+        "path": "experiments/006_wisecode/results/analysis/figures/stages.png",
+        "sha256": "f581c64ad9bd63969f0d87267bf7f0f81229e04033b70ed437ba2b53bd749543"
+      }
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "code": "wise",
+  "k": 32,
+  "stripes": 8,
+  "block_bytes": 8388608,
+  "data_bytes": 2147483648,
+  "parity_bytes": 268435456,
+  "logical_bytes": 2415919104,
+  "allocated_bytes": 2415919104,
+  "data_digest": "ba933b411e337c31fda892216c1cd6a2722e8fdd298713ec5b2b45a2958f57e6"
+}

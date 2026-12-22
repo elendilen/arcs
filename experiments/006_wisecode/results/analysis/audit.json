@@ -1,0 +1,43 @@
+{
+  "source_code_last_change": "c75af4cb1d9a175d7c6c12ceed032e5e451d090a",
+  "sources": {
+    "script/run_local.py": "7c2432f193f76e13364f5862ca6ce87a397668e2c778d3eca8a57aa6c9414d31",
+    "script/clay_tool.cc": "3bc63c2080c01645ada102a10713d9edc301180832520b05a46eb9e47d8a41c6",
+    "core/worker_core.cc": "69b918389d516160b8a0b4f18e65a38b2efd757c75f41f37d9237e42fb768eef",
+    "core/coord_core.cc": "a53f32c1a9901a7402e8d257481999fddb6d9a72da50556fdaa446fd6cf7cd56",
+    "task/BlockTasks.cc": "9b3d08bda452a73c84c4557dcc87bccc894a7f74ba0c61f94ab42add8bcd9e0c",
+    "ec/ec_intf.cc": "1b5a1f0e75c6b93c76c7cfecf58e5350078e8ca9e2b25b81f82cfadf39b353fa",
+    "ec/clay/erasure_code_clay.cc": "8e4230d9df6363ba76c45d0893700f0668e179d98b5232ad7166710d8b7a6657"
+  },
+  "executables": {
+    "wise": {
+      "coordinator": "023516e83689632758026039f412039fdfb326a0ada06f1b47e2ecb498f355d2",
+      "data_worker": "33d65066a87ee0e8c972f41a36f3f5d4573732bf7bdfea05837b25a30e997e25",
+      "clay_tool": "07e7afb90ee30de8bc1b54292068170377928999ae8a0ab71f46cb60c15f89e9"
+    },
+    "clay": {
+      "coordinator": "e34cd1b30b71c3a475d74d4752eaaa9d2fe520dbec824c7165493fca7399b032",
+      "data_worker": "1b8c429a15729ab288f248d4d7f8dade9010ce55f53001b3d04bd4767dca07f5",
+      "clay_tool": "5c5f0a33471a4cd29536fae070bbe5df12ee334100278b13e4ef061ec55350a0"
+    }
+  },
+  "system": "Linux",
+  "machine": "x86_64",
+  "processor": "Intel(R) Xeon(R) Platinum 8352V CPU @ 2.10GHz",
+  "compiler": "11.4.0",
+  "flags": "Release -O3 -DNDEBUG",
+  "hosts": 1,
+  "network": "TCP loopback, one Redis and Worker per logical node",
+  "trials": 36,
+  "blocks_repaired": 120,
+  "helper_read_commands": 3480,
+  "subchunk_read_calls": 69551520,
+  "verified": [
+    "input file removal",
+    "per-source read and received sizes",
+    "helper identities",
+    "byte equality and SHA-256",
+    "common start and final completion",
+    "target stage serialization and sync before completion"
+  ]
+}

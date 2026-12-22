@@ -1,0 +1,46 @@
+{
+  "source": "https://www.usenix.org/system/files/osdi26-cai.pdf#page=7",
+  "method": "WiseCode 4.1, Theorems 4.1 and 4.2, A.5 and A.6",
+  "search": "Local whole-candidate sampling without replacement, common prefix",
+  "seed": 20261222,
+  "candidates_tried": 1,
+  "field": "GF(2^16)",
+  "polynomial": "0x1100b",
+  "checked_products_against_galois_single_multiply": 289,
+  "configurations": [
+    {
+      "n": 24,
+      "k": 20,
+      "m": 4,
+      "alpha": 64,
+      "template_width": 12,
+      "distinct_parameters": 96,
+      "checked_invertible_16x16_per_group": [
+        70,
+        70,
+        70
+      ],
+      "checked_invertible_16x16_total": 210,
+      "singular_in_accepted_candidate": 0,
+      "inter_group_cases_covered_by_theorems": 10416,
+      "additional_256x256_spot_checks": 54
+    },
+    {
+      "n": 36,
+      "k": 32,
+      "m": 4,
+      "alpha": 64,
+      "template_width": 12,
+      "distinct_parameters": 144,
+      "checked_invertible_16x16_per_group": [
+        495,
+        495,
+        495
+      ],
+      "checked_invertible_16x16_total": 1485,
+      "singular_in_accepted_candidate": 0,
+      "inter_group_cases_covered_by_theorems": 57420,
+      "additional_256x256_spot_checks": 54
+    }
+  ]
+}

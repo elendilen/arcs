@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Generate and verify local WiseCode parameters for 20+4 and 32+4.
+
+Cai et al., OSDI '26, §§2.3, 4.1, Appendices A.5–6.
+The search is offline. For these small stripes we retry whole candidates, not
+the paper's optimized neighborhood search. No author-supplied tables are used.
+"""
+
+import ctypes as ct
+from itertools import combinations
+import json
+from math import comb
+from pathlib import Path
+from random import Random
+
+ROOT = Path(__file__).resolve().parent.parent
+M, GROUPS = 4, 3
+NS = (24, 36)
+W, POLY = 16, 0x1100B
+SEED = 20261222
+SIZE = M * M
+Matrix = ct.c_int * (SIZE * SIZE)
+
+
+def gf_mul(a, b):
+    """Polynomial-basis reference multiplication, independent of Jerasure."""
+    result = 0
+    while b:
+        if b & 1:
+            result ^= a
+        b >>= 1
+        a <<= 1
+        if a & (1 << W):
+            a ^= POLY
+    return result
+
+
+def load_jerasure():
+    lib = ct.CDLL("libJerasure.so")
+    lib.galois_single_multiply.argtypes = [ct.c_int] * 3
+    lib.galois_single_multiply.restype = ct.c_int
+    lib.jerasure_invertible_matrix.argtypes = [ct.POINTER(ct.c_int), ct.c_int, ct.c_int]
+    lib.jerasure_invertible_matrix.restype = ct.c_int
+    return lib
+
+
+def check_field(lib, params):
+    # Check the reduction polynomial directly, and both products used for
+    # every coefficient vector (1, lambda, lambda^2, lambda^3).
+    pairs = [(1 << (W - 1), 2)]
+    for value in params:
+        pairs.extend([(value, value), (gf_mul(value, value), value)])
+    for a, b in pairs:
+        if gf_mul(a, b) != lib.galois_single_multiply(a, b, W):
+            raise RuntimeError(f"GF(2^16) mismatch: {a} * {b}")
+    return len(pairs)
+
+
+def matrix_for(failed, params):
+    # Fix the two digits other than s. Varying digit s gives four sub-stripes
+    # with four equations each. The other 15 diagonal blocks are identical.
+    matrix = Matrix()
+    for block, i in enumerate(failed):
+        x = i % M
+        for digit in range(M):
+            col = M * block + digit
+            a = params[M * i + digit]
+            a2 = gf_mul(a, a)
+            powers = (1, a, a2, gf_mul(a2, a))
+            # If digit == x, the column occurs just once, never twice.
+            for row in {digit, x}:
+                for h, value in enumerate(powers):
+                    matrix[(row * M + h) * SIZE + col] = value
+    return matrix
+
+
+def verify_full_examples(lib, n, params):
+    """Spot-check the unreduced equations, including cross-group failures."""
+    alpha = M ** GROUPS
+    width = M * alpha
+    Full = ct.c_int * (width * width)
+    rng = Random(123 + n)
+    cases = [list(range(n - M, n)), [0, 4, 8, 12], [3, 6, 8, 9], [7, 8, n-2, n-1]]
+    cases.extend(rng.sample(range(n), M) for _ in range(50))
+    for case in cases:
+        matrix = Full()
+        for b, i in enumerate(case):
+            stride = M ** ((i // M) % GROUPS)
+            for j in range(alpha):
+                digit = (j // stride) % M
+                paired = j + (i % M - digit) * stride
+                value = params[i * M + digit]
+                for row in {j, paired}:
+                    coeff = 1
+                    for h in range(M):
+                        matrix[(row * M + h) * width + b * alpha + j] = coeff
+                        coeff = lib.galois_single_multiply(coeff, value, W)
+        if lib.jerasure_invertible_matrix(matrix, width, W) != 1:
+            raise RuntimeError(f"Singular full-size matrix for n={n}, lost={case}")
+    return len(cases)
+
+
+def verify(lib, n, params):
+    if len(params) != M * n or len(set(params)) != M * n:
+        raise ValueError("Expected 4n distinct field elements")
+    counts = []
+    for s in range(GROUPS):
+        group = [i for i in range(n) if (i // M) % GROUPS == s]
+        checked = 0
+        for case in combinations(group, M):
+            if lib.jerasure_invertible_matrix(matrix_for(case, params), SIZE, W) != 1:
+                return None
+            checked += 1
+        if checked != comb(len(group), M):
+            raise RuntimeError("Incomplete enumeration")
+        counts.append(checked)
+    return {
+        "n": n, "k": n - M, "m": M, "alpha": M ** GROUPS,
+        "template_width": M * GROUPS, "distinct_parameters": len(set(params)),
+        "checked_invertible_16x16_per_group": counts,
+        "checked_invertible_16x16_total": sum(counts),
+        "singular_in_accepted_candidate": 0,
+        "inter_group_cases_covered_by_theorems": comb(n, M) - sum(counts),
+        "additional_256x256_spot_checks": verify_full_examples(lib, n, params),
+    }
+
+
+def main():
+    lib = load_jerasure()
+    rng = Random(SEED)
+    for attempt in range(1, 101):
+        params = rng.sample(range(1, 1 << W), M * max(NS))
+        checks = check_field(lib, params)
+        rows = [verify(lib, n, params[:M * n]) for n in NS]
+        if all(rows):
+            break
+    else:
+        raise RuntimeError("No valid candidate in 100 attempts")
+
+    header = ["#pragma once", "// Generated by coefficients.py. Index = 4 * chunk + digit."]
+    for n in NS:
+        header.append(f"inline constexpr int lambda{n}[{M * n}] = {{")
+        for start in range(0, M * n, 8):
+            header.append("    " + ", ".join(map(str, params[start:start + 8])) + ",")
+        header.append("};")
+    Path(__file__).with_suffix(".hh").write_text("\n".join(header) + "\n")
+    report = {
+        "source": "https://www.usenix.org/system/files/osdi26-cai.pdf#page=7",
+        "method": "WiseCode 4.1, Theorems 4.1 and 4.2, A.5 and A.6",
+        "search": "Local whole-candidate sampling without replacement, common prefix",
+        "seed": SEED, "candidates_tried": attempt,
+        "field": "GF(2^16)", "polynomial": hex(POLY),
+        "checked_products_against_galois_single_multiply": checks,
+        "configurations": rows,
+    }
+    result = ROOT / "results" / "analysis" / "coefficients.json"
+    result.parent.mkdir(parents=True, exist_ok=True)
+    result.write_text(json.dumps(report, indent=2) + "\n")
+    print(result.read_text(), end="")
+
+
+if __name__ == "__main__":
+    main()

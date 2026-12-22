@@ -1,0 +1,206 @@
+--- a/BlockTasks.cc
++++ b/BlockTasks.cc
+@@ -1,6 +1,7 @@
+ // Adapted from reference/NCBlob/task/BlockTasks.cc, centralized Clay path.
+ // We retain one packed read command per helper and a single destination task.
+ #include "task/Tasks.hh"
++#include "wise_io.hh"
+ #include "protocol/comm.hh"
+
+ #include <limits>
+@@ -20,7 +21,7 @@
+   const auto ranges = codec::repair_ranges(p, request.lost_index);
+   if (ranges.size() != static_cast<std::size_t>(p.k + p.m - 1) ||
+       ranges.contains(request.lost_index))
+-    throw std::runtime_error("Clay returned an invalid single-block helper set");
++    throw std::runtime_error("WiseCode returned an invalid single-block helper set");
+
+   auto base = BlockCommand{};
+   base.run_id = config.run_id;
+@@ -54,15 +55,15 @@
+       if (range.offset > p.block_bytes ||
+           range.length > p.block_bytes - range.offset ||
+           range.offset % p.subchunk_bytes || range.length % p.subchunk_bytes)
+-        throw std::runtime_error("Clay read range is outside the aligned block");
++        throw std::runtime_error("WiseCode read range is outside the aligned block");
+       const auto end = range.offset + range.length;
+       for (auto offset = range.offset; offset < end; offset += p.subchunk_bytes)
+         command.offsets.push_back(offset);
+     }
+-    if (command.offsets.size() != p.alpha / static_cast<std::uint64_t>(p.m))
+-      throw std::runtime_error("helper input is not exactly one quarter block");
++    if (command.offsets.size() != wise_input_size(p.alpha, index, request.lost_index))
++      throw std::runtime_error("unexpected WiseCode helper subchunk count");
+     const auto expected = static_cast<std::uint64_t>(command.offsets.size()) * p.subchunk_bytes;
+-    if (expected != p.block_bytes / static_cast<std::uint64_t>(p.m))
++    if (expected != wise_input_size(p.block_bytes, index, request.lost_index))
+       throw std::runtime_error("invalid packed helper byte count");
+     plan.repair.helpers.push_back(Helper{index, node.id, node.redis,
+                                           command.data_key, expected});
+--- a/worker_core.cc
++++ b/worker_core.cc
+@@ -2,6 +2,7 @@
+ // doReadClay -> Redis, then doFetch -> doCompute -> doWrite. This version adds
+ // request-scoped keys/results, bounded admission/waits, and explicit file sync.
+ #include "core/worker_core.hh"
++#include "wise_io.hh"
+ #include "ec/include/clay_codec.hh"
+ #include "protocol/comm.hh"
+
+@@ -106,8 +107,8 @@
+     store_.path_for(c.source_key); // Reject path traversal before queue admission.
+     require(c.data_key == arcs::data_key(config_, c.request_id, c.block_index),
+             "helper data key does not match the request and block");
+-    require(c.offsets.size() == p.alpha/static_cast<std::uint64_t>(c.m),
+-            "helper command must request exactly alpha/m subchunks");
++    require(c.offsets.size() == wise_input_size(p.alpha, c.block_index, c.lost_index),
++            "incorrect WiseCode helper subchunk count");
+     std::uint64_t previous_end = 0;
+     for (const auto offset : c.offsets) {
+       require(offset >= previous_end && offset <= p.block_bytes &&
+@@ -126,8 +127,8 @@
+       require(h.block_index >= 0 && h.block_index < c.k+c.m &&
+                   h.block_index != c.lost_index && seen.insert(h.block_index).second,
+               "invalid or duplicate helper block");
+-      require(h.expected_bytes == c.block_bytes/static_cast<std::uint64_t>(c.m),
+-              "helper must provide exactly one quarter block");
++      require(h.expected_bytes == wise_input_size(c.block_bytes, h.block_index, c.lost_index),
++              "incorrect WiseCode helper byte count");
+       require(h.data_key == arcs::data_key(config_, c.request_id, h.block_index),
+               "repair helper key does not match the request");
+       require(h.redis.host == source_node.redis.host && h.redis.port == source_node.redis.port &&
+@@ -142,7 +143,7 @@
+     return codec::estimate_repair_memory(codec::get_parameters(c.k,c.m,c.block_bytes));
+   // Payload plus MessagePack/Redis copies and command-offset storage. This is
+   // admission accounting, not an operating-system RSS guarantee.
+-  return 4*(c.block_bytes/static_cast<std::uint64_t>(c.m)) +
++  return 4*c.offsets.size()*c.subchunk_bytes +
+       3*c.offsets.size()*sizeof(std::uint64_t) + 4*1024*1024ULL;
+ }
+
+@@ -173,7 +174,7 @@
+   const auto io_before = process_io();
+   const auto start = Clock::now();
+   require(store_.size(c.source_key) == c.block_bytes, "source block size differs from the manifest");
+-  Bytes payload(c.block_bytes/static_cast<std::uint64_t>(c.m));
++  Bytes payload(c.offsets.size()*c.subchunk_bytes);
+   std::size_t position = 0;
+   for (const auto offset : c.offsets) {
+     check_deadline(deadline);
+@@ -220,6 +221,7 @@
+                                      TaskResult& result) {
+   check_deadline(deadline);
+   std::map<int,Bytes> inputs;
++  std::uint64_t gathered_bytes = 0;
+   const auto fetch_start = Clock::now();
+   for (const auto& h : c.helpers) {
+     check_deadline(deadline);
+@@ -246,6 +248,7 @@
+     if (!packet.success) throw std::runtime_error("helper "+h.node_id+" failed: "+packet.error);
+     require(packet.data.size() == h.expected_bytes, "received helper payload has incorrect size");
+     const auto logical_bytes = packet.data.size();
++    gathered_bytes += logical_bytes;
+     inputs.emplace(h.block_index,std::move(packet.data));
+     recorder_.duration(c.request_id,"helper_unpack",unpack_start,
+         Json{{"role","repair"},{"block_index",h.block_index},
+@@ -260,10 +263,10 @@
+   const auto decode_start = Clock::now();
+   const auto p = codec::get_parameters(c.k,c.m,c.block_bytes);
+   // A fresh codec receives only independent packed helper payloads, never the
+-  // original failed file or encoder state. Internal Clay compute is unchanged.
++  // original failed file or encoder state.
+   auto repaired = codec::repair(p,c.lost_index,inputs);
+   phase(result,"decode",decode_start,Json{{"helper_count",inputs.size()},
+-      {"helper_bytes",static_cast<std::uint64_t>(p.d)*c.block_bytes/c.m},
++      {"helper_bytes",gathered_bytes},
+       {"block_index",c.block_index}});
+   inputs.clear();
+   check_deadline(deadline);
+--- a/run_local.py
++++ b/run_local.py
+@@ -21,7 +21,25 @@
+ import time
+ import uuid
+
+-ROOT = Path(__file__).resolve().parents[1]
++ROOT = Path(__file__).resolve().parents[3]
++WISE_BUILD = Path(__file__).resolve().parent
++
++
++def wise_inputs(metrics, request, args):
++    # Check the actual input of every decode using the destination's unpack
++    # events. The coordinator can stop collecting read ACKs after writeback.
++    missing = request["lost_index"]
++    expected = {i: args.block_bytes if i % 12 == missing % 12 else args.block_bytes // 4
++                for i in range(args.k + 4) if i != missing}
++    received = []
++    with (metrics / (request["target_node"] + ".jsonl")).open() as records:
++        for line in records:
++            event = json.loads(line)
++            if event.get("phase") == "helper_unpack" and event["request_id"] == request["id"]:
++                received.append((event["block_index"], event["logical_bytes"]))
++    if sorted(received) != sorted(expected.items()):
++        raise RuntimeError(f"incorrect WiseCode source set or input sizes: {request['id']}")
++    return sum(expected.values())
+
+
+ def write_json(path: Path, value):
+@@ -110,9 +128,9 @@
+
+ def parse_args():
+     parser = argparse.ArgumentParser(description=__doc__)
+-    parser.add_argument("--k", type=int, choices=range(8, 37, 4), default=8)
++    parser.add_argument("--k", type=int, choices=(20, 32), default=20)
+     parser.add_argument("--block-mib", type=float,
+-                        help="default 8 MiB; 36+4 requires at least 32 MiB and defaults to 32")
++                        help="default 8 MiB")
+     parser.add_argument("--stripes", type=int, default=1)
+     parser.add_argument("--lost-indices", default="0",
+                         help="one block index per stripe; one value repeats for all stripes")
+@@ -122,22 +140,20 @@
+                         help="repair timeout per request in seconds")
+     parser.add_argument("--worker-threads", type=int, default=2)
+     parser.add_argument("--worker-memory-mib", type=int,
+-                        help="admission budget: default 1024 MiB, or 4096 MiB for 36+4")
++                        help="admission budget: default 8192 MiB")
+     parser.add_argument("--memory-mib", type=int,
+-                        help="preparation/coordinator budget: default 2048 MiB, or 8192 MiB for 36+4")
++                        help="preparation/coordinator budget: default 8192 MiB")
+     parser.add_argument("--work-dir", type=Path, required=True)
+-    parser.add_argument("--build-dir", type=Path, default=ROOT / "build")
++    parser.add_argument("--build-dir", type=Path, default=WISE_BUILD)
+     parser.add_argument("--failure", choices=["none", "missing-helper", "timeout", "memory"],
+                         default="none", help="explicit negative-path correctness check")
+     args = parser.parse_args()
+-    # Larger Clay alpha requires a larger aligned block and admission budget.
+-    # Keep all prior k<=32 defaults while making the newly supported k=36 usable.
+     if args.block_mib is None:
+-        args.block_mib = 32 if args.k == 36 else 8
++        args.block_mib = 8
+     if args.worker_memory_mib is None:
+-        args.worker_memory_mib = 4096 if args.k == 36 else 1024
++        args.worker_memory_mib = 8192
+     if args.memory_mib is None:
+-        args.memory_mib = 8192 if args.k == 36 else 2048
++        args.memory_mib = 8192
+     args.nodes = args.k + 4 if args.nodes is None else args.nodes
+     if not math.isfinite(args.block_mib) or not math.isfinite(args.timeout):
+         parser.error("block size and timeout must be finite")
+@@ -171,6 +187,7 @@
+         folder.mkdir()
+     started = time.monotonic()
+     report = {"schema_version": 1, "status": "running", "checks": [],
++              "codec": "WiseCode", "alpha": 64, "template_width": 12,
+               "environment": "single-host virtual nodes; shared CPU, NIC and disks",
+               "failure_injection": args.failure}
+     processes, handles, workers = [], [], []
+@@ -311,7 +328,8 @@
+                 if not (check["source_missing"] and check["bytes_equal"] and actual == block["sha256"] and
+                         row["actual_sha256"] == actual and row["status"] == "success" and
+                         row["helper_count"] == args.k + 3 and
+-                        row["helper_bytes"] == (args.k + 3) * args.block_bytes // 4):
++                        row["alpha"] == 64 and
++                        row["helper_bytes"] == wise_inputs(metrics, request, args)):
+                     raise RuntimeError(f"independent verification failed: {request['id']}")
+         report["status"] = "passed"
+         return 0
