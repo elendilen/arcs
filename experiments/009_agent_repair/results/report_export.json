@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-23",
+  "report": {
+    "experiment": "009_agent_repair",
+    "title": "实验 009　宽条带 HyperParaRC 的单块修复时间",
+    "markdown": "experiments/009_agent_repair/report.md",
+    "markdown_sha256": "94454bd5a163f06cebb4aa49cecdd06b928546aaea6d371b9dfe65675b645058",
+    "pdf": "experiments/009_agent_repair/report.pdf",
+    "pdf_sha256": "133481aab7b9ab4b9aa6d675c3cc1c2ca54397f42bc7190741867bbf47e30c31",
+    "pdf_bytes": 375979,
+    "pages": 6,
+    "source_images": 2,
+    "embedded_pdf_images": 2,
+    "image_draw_operations": 2,
+    "required_sections_text_verified": true,
+    "assets": [
+      {
+        "path": "experiments/009_agent_repair/results/analysis/figures/latency.png",
+        "sha256": "6daa9fd158a6461fa3791bfefb69dd4ce4f3b2f982f254769fc7a462374e3989"
+      },
+      {
+        "path": "experiments/009_agent_repair/results/analysis/figures/breakdown.png",
+        "sha256": "ba5863eac7919d4f902b6c73cf8d36b78932b102303c4b916dea4fc89610cafe"
+      }
+    ]
+  }
+}

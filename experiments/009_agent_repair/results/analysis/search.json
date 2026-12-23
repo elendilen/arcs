@@ -1,0 +1,815 @@
+{
+  "20": {
+    "physical": [
+      0,
+      12,
+      6,
+      8,
+      17,
+      16,
+      1,
+      7,
+      20,
+      15,
+      11,
+      5,
+      14,
+      22,
+      2,
+      3,
+      23,
+      18,
+      19,
+      10,
+      9,
+      4,
+      13,
+      21
+    ],
+    "selected": {
+      "winner": "01-network",
+      "policy": {
+        "peak": 8,
+        "traffic": 11,
+        "compute": 4
+      },
+      "case": {
+        "n": 24,
+        "k": 20,
+        "block_bytes": 268435456,
+        "lost": 0
+      },
+      "assignment": "ff4ea6ececdeb1560a45e22e43b4159eec7db1c35ab4f5a2d5db8fd0ea75c02a",
+      "median_ms": 1462.5469508171082,
+      "challenger": "01-network",
+      "preparation_ns": 12696097692,
+      "search_ns": 48470658636
+    },
+    "rounds": [
+      {
+        "round": 0,
+        "observation": null,
+        "candidates": [
+          {
+            "name": "00-hyper",
+            "rule": {
+              "peak": 0,
+              "traffic": 0,
+              "compute": 0
+            },
+            "private_parent": null,
+            "accepted": true,
+            "median_ms": 1462.7404100894928,
+            "scheduling_ms": 71.40330100059509,
+            "assignment": "b98bbc4906931ec04c37a96fb9d83061266354a9aec8b9af2e0c7ef715c2e144"
+          }
+        ],
+        "winner": "00-hyper",
+        "pareto": [
+          "00-hyper"
+        ],
+        "offline_ns": {
+          "perception": 1102,
+          "decision": 12036,
+          "execution": 9819566491,
+          "feedback": 80612
+        }
+      },
+      {
+        "round": 1,
+        "observation": {
+          "parent": "00-hyper",
+          "rule": {
+            "peak": 0,
+            "traffic": 0,
+            "compute": 0
+          },
+          "helper_peak": 101974016,
+          "traffic_bytes": 2156920832,
+          "network_skew": 1.0873845405930966,
+          "compute_skew": 1.1919787176724137,
+          "traffic_per_read": 1.3974184782608696,
+          "scheduling_share": 0.048814745602212856
+        },
+        "candidates": [
+          {
+            "name": "01-network",
+            "rule": {
+              "peak": 8,
+              "traffic": 11,
+              "compute": 4
+            },
+            "private_parent": null,
+            "accepted": true,
+            "median_ms": 1462.5469508171082,
+            "scheduling_ms": 81.85591793060303,
+            "assignment": "ff4ea6ececdeb1560a45e22e43b4159eec7db1c35ab4f5a2d5db8fd0ea75c02a"
+          },
+          {
+            "name": "01-compute",
+            "rule": {
+              "peak": 8,
+              "traffic": 8,
+              "compute": 10
+            },
+            "private_parent": null,
+            "accepted": true,
+            "median_ms": 1517.0944728851318,
+            "scheduling_ms": 82.78939914703369,
+            "assignment": "39d8dcc33ac7fddbf1e16f5d2dd1ec437934432ff9c87b0f59b7c3c873267b4f"
+          }
+        ],
+        "winner": "01-network",
+        "pareto": [
+          "00-hyper",
+          "01-network"
+        ],
+        "offline_ns": {
+          "perception": 21302,
+          "decision": 86145,
+          "execution": 19633779394,
+          "feedback": 158793
+        }
+      },
+      {
+        "round": 2,
+        "observation": {
+          "parent": "01-network",
+          "rule": {
+            "peak": 8,
+            "traffic": 11,
+            "compute": 4
+          },
+          "helper_peak": 102825984,
+          "traffic_bytes": 2134245376,
+          "network_skew": 1.1081188970091507,
+          "compute_skew": 1.1114291487068966,
+          "traffic_per_read": 1.382727581521739,
+          "scheduling_share": 0.05596806166453054
+        },
+        "candidates": [
+          {
+            "name": "02-network",
+            "rule": {
+              "peak": 8,
+              "traffic": 15,
+              "compute": 4
+            },
+            "private_parent": "01-network",
+            "accepted": true,
+            "median_ms": 1487.1579160690308,
+            "scheduling_ms": 81.6420350074768,
+            "assignment": "10d2e96354730cae9484d05bd5217e38596d92db652c1fec865c4b2795506eae"
+          },
+          {
+            "name": "02-compute",
+            "rule": {
+              "peak": 8,
+              "traffic": 10,
+              "compute": 16
+            },
+            "private_parent": "01-compute",
+            "accepted": true,
+            "median_ms": 1510.0287148952484,
+            "scheduling_ms": 82.3822820186615,
+            "assignment": "ac0496effed39a9941b24f1bb1bae0661da4559e8ee89a42f2b4d959d82c9895"
+          }
+        ],
+        "winner": "01-network",
+        "pareto": [
+          "00-hyper",
+          "01-network",
+          "02-network"
+        ],
+        "offline_ns": {
+          "perception": 18223,
+          "decision": 90727,
+          "execution": 19016145752,
+          "feedback": 126357
+        }
+      }
+    ],
+    "status": {
+      "status": "complete",
+      "attempted": 24,
+      "verified": 24,
+      "elapsed_ns": 89329104595
+    }
+  },
+  "24": {
+    "physical": [
+      0,
+      13,
+      6,
+      20,
+      21,
+      5,
+      15,
+      11,
+      24,
+      16,
+      8,
+      25,
+      10,
+      4,
+      27,
+      3,
+      19,
+      18,
+      7,
+      23,
+      22,
+      26,
+      2,
+      1,
+      12,
+      14,
+      17,
+      9
+    ],
+    "selected": {
+      "winner": "00-hyper",
+      "policy": {
+        "peak": 0,
+        "traffic": 0,
+        "compute": 0
+      },
+      "case": {
+        "n": 28,
+        "k": 24,
+        "block_bytes": 268435456,
+        "lost": 0
+      },
+      "assignment": "2d8a7f5b08bab1854780da208b8ced97aa32e87ba7b5317f17c426b48a647682",
+      "median_ms": 1969.0890820026398,
+      "challenger": "02-compute",
+      "preparation_ns": 13741887925,
+      "search_ns": 59230193414
+    },
+    "rounds": [
+      {
+        "round": 0,
+        "observation": null,
+        "candidates": [
+          {
+            "name": "00-hyper",
+            "rule": {
+              "peak": 0,
+              "traffic": 0,
+              "compute": 0
+            },
+            "private_parent": null,
+            "accepted": true,
+            "median_ms": 1969.0890820026398,
+            "scheduling_ms": 436.25073409080505,
+            "assignment": "2d8a7f5b08bab1854780da208b8ced97aa32e87ba7b5317f17c426b48a647682"
+          }
+        ],
+        "winner": "00-hyper",
+        "pareto": [
+          "00-hyper"
+        ],
+        "offline_ns": {
+          "perception": 356,
+          "decision": 4493,
+          "execution": 11618682521,
+          "feedback": 76460
+        }
+      },
+      {
+        "round": 1,
+        "observation": {
+          "parent": "00-hyper",
+          "rule": {
+            "peak": 0,
+            "traffic": 0,
+            "compute": 0
+          },
+          "helper_peak": 100139008,
+          "traffic_bytes": 2521513984,
+          "network_skew": 1.0722737344136815,
+          "compute_skew": 1.17333984375,
+          "traffic_per_read": 1.3916106047453705,
+          "scheduling_share": 0.22154951651406304
+        },
+        "candidates": [
+          {
+            "name": "01-network",
+            "rule": {
+              "peak": 8,
+              "traffic": 11,
+              "compute": 4
+            },
+            "private_parent": null,
+            "accepted": true,
+            "median_ms": 2015.3504498004913,
+            "scheduling_ms": 441.6782600879669,
+            "assignment": "aa8d1f01608a714c0202c0737b101a451dad9854e34b11d6281f59401b5e21aa"
+          },
+          {
+            "name": "01-compute",
+            "rule": {
+              "peak": 8,
+              "traffic": 8,
+              "compute": 9
+            },
+            "private_parent": null,
+            "accepted": true,
+            "median_ms": 2009.0286021232605,
+            "scheduling_ms": 441.031702041626,
+            "assignment": "4dc2611df47bacb5ad05f1a3cb6938c8e77430ac06cc603e771c1c9a70fc0d59"
+          }
+        ],
+        "winner": "00-hyper",
+        "pareto": [
+          "00-hyper",
+          "01-network",
+          "01-compute"
+        ],
+        "offline_ns": {
+          "perception": 19788,
+          "decision": 88646,
+          "execution": 23915695984,
+          "feedback": 140591
+        }
+      },
+      {
+        "round": 2,
+        "observation": {
+          "parent": "00-hyper",
+          "rule": {
+            "peak": 0,
+            "traffic": 0,
+            "compute": 0
+          },
+          "helper_peak": 100139008,
+          "traffic_bytes": 2521513984,
+          "network_skew": 1.0722737344136815,
+          "compute_skew": 1.17333984375,
+          "traffic_per_read": 1.3916106047453705,
+          "scheduling_share": 0.22154951651406304
+        },
+        "candidates": [
+          {
+            "name": "02-network",
+            "rule": {
+              "peak": 8,
+              "traffic": 14,
+              "compute": 4
+            },
+            "private_parent": "01-network",
+            "accepted": true,
+            "median_ms": 2004.9964220523834,
+            "scheduling_ms": 441.0276129245758,
+            "assignment": "bed4b8daae9ec60c331c20cf1340915322e769307f6f7d8a179ac87e83093a92"
+          },
+          {
+            "name": "02-compute",
+            "rule": {
+              "peak": 8,
+              "traffic": 8,
+              "compute": 16
+            },
+            "private_parent": "01-compute",
+            "accepted": true,
+            "median_ms": 2000.6358091831207,
+            "scheduling_ms": 427.30954909324646,
+            "assignment": "282e61d2320b9fea4724eae952d8561a7672f43fec07e9ffd64e3f2beab13a86"
+          }
+        ],
+        "winner": "00-hyper",
+        "pareto": [
+          "00-hyper",
+          "02-network",
+          "02-compute"
+        ],
+        "offline_ns": {
+          "perception": 18803,
+          "decision": 95727,
+          "execution": 23694605439,
+          "feedback": 215826
+        }
+      }
+    ],
+    "status": {
+      "status": "complete",
+      "attempted": 24,
+      "verified": 24,
+      "elapsed_ns": 108104453659
+    }
+  },
+  "28": {
+    "physical": [
+      0,
+      8,
+      20,
+      25,
+      11,
+      3,
+      29,
+      21,
+      2,
+      23,
+      19,
+      12,
+      30,
+      24,
+      7,
+      10,
+      17,
+      15,
+      5,
+      28,
+      13,
+      6,
+      4,
+      16,
+      1,
+      26,
+      31,
+      27,
+      9,
+      14,
+      18,
+      22
+    ],
+    "selected": {
+      "winner": "01-compute",
+      "policy": {
+        "peak": 8,
+        "traffic": 8,
+        "compute": 9
+      },
+      "case": {
+        "n": 32,
+        "k": 28,
+        "block_bytes": 268435456,
+        "lost": 0
+      },
+      "assignment": "9c766f77cd03bfdb567e49798b92354539461dd9dfe217b19f9e9eb9f0d5ef64",
+      "median_ms": 3281.1408870220184,
+      "challenger": "01-compute",
+      "preparation_ns": 18811585779,
+      "search_ns": 90540994503
+    },
+    "rounds": [
+      {
+        "round": 0,
+        "observation": null,
+        "candidates": [
+          {
+            "name": "00-hyper",
+            "rule": {
+              "peak": 0,
+              "traffic": 0,
+              "compute": 0
+            },
+            "private_parent": null,
+            "accepted": true,
+            "median_ms": 4103.633564949036,
+            "scheduling_ms": 2320.489969968796,
+            "assignment": "8b9b954735ee09073e72e72d75701956cdfe627c124b6b1f684984c68718262c"
+          }
+        ],
+        "winner": "00-hyper",
+        "pareto": [
+          "00-hyper"
+        ],
+        "offline_ns": {
+          "perception": 334,
+          "decision": 4634,
+          "execution": 18161051612,
+          "feedback": 77235
+        }
+      },
+      {
+        "round": 1,
+        "observation": {
+          "parent": "00-hyper",
+          "rule": {
+            "peak": 0,
+            "traffic": 0,
+            "compute": 0
+          },
+          "helper_peak": 99926016,
+          "traffic_bytes": 2891083776,
+          "network_skew": 1.0714689493660663,
+          "compute_skew": 1.1567764282226562,
+          "traffic_per_read": 1.3896937216481855,
+          "scheduling_share": 0.565472022109658
+        },
+        "candidates": [
+          {
+            "name": "01-network",
+            "rule": {
+              "peak": 8,
+              "traffic": 11,
+              "compute": 4
+            },
+            "private_parent": null,
+            "accepted": true,
+            "median_ms": 4091.6550340652466,
+            "scheduling_ms": 2350.412698030472,
+            "assignment": "e42c35b029689a79a4d1f5110ffdf1bf6040a88dae31f7478189975b3f90a719"
+          },
+          {
+            "name": "01-compute",
+            "rule": {
+              "peak": 8,
+              "traffic": 8,
+              "compute": 9
+            },
+            "private_parent": null,
+            "accepted": true,
+            "median_ms": 3281.1408870220184,
+            "scheduling_ms": 1687.8609449863434,
+            "assignment": "9c766f77cd03bfdb567e49798b92354539461dd9dfe217b19f9e9eb9f0d5ef64"
+          }
+        ],
+        "winner": "01-compute",
+        "pareto": [
+          "01-network",
+          "01-compute"
+        ],
+        "offline_ns": {
+          "perception": 18372,
+          "decision": 89237,
+          "execution": 35803539216,
+          "feedback": 150372
+        }
+      },
+      {
+        "round": 2,
+        "observation": {
+          "parent": "01-compute",
+          "rule": {
+            "peak": 8,
+            "traffic": 8,
+            "compute": 9
+          },
+          "helper_peak": 97128448,
+          "traffic_bytes": 2886492160,
+          "network_skew": 1.043128379049538,
+          "compute_skew": 1.0668548583984374,
+          "traffic_per_read": 1.3874866116431452,
+          "scheduling_share": 0.5144128225832617
+        },
+        "candidates": [
+          {
+            "name": "02-network",
+            "rule": {
+              "peak": 8,
+              "traffic": 14,
+              "compute": 7
+            },
+            "private_parent": "01-network",
+            "accepted": true,
+            "median_ms": 3998.4460709095,
+            "scheduling_ms": 2249.817306995392,
+            "assignment": "5163133e62868a3a46a7e17aa99bb49cdbd8416230a51bbf0ea3ad87371f0215"
+          },
+          {
+            "name": "02-compute",
+            "rule": {
+              "peak": 8,
+              "traffic": 8,
+              "compute": 19
+            },
+            "private_parent": "01-compute",
+            "accepted": true,
+            "median_ms": 3933.58997797966,
+            "scheduling_ms": 2184.7773518562317,
+            "assignment": "c4af7ecb3c776b49d5c48213cca309505caf51c41ac3f3501dabb30fcf00ef3b"
+          }
+        ],
+        "winner": "01-compute",
+        "pareto": [
+          "01-network",
+          "01-compute",
+          "02-network"
+        ],
+        "offline_ns": {
+          "perception": 18579,
+          "decision": 95428,
+          "execution": 36575206844,
+          "feedback": 206059
+        }
+      }
+    ],
+    "status": {
+      "status": "complete",
+      "attempted": 24,
+      "verified": 24,
+      "elapsed_ns": 162998411908
+    }
+  },
+  "32": {
+    "physical": [
+      0,
+      18,
+      7,
+      22,
+      28,
+      19,
+      3,
+      9,
+      13,
+      2,
+      11,
+      30,
+      26,
+      24,
+      1,
+      17,
+      31,
+      25,
+      21,
+      27,
+      23,
+      14,
+      20,
+      8,
+      15,
+      35,
+      32,
+      34,
+      33,
+      6,
+      12,
+      16,
+      29,
+      4,
+      5,
+      10
+    ],
+    "selected": {
+      "winner": "00-hyper",
+      "policy": {
+        "peak": 0,
+        "traffic": 0,
+        "compute": 0
+      },
+      "case": {
+        "n": 36,
+        "k": 32,
+        "block_bytes": 268435456,
+        "lost": 0
+      },
+      "assignment": "df4ba0f97834bc0349aeb388c9bbf5b851773c07476746c11c4f8e4e881f668d",
+      "median_ms": 10687.239195108414,
+      "challenger": "01-network",
+      "preparation_ns": 26891310439,
+      "search_ns": 206942775238
+    },
+    "rounds": [
+      {
+        "round": 0,
+        "observation": null,
+        "candidates": [
+          {
+            "name": "00-hyper",
+            "rule": {
+              "peak": 0,
+              "traffic": 0,
+              "compute": 0
+            },
+            "private_parent": null,
+            "accepted": true,
+            "median_ms": 10687.239195108414,
+            "scheduling_ms": 8605.761526107788,
+            "assignment": "df4ba0f97834bc0349aeb388c9bbf5b851773c07476746c11c4f8e4e881f668d"
+          }
+        ],
+        "winner": "00-hyper",
+        "pareto": [
+          "00-hyper"
+        ],
+        "offline_ns": {
+          "perception": 340,
+          "decision": 4630,
+          "execution": 39744396490,
+          "feedback": 69957
+        }
+      },
+      {
+        "round": 1,
+        "observation": {
+          "parent": "00-hyper",
+          "rule": {
+            "peak": 0,
+            "traffic": 0,
+            "compute": 0
+          },
+          "helper_peak": 97867776,
+          "traffic_bytes": 3258335232,
+          "network_skew": 1.0512645004600927,
+          "compute_skew": 1.1216266338641827,
+          "traffic_per_read": 1.3872279575892856,
+          "scheduling_share": 0.8052371027726857
+        },
+        "candidates": [
+          {
+            "name": "01-network",
+            "rule": {
+              "peak": 8,
+              "traffic": 11,
+              "compute": 4
+            },
+            "private_parent": null,
+            "accepted": true,
+            "median_ms": 10991.492511987686,
+            "scheduling_ms": 8954.581423044205,
+            "assignment": "2ecd75181b2ad8fc365b2a10bb95aececad7397e08f1b9b9c34d29698fdbead2"
+          },
+          {
+            "name": "01-compute",
+            "rule": {
+              "peak": 8,
+              "traffic": 8,
+              "compute": 9
+            },
+            "private_parent": null,
+            "accepted": true,
+            "median_ms": 12857.857856988907,
+            "scheduling_ms": 10909.56637597084,
+            "assignment": "e27b5081d5b6dad12ff5aafd8f41952dbd6dd2f9d69e3cadb791351af61c8aaf"
+          }
+        ],
+        "winner": "00-hyper",
+        "pareto": [
+          "00-hyper",
+          "01-network"
+        ],
+        "offline_ns": {
+          "perception": 19010,
+          "decision": 86773,
+          "execution": 84264957344,
+          "feedback": 144581
+        }
+      },
+      {
+        "round": 2,
+        "observation": {
+          "parent": "00-hyper",
+          "rule": {
+            "peak": 0,
+            "traffic": 0,
+            "compute": 0
+          },
+          "helper_peak": 97867776,
+          "traffic_bytes": 3258335232,
+          "network_skew": 1.0512645004600927,
+          "compute_skew": 1.1216266338641827,
+          "traffic_per_read": 1.3872279575892856,
+          "scheduling_share": 0.8052371027726857
+        },
+        "candidates": [
+          {
+            "name": "02-network",
+            "rule": {
+              "peak": 8,
+              "traffic": 14,
+              "compute": 4
+            },
+            "private_parent": "01-network",
+            "accepted": true,
+            "median_ms": 11094.035364866257,
+            "scheduling_ms": 9059.96104478836,
+            "assignment": "1a2d99461de27836dc76a3a2e0af5a4345b7da274392d2889e6524dbb1cb1a0a"
+          },
+          {
+            "name": "02-compute",
+            "rule": {
+              "peak": 8,
+              "traffic": 8,
+              "compute": 16
+            },
+            "private_parent": "01-compute",
+            "accepted": true,
+            "median_ms": 11645.719649076462,
+            "scheduling_ms": 9629.6696870327,
+            "assignment": "b81044b20261aed6bbec368e592fab0e7c9a977767e81aed180d49266110f362"
+          }
+        ],
+        "winner": "00-hyper",
+        "pareto": [
+          "00-hyper",
+          "01-network",
+          "02-network"
+        ],
+        "offline_ns": {
+          "perception": 20451,
+          "decision": 96778,
+          "execution": 82932190795,
+          "feedback": 234884
+        }
+      }
+    ],
+    "status": {
+      "status": "complete",
+      "attempted": 24,
+      "verified": 24,
+      "elapsed_ns": 352601409160
+    }
+  }
+}

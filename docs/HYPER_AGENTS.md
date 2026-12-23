@@ -89,6 +89,8 @@ python3 -B script/run_hyper_agents.py replay --k 20 --lost 0 --block-mib 256 --g
 
 每块使用一份完整的 Clay 图。四组宽度 20+4、24+4、28+4、32+4 的 256 MiB 块按子分块数均分，计算子包依次为 64、16、4、1 KiB。TCP 调用可以按 32 KiB 拆分打包后的传输，独立于计算子包大小。
 
+[实验 009](../experiments/009_agent_repair/ANALYSIS.md)包含上述四种宽度的限速校准、两轮候选搜索、原分工与候选的独立复测，以及同分工关闭限速后的时间。复测数据同时保留[节点时间线](../experiments/009_agent_repair/results/analysis/nodes.csv)。
+
 ## 如何核对时间
 
 | 记录 | 含义 |
