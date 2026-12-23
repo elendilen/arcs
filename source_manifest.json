@@ -996,6 +996,22 @@
       ]
     },
     {
+      "path": "metrics/hyper_repair.py",
+      "sha256": "5a10e396a17ab023c0082086f0878e9da1241fe40ccb335807da6d78032c9d6b",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "experiments/008_symmetry/scripts/collect.py",
+          "sha256": "521560beb0cf0b87aae3cea7b33a911315b1e1048966c68f73145d7a779fa3f1"
+        }
+      ]
+    },
+    {
+      "path": "metrics/hyper_trace.hh",
+      "sha256": "72ae09c2d5d83a9c7d8da35cd00f055d834f7d45201bfd6b9541c91ab6c6d803",
+      "reuse": "new"
+    },
+    {
       "path": "metrics/recorder.cc",
       "sha256": "d3e07c53083e01b29d16920d5edc69834c4a576112f420a35f9dae62ac95fe60",
       "reuse": "adapted",
@@ -1062,6 +1078,22 @@
       ]
     },
     {
+      "path": "scheduler/hyper/agents.py",
+      "sha256": "631ea3345367b9ba2756df5e5508c5f6a737940964d0d1c9ffc62d2e75c97a70",
+      "reuse": "new"
+    },
+    {
+      "path": "scheduler/hyper/placement.hh",
+      "sha256": "a084d7ac8d7dacce6d8f508bca3d498428f90cad5377e3c9aec8c8ce7510ed81",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "experiments/008_symmetry/scripts/plan.hh",
+          "sha256": "84bfce2d49265d1487c5b0fc550ba6e7c0c6997b267545757c3a5a3c83e95da5"
+        }
+      ]
+    },
+    {
       "path": "scheduler/policy.cc",
       "sha256": "46b160afe497ba0d6352b3eb638943b546d72a24780b1b09610ed4fcfd1ac910",
       "reuse": "new"
@@ -1077,14 +1109,52 @@
       "reuse": "new"
     },
     {
+      "path": "script/build_hyper_agents.py",
+      "sha256": "a138c81bacbbd2c391efbff0057a5c06cee70971f7ae9aa0308cce6880880722",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "experiments/008_symmetry/source/source_manifest.json",
+          "sha256": "6a04facad2aba6ecb46df81ac0e23f52d0a5876f25b9b2dde54a592011bc98f0"
+        },
+        {
+          "path": "experiments/008_symmetry/scripts/build.py",
+          "sha256": "583e7633cd1596f886cf5e0cf33dc08263836ae0857aae10895166cec878ab62"
+        },
+        {
+          "path": "experiments/008_symmetry/scripts/bench.cc",
+          "sha256": "2f488479fea69a77f5b983196231065ac06a4ea5d6937911c3daf73861183dca"
+        },
+        {
+          "path": "experiments/008_symmetry/scripts/data.hh",
+          "sha256": "6a3fda401c1f870da57504cbdcd9f869b7f67a58f08fda91b4571512e2ea41f7"
+        }
+      ]
+    },
+    {
       "path": "script/check_sources.py",
-      "sha256": "4a378b6e8a2c877b31f929b1a64ec635e005a657a6770b920e35a7cf09598ae4",
+      "sha256": "2d418008fdd5396e32ad44783df74333ebc21d812983878ab54052f7a95c6eb7",
       "reuse": "new"
     },
     {
       "path": "script/clay_tool.cc",
       "sha256": "3bc63c2080c01645ada102a10713d9edc301180832520b05a46eb9e47d8a41c6",
       "reuse": "new"
+    },
+    {
+      "path": "script/run_hyper_agents.py",
+      "sha256": "5fcf633b7e70046c940ba173aea0ead7099ae70797f6f1f91dd701aef1965de8",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "experiments/008_symmetry/scripts/run.py",
+          "sha256": "ea1f25e71fee3ab7ee574412871b9725e63d0df1f0ccbef058ffc999d57e3593"
+        },
+        {
+          "path": "experiments/008_symmetry/scripts/prepare.cc",
+          "sha256": "7da9831485c0f0bc1d728f8d3634e8e51b0a51933f6ddbd634238938c23ce152"
+        }
+      ]
     },
     {
       "path": "script/run_local.py",
@@ -1129,6 +1199,11 @@
       "reuse": "new"
     },
     {
+      "path": "test/hyper_placement_test.cc",
+      "sha256": "dfe122617fecb5c623d892b83d1a2a7bfa7c4b32a18a29e478a829833112ae28",
+      "reuse": "new"
+    },
+    {
       "path": "test/protocol_test.cc",
       "sha256": "9803a63747c824dc5f0d07f800668ef71c42395163a1e73fd76e06d8aa35c2fc",
       "reuse": "new"
@@ -1141,6 +1216,11 @@
     {
       "path": "test/storage_test.cc",
       "sha256": "e7e97282d2e7f6b839a7dc61092f38e47cd70d5eaefb0120a82e7662e5bce7b1",
+      "reuse": "new"
+    },
+    {
+      "path": "test/test_hyper_agents.py",
+      "sha256": "bfb8f751fe27739383c2db6d0b62f63906d9b91c58865adefc4f7c2c0cafcd49",
       "reuse": "new"
     }
   ]

@@ -1,8 +1,12 @@
 # ARCS 实现说明
 
-更新日期：2026-12-11。状态：第一阶段系统通过本机联网正确性验收；[baseline](../experiments/001_baseline/ANALYSIS.md) 和 [profile](../experiments/002_profile/ANALYSIS.md) 已完成，两份分析共用 48 次、每块 32 MiB 的已校验修复；旧 8 MiB 轮次单独保留。
+更新于 2026-12-23。ARCS 现有两条独立入口。本文主体说明通过本机联网正确性验收的集中式路径。[baseline](../experiments/001_baseline/ANALYSIS.md) 和 [profile](../experiments/002_profile/ANALYSIS.md) 共用 48 次、每块 32 MiB 的已校验修复，旧 8 MiB 轮次单独保留。
 
-## 系统实际做什么
+## HyperParaRC 的单块调度
+
+[多智能体架构图与运行说明](HYPER_AGENTS.md)展示从感知到反馈的迭代过程。入口为 [run_hyper_agents.py](../script/run_hyper_agents.py)。[离线控制循环](../scheduler/hyper/agents.py)生成有限的候选规则，[在线调度](../scheduler/hyper/placement.hh)在实验 008 的完整计算图上为每个计算顶点选择输入所在的健康节点。单块重新分工需要更细的动作粒度，因此这条路径单独构建，保留下面的集中式执行路径和全部原实验。
+
+## 集中式路径实际做什么
 
 ARCS 从 NCBlob 提取集中式 Clay 修复流程：帮助节点读取指定子分片并打包，修复节点通过 Redis 网络队列逐个领取数据，收齐后调用一次整体 Clay 解码，再写入独立恢复文件。协调器负责挑选修复请求、限制并发和收集结果。
 

@@ -1,6 +1,6 @@
 # ARCS
 
-ARCS 研究宽条带 Clay 修复中的任务组织与调度。当前阶段先搭建真实文件读写、Redis 网络传输、整体解码与独立校验的修复系统，提供 FIFO 基线和通用策略接口；暂不训练或调用模型。
+ARCS 研究宽条带 Clay 修复中的任务组织与调度。集中式路径提供 FIFO 基线、文件读写、Redis 网络传输、整体解码和独立校验。新增的 [HyperParaRC 单块修复多智能体路径](docs/HYPER_AGENTS.md)在完整计算图上迭代选择计算节点，目标是缩短从接到请求到写回确认的时间。首版采用规则驱动的智能体，未训练或调用模型。
 
 编码参数固定四个校验块，支持逐组验证 `8+4、12+4、16+4、20+4、24+4、28+4、32+4、36+4`。8+4 至 32+4 默认每块 8 MiB，36+4 默认每块 32 MiB。ARCS 基线实验统一用 32 MiB，实验 005 的 HyperParaRC 用 2 MiB，实验 007 和 008 默认用 8 MiB。目录沿用 NCBlob 的布局，编码在 `ec/`，依赖在 `lib/`，执行在 `core/`，任务和通信在 `task/`、`protocol/`。构建不依赖本机存放在 `reference/` 的参考工程副本。
 
@@ -22,7 +22,16 @@ ctest --test-dir build --output-on-failure
 python3 script/bootstrap_redis.py
 ```
 
-## 运行完整修复
+## 运行 HyperParaRC 单块调度的正确性检查
+
+这条路径单独构建。需要实验 005 固定版本的 HyperParaRC 源码、本地 Redis 和实验 008 的计算依赖。请先看[依赖、架构图、搜索与固定策略回放](docs/HYPER_AGENTS.md)。下列命令只验证三套分工能否正确修复同一个块。
+
+```bash
+python3 -B script/build_hyper_agents.py -j 4
+python3 -B script/run_hyper_agents.py verify --k 12 --lost 0 --block-mib 1 --work-dir build/runs/agents-check
+```
+
+## 运行 FIFO 集中式修复
 
 ```bash
 python3 script/run_local.py --k 8 --work-dir build/runs/quick8

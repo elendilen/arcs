@@ -47,6 +47,14 @@ ADAPTED = {
     "CMakeLists.txt": ["reference/NCBlob/CMakeLists.txt"],
     "metrics/recorder.cc": ["reference/reexp/tbr/common/stat.hpp"],
     "metrics/recorder.hh": ["reference/reexp/tbr/common/stat.hpp"],
+    "scheduler/hyper/placement.hh": ["experiments/008_symmetry/scripts/plan.hh"],
+    "script/build_hyper_agents.py": ["experiments/008_symmetry/source/source_manifest.json",
+                                     "experiments/008_symmetry/scripts/build.py",
+                                     "experiments/008_symmetry/scripts/bench.cc",
+                                     "experiments/008_symmetry/scripts/data.hh"],
+    "script/run_hyper_agents.py": ["experiments/008_symmetry/scripts/run.py",
+                                   "experiments/008_symmetry/scripts/prepare.cc"],
+    "metrics/hyper_repair.py": ["experiments/008_symmetry/scripts/collect.py"],
 }
 
 
