@@ -1,6 +1,7 @@
 // One request per process. The coordinator, group agents and persistent logical
 // node threads exchange compact messages via real Redis queues on loopback.
 #include "scheduler/hyper/team_worker.hh"
+#include "scheduler/hyper/load_guard.hh"
 #include <hiredis/hiredis.h>
 #include <fstream>
 
@@ -138,7 +139,7 @@ struct Timing {
     double graph=0,placement=0,translate=0,dispatch=0,sync=0,elapsed=0;
     long bytes=0;
 };
-void build(Pool& pool,Bus& bus,Timing& t){
+Pattern build(Pool& pool,Bus& bus,Timing& t){
     double start=ms();
     // Jerasure initializes its shared GF(256) tables lazily. Do that once
     // before concurrent local compilers can enter matrix inversion.
@@ -166,6 +167,7 @@ void build(Pool& pool,Bus& bus,Timing& t){
     double packed=ms();
     t.bytes=bus.transfer(pool.plan);
     t.graph=built-start;t.placement=placed-built;t.translate=packed-placed;t.dispatch=ms()-packed;
+    return pat;
 }
 void report(Pool& pool,const Timing& t,vector<Round>& rounds){
     auto& c=pool.c;
@@ -212,7 +214,9 @@ void repair(Shape c,Mode mode,int unit,int copies,int tile,int port,int fd,int o
     int batches=(c.w/4+tile-1)/tile;
     rounds.reserve((batches+1)*copies);
     double start=ms();
-    build(pool,bus,t);
+    auto pat=build(pool,bus,t);
+    unique_ptr<Expansion> layout;
+    if(mode==Guarded)layout=make_unique<Expansion>(c,pat);
     for(int copy=0;copy<copies;copy++){
         for(int b=0;b<=batches;b++){
             auto& r=rounds.emplace_back(c.n);
@@ -222,6 +226,8 @@ void repair(Shape c,Mode mode,int unit,int copies,int tile,int port,int fd,int o
                 if(mode>=Ready){
                     double d=ms();
                     r.act=global.decide(g,obs,mode);
+                    if(layout && !obs.empty())
+                        r.act=LoadGuard(*layout,global,r.start,r.count).select(r.act);
                     r.decision=ms()-d;
                     d=ms();
                     for(auto& w:pool.commands){w=Wire{};w.put(r.act);}

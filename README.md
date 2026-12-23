@@ -40,7 +40,7 @@ python3 -B script/run_hyper_agents.py verify --k 12 --lost 0 --block-mib 1 --wor
 ```bash
 python3 -B script/build_hyper_team.py -j 6
 build/hyper_agents/hyper_team_test
-python3 -B script/run_hyper_team.py --k 20 --block-mib 256 --packet-kib 16 --work-dir build/runs/team-check
+python3 -B script/run_hyper_team.py --k 20 --block-mib 256 --packet-kib 16 --modes RG --work-dir build/runs/team-check
 ```
 
 ## 运行 FIFO 集中式修复

@@ -1,4 +1,4 @@
-#include "scheduler/hyper/team.hh"
+#include "scheduler/hyper/load_guard.hh"
 using namespace arcs::team;
 
 static void check(int k,int f){
@@ -42,6 +42,19 @@ static void check(int k,int f){
     assert(a.priority[hot]==c.n && a.group[0]!=0 && a.slot[0][0]==1);
     assert(agent.decide(g,prev,Ready).group[0]==0);
     assert(agent.decide(g,{},Adaptive).slot[0][0]==-1);
+    LocalCompiler layout(c,pat,c.n);
+    for(int first=0;first<layout.selected;first+=1024){
+        int count=min(1024,layout.selected-first);
+        LoadGuard guard(layout,agent,first,count);
+        auto bounded=guard.select(a);
+        int actual[maxN]{},reference[maxN]{};
+        for(int r=first;r<first+count;r++){
+            for(int p:layout.reducers(c.plane(r),bounded)) actual[p]++;
+            for(int p:layout.reducers(c.plane(r),Action{})) reference[p]++;
+        }
+        assert(*max_element(begin(reference),end(reference))==guard.peak);
+        assert(*max_element(begin(actual),end(actual))<=guard.peak);
+    }
 }
 int main(){
     for(int f=0;f<12;f++)check(8,f);

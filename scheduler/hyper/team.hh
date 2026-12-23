@@ -6,11 +6,19 @@
 
 namespace arcs::team {
 constexpr int groups=maxN/4;
-enum Mode { FullGraph, Expanded, Shared, Ready, Adaptive };
+enum Mode { FullGraph, Expanded, Shared, Ready, Adaptive, Guarded };
 inline Mode mode(const string& name){
-    if(name.size()!=1 || string("FXSRA").find(name)==string::npos)
+    if(name.size()!=1 || string("FXSRAG").find(name)==string::npos)
         throw invalid_argument("unknown mode");
-    return Mode(string("FXSRA").find(name));
+    return Mode(string("FXSRAG").find(name));
+}
+
+// With four columns the diagonal and its immediate cyclic successor
+// always own an input. Alternate only between these two when splitting.
+inline int resolve_slot(int choice,int digit,int relative,int bit){
+    if(choice==-2) return (digit+bit)%4;
+    if(choice==-1) return (digit+relative)%4;
+    return choice;
 }
 
 struct Observation {
@@ -21,7 +29,7 @@ struct Observation {
 };
 struct Action {
     int8_t group[groups];       // index in the surviving groups, identity by default
-    int8_t slot[groups][4];     // local absolute slot, or keep the template
+    int8_t slot[groups][4];     // -1 template, -2 split, otherwise absolute slot
     int8_t priority[maxN+1];    // peer that waited on this node
     Action(){
         iota(begin(group),end(group),0);
@@ -151,7 +159,7 @@ struct LocalCompiler: Expansion {
             int idx=act.group[(pat.group[d]+b)%m];
             assert(0<=idx && idx<m);
             int y=freeY[idx],digit=c.digit(z,y),alt=act.slot[idx][digit];
-            int x=alt<0?(pat.slot[d]+digit)%4:alt;
+            int x=resolve_slot(alt,digit,pat.slot[d],c.rank(z)&1);
             assert(x>=0 && x<4);
             dst[(xf+d)%4]=4*y+x;
         }

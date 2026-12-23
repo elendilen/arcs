@@ -1008,7 +1008,7 @@
     },
     {
       "path": "metrics/hyper_team.py",
-      "sha256": "1a37550e5a4a2fddb8669078c6d48176b115e04f3993e018dbe3336fe5f90398",
+      "sha256": "fbf42abb1e87d8c71ba93f85f2b7b6aa0176fe0c375eab49d5269cf5e35097f9",
       "reuse": "new"
     },
     {
@@ -1093,6 +1093,11 @@
       "reuse": "new"
     },
     {
+      "path": "scheduler/hyper/load_guard.hh",
+      "sha256": "552d1a9f5f4dd13691d1787685fecdd8378e18e7302d2689d706427338affb4e",
+      "reuse": "new"
+    },
+    {
       "path": "scheduler/hyper/placement.hh",
       "sha256": "a084d7ac8d7dacce6d8f508bca3d498428f90cad5377e3c9aec8c8ce7510ed81",
       "reuse": "adapted",
@@ -1105,7 +1110,7 @@
     },
     {
       "path": "scheduler/hyper/team.hh",
-      "sha256": "27e3cdfd875ab177d174eb3f82ebe25a2aa1c0156f5ba97e0e3b9bd19cf45684",
+      "sha256": "510f6874ac522549194aa3feadc43972fb774811ecb047c35efd7c408d4be19f",
       "reuse": "adapted",
       "sources": [
         {
@@ -1193,7 +1198,7 @@
     },
     {
       "path": "script/build_hyper_team.py",
-      "sha256": "c4fe61a8b7f1f49979b49b524adfb3ed4498d05e76fda047a193cdb4536bc998",
+      "sha256": "1eb222ae059dc6504a90c23a28e9e83c872db09e334d2455cf414d00526b1694",
       "reuse": "adapted",
       "sources": [
         {
@@ -1229,7 +1234,7 @@
     },
     {
       "path": "script/hyper_team.cc",
-      "sha256": "bbf449ec58e829f8ce047fcb35568e79e45f552aa7e4a478835852dd054ad255",
+      "sha256": "4c9223ee76e7e385e1e96d349c51431fc5a4015826bfd9fd6b863a5e9acf8884",
       "reuse": "adapted",
       "sources": [
         {
@@ -1255,7 +1260,7 @@
     },
     {
       "path": "script/run_hyper_team.py",
-      "sha256": "4a8c11ba17487072dd51161687889d6d27aca33c3c4700cb6bc00bbbf648f9cb",
+      "sha256": "d3988f9e0b299d31ae1da04769704b2f5dd0ecc8320e7170ce8d1cc1700e1fc8",
       "reuse": "adapted",
       "sources": [
         {
@@ -1318,7 +1323,7 @@
     },
     {
       "path": "test/hyper_team_test.cc",
-      "sha256": "43610ca25693c7cf5201d62e50ceff137756ce95c86e0063ee7a80fc494e11dc",
+      "sha256": "6baf15ec1b9a2823ea3e7c262649d95ca009b97b672cdadfe46d6497378c63b1",
       "reuse": "adapted",
       "sources": [
         {
@@ -1345,6 +1350,11 @@
     {
       "path": "test/test_hyper_agents.py",
       "sha256": "e0af161ab48a40b51df9e362c255230b59d0885326a1b8369b4787d34e6aa967",
+      "reuse": "new"
+    },
+    {
+      "path": "test/test_hyper_team.py",
+      "sha256": "10a150c99717243216d854a53ba6779d2bac91148e3d362f67a2bf89dc8fb553",
       "reuse": "new"
     }
   ]

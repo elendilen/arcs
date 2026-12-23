@@ -14,7 +14,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('-j', type=int, default=4)
     parser.add_argument('--prepare-only', action='store_true')
+    parser.add_argument('--output', type=Path, default=base.OUT)
     args = parser.parse_args()
+    base.OUT = args.output.resolve()
+    base.SRC = base.OUT/'src'
     base.stage()
     base.worker_trace()
     sources = [base.SRC / (p + '.cc') for p in base.hyper.prev.FILES] + [base.SRC / 'util/tinyxml2.cpp']

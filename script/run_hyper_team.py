@@ -122,7 +122,7 @@ if __name__=='__main__':
     cli.add_argument('--work-dir',type=Path,required=True)
     cli.add_argument('--timeout',type=int,default=600)
     args=cli.parse_args()
-    if (not args.modes or set(args.modes)-set('FXSRA') or args.repeats<1 or args.timeout<1):
+    if (not args.modes or set(args.modes)-set('FXSRAG') or args.repeats<1 or args.timeout<1):
         cli.error('check modes, repeats and timeout')
     cfg=shape(args.k,args.lost,args.packet_kib,args.block_mib,args.tile,args.gbps)
     sys.exit(0 if matrix(cfg,args.work_dir.resolve(),args.modes,args.repeats,args.timeout) else 1)
