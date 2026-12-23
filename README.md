@@ -2,7 +2,7 @@
 
 ARCS 研究宽条带 Clay 修复中的任务组织与调度。集中式路径提供 FIFO 基线、文件读写、Redis 网络传输、整体解码和独立校验。新增的 [HyperParaRC 单块修复多智能体路径](docs/HYPER_AGENTS.md)在完整计算图上迭代选择计算节点，目标是缩短从接到请求到写回确认的时间。首版采用规则驱动的智能体，未训练或调用模型。
 
-编码参数固定四个校验块，支持逐组验证 `8+4、12+4、16+4、20+4、24+4、28+4、32+4、36+4`。8+4 至 32+4 默认每块 8 MiB，36+4 默认每块 32 MiB。ARCS 基线实验统一用 32 MiB，实验 005 的 HyperParaRC 用 2 MiB，实验 007 和 008 默认用 8 MiB。目录沿用 NCBlob 的布局，编码在 `ec/`，依赖在 `lib/`，执行在 `core/`，任务和通信在 `task/`、`protocol/`。构建不依赖本机存放在 `reference/` 的参考工程副本。
+集中式路径固定四个校验块，支持逐组验证 `8+4、12+4、16+4、20+4、24+4、28+4、32+4、36+4`。8+4 至 32+4 默认每块 8 MiB，36+4 默认每块 32 MiB。ARCS 基线实验统一用 32 MiB，实验 005 的 HyperParaRC 用 2 MiB，实验 007 和 008 默认用 8 MiB。目录沿用 NCBlob 的布局，编码在 `ec/`，依赖在 `lib/`，执行在 `core/`，任务和通信在 `task/`、`protocol/`。构建不依赖本机存放在 `reference/` 的参考工程副本。
 
 ## 构建
 
@@ -30,6 +30,8 @@ python3 script/bootstrap_redis.py
 python3 -B script/build_hyper_agents.py -j 4
 python3 -B script/run_hyper_agents.py verify --k 12 --lost 0 --block-mib 1 --work-dir build/runs/agents-check
 ```
+
+单块调度最高支持 32+4、每块 256 MiB。`--gbps 10` 按逻辑节点的收发方向分别限速，默认 `--gbps 0` 使用未限速的本机回环。执行 `build/hyper_agents/hyper_pacing_test` 可以校准两种条件下的传输速率。
 
 ## 运行 FIFO 集中式修复
 

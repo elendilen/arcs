@@ -997,7 +997,7 @@
     },
     {
       "path": "metrics/hyper_repair.py",
-      "sha256": "5a10e396a17ab023c0082086f0878e9da1241fe40ccb335807da6d78032c9d6b",
+      "sha256": "97e2164797908d6632c97dc032fd87d59802ef0c93ba5c404e1887f0fcea955c",
       "reuse": "adapted",
       "sources": [
         {
@@ -1078,6 +1078,11 @@
       ]
     },
     {
+      "path": "protocol/hyper_pacing.hh",
+      "sha256": "9de7219b2ed3030765dc8bbe772a016b8f8f2e510fa7ac2175f51d5966322a75",
+      "reuse": "new"
+    },
+    {
       "path": "scheduler/hyper/agents.py",
       "sha256": "631ea3345367b9ba2756df5e5508c5f6a737940964d0d1c9ffc62d2e75c97a70",
       "reuse": "new"
@@ -1110,9 +1115,17 @@
     },
     {
       "path": "script/build_hyper_agents.py",
-      "sha256": "a138c81bacbbd2c391efbff0057a5c06cee70971f7ae9aa0308cce6880880722",
+      "sha256": "994510545fc68983be775a91cb36dff876ee4cc910e960220682ae02997a06c1",
       "reuse": "adapted",
       "sources": [
+        {
+          "path": "experiments/007_parallel_repair/source/source_manifest.json",
+          "sha256": "0619464ea76da240f4de2c591e9352e34053a3c099428801c4a399ed7fc0771a"
+        },
+        {
+          "path": "experiments/007_parallel_repair/scripts/build.py",
+          "sha256": "fc5dc409ca98fd43f27c5936a3cc76ed5560e1f0849e087f3b971f0656fef622"
+        },
         {
           "path": "experiments/008_symmetry/source/source_manifest.json",
           "sha256": "6a04facad2aba6ecb46df81ac0e23f52d0a5876f25b9b2dde54a592011bc98f0"
@@ -1120,6 +1133,18 @@
         {
           "path": "experiments/008_symmetry/scripts/build.py",
           "sha256": "583e7633cd1596f886cf5e0cf33dc08263836ae0857aae10895166cec878ab62"
+        },
+        {
+          "path": "experiments/008_symmetry/scripts/base.hh",
+          "sha256": "126f0ab839f0850c2045b7736c85348f31792fc7a5fd7648e1fd8f8d956b9ab6"
+        },
+        {
+          "path": "experiments/008_symmetry/scripts/encode.hh",
+          "sha256": "1d11258ecb9c5c2c50733da6ee98b44aa5285aec3e1e685b2cb187e22cea10ff"
+        },
+        {
+          "path": "experiments/008_symmetry/scripts/prepare.cc",
+          "sha256": "7da9831485c0f0bc1d728f8d3634e8e51b0a51933f6ddbd634238938c23ce152"
         },
         {
           "path": "experiments/008_symmetry/scripts/bench.cc",
@@ -1133,7 +1158,7 @@
     },
     {
       "path": "script/check_sources.py",
-      "sha256": "2d418008fdd5396e32ad44783df74333ebc21d812983878ab54052f7a95c6eb7",
+      "sha256": "2e045a24bda8eabc4d8973b47b8a54bf0d2295753562ec366875c427032ecf9c",
       "reuse": "new"
     },
     {
@@ -1143,7 +1168,7 @@
     },
     {
       "path": "script/run_hyper_agents.py",
-      "sha256": "5fcf633b7e70046c940ba173aea0ead7099ae70797f6f1f91dd701aef1965de8",
+      "sha256": "eee1c24f42e9bab1973112cc2d8e98e37fed4f2b30dd4c6d2a3740e94d7f9e89",
       "reuse": "adapted",
       "sources": [
         {
@@ -1199,6 +1224,11 @@
       "reuse": "new"
     },
     {
+      "path": "test/hyper_pacing_test.cc",
+      "sha256": "54eaaae98573ae3fb0e3893b3accc669239a27b57036a4d93580f4a6324b73d9",
+      "reuse": "new"
+    },
+    {
       "path": "test/hyper_placement_test.cc",
       "sha256": "dfe122617fecb5c623d892b83d1a2a7bfa7c4b32a18a29e478a829833112ae28",
       "reuse": "new"
@@ -1220,7 +1250,7 @@
     },
     {
       "path": "test/test_hyper_agents.py",
-      "sha256": "bfb8f751fe27739383c2db6d0b62f63906d9b91c58865adefc4f7c2c0cafcd49",
+      "sha256": "e0af161ab48a40b51df9e362c255230b59d0885326a1b8369b4787d34e6aa967",
       "reuse": "new"
     }
   ]

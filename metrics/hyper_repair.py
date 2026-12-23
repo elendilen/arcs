@@ -60,6 +60,16 @@ def measure(case, physical, controller, workers):
     require(w[4] == (n - 1) * size // (n - k), 'invalid helper read volume')
     require(w[5] == size and w[9][n] == size, 'incomplete write or requestor delivery')
     require(sum(w[8]) == sum(w[9]), 'TCP send/receive mismatch')
+    if 'data_gbps' in workers:
+        for p in range(1, n + 1):
+            port = workers['ports'][str(p)]
+            require((port['tx'], port['rx']) == (w[8][p], w[9][p]), 'short or unmetered I/O')
+            if workers['data_gbps'] == 0:
+                require(port['tx_sleep_ns'] == port['rx_sleep_ns'] == 0, 'unexpected throttling')
+            else:
+                capacity = (w[1] - w[0]) * workers['data_gbps'] * 1e6 / 8
+                require(max(port['tx'], port['rx']) <= capacity + 160 * 1024,
+                        'node exceeded its directional data cap')
     for key, counters in [('sent_bytes', w[8]), ('received_bytes', w[9])]:
         ordered = [counters[i] for i in [*physical, n]]
         require(not counters[0] and not any(counters[n+1:]), 'failed or unused node in TCP path')

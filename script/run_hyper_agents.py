@@ -26,7 +26,7 @@ runtime = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(runtime)
 DRIVER = BIN / 'hyper_single'
 MIB = 1 << 20
-REPAIR_LIMIT = 16 << 30
+REPAIR_LIMIT = 32 << 30
 
 
 def save(path, data):
@@ -55,10 +55,11 @@ def run_child(cmd, folder, fds, timeout, memory_limit=REPAIR_LIMIT):
 
 class ExecutionAgent:
     """Each call starts a fresh controller and isolated transport on sealed input."""
-    def __init__(self, case, folder, timeout, healthy, truth, expected=None):
+    def __init__(self, case, folder, timeout, healthy, truth, expected=None, gbps=0):
         self.case, self.folder, self.timeout = case, folder, timeout
         self.healthy, self.truth = healthy, truth
         self.expected = expected
+        self.gbps = gbps
         n, k, size, lost = (case[key] for key in ('n', 'k', 'block_bytes', 'lost'))
         # Input preparation needs scratch for twice the padded stripe, outside
         # the timed controller and worker processes.
@@ -82,25 +83,27 @@ class ExecutionAgent:
         folder.mkdir()
         save(folder / 'policy.json', asdict(rule))
         path = folder / 'trial.json'
-        save(path, {'status': 'incomplete'})
+        save(path, {'status': 'incomplete', 'data_gbps': self.gbps})
         runtime.BIN = folder
         try:
             with runtime.mem('restored') as out, runtime.redis(self.cpus) as port:
                 os.ftruncate(out, size)
                 # Fast = 1, one cold stripe. Do not pass the truth descriptor.
-                run_child([DRIVER, n, k, size, 1, lost, port, self.healthy, out, 1, 0, 0],
+                run_child([DRIVER, n, k, size, 1, lost, port, self.healthy, out, 1, 0, 0, self.gbps],
                           folder, (self.healthy, out), self.timeout)
                 digest = compare_output(self.truth, out, size)
                 ctl = json.loads((folder / 'control.json').read_text())
                 wrk = json.loads((folder / 'worker.json').read_text())
+                require(wrk['data_gbps'] == self.gbps, 'unexpected network setting')
                 sample, phases = measure(self.case, self.physical, ctl, wrk)
                 if self.expected is not None:
                     require(sample.assignment == self.expected, 'frozen assignment changed on replay')
-            save(path, dict(status='verified', sha256=digest, measurement=asdict(sample), phases_ms=phases))
+            save(path, dict(status='verified', data_gbps=self.gbps, sha256=digest,
+                            measurement=asdict(sample), phases_ms=phases))
             return sample
         except Exception as exc:
             status = 'timeout' if isinstance(exc, subprocess.TimeoutExpired) else 'failed'
-            save(path, dict(status=status, error=f'{type(exc).__name__}: {exc}'))
+            save(path, dict(status=status, data_gbps=self.gbps, error=f'{type(exc).__name__}: {exc}'))
             print(f'{name}/{repeat}: {status}: {exc}', file=sys.stderr)
             return None
 
@@ -110,7 +113,7 @@ def run(args, case, initial, expected):
     folder.mkdir(parents=True, exist_ok=False)
     start = perf_counter_ns()
     save(folder / 'request.json', dict(case=case, mode=args.mode, rounds=args.rounds,
-         repeats=args.repeats, timeout_s=args.timeout, repair_limit_bytes=REPAIR_LIMIT,
+         repeats=args.repeats, timeout_s=args.timeout, repair_limit_bytes=REPAIR_LIMIT, data_gbps=args.gbps,
          cpu_affinity=sorted(os.sched_getaffinity(0)), graph='008-hyper-fast',
          sha256={path.name: hashlib.sha256(path.read_bytes()).hexdigest()
                  for path in (DRIVER, BIN / 'prepare', ROOT / 'scheduler/hyper/agents.py',
@@ -126,7 +129,7 @@ def run(args, case, initial, expected):
 
     try:
         with runtime.mem('healthy') as healthy, runtime.mem('truth') as truth:
-            executor = ExecutionAgent(case, folder, args.timeout, healthy, truth, expected)
+            executor = ExecutionAgent(case, folder, args.timeout, healthy, truth, expected, args.gbps)
             winner = iterate(executor, record, args.rounds, args.repeats, initial)
             if args.mode != 'verify':
                 save(folder / 'selected.json', dict(case=case, policy=asdict(winner.rule),
@@ -142,7 +145,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('mode', choices=('verify', 'search', 'replay'))
     parser.add_argument('--work-dir', type=Path, required=True)
-    parser.add_argument('--k', type=int, choices=[8, 10, 12, 16, 20, 24, 28], default=12)
+    parser.add_argument('--k', type=int, choices=[8, 10, 12, 16, 20, 24, 28, 32], default=12)
+    parser.add_argument('--gbps', type=int, choices=[0, 10], default=0,
+                        help='aggregate per-node payload cap in each direction, 0 for uncapped')
     parser.add_argument('--lost', type=int, default=0)
     parser.add_argument('--block-mib', type=int, default=8)
     parser.add_argument('--rounds', type=int)

@@ -13,8 +13,10 @@ flowchart TD
     C --> Q
     Q --> X["执行 · 同一份健康数据，每次只跑一个候选"]
     X --> G["完整 Clay 依赖图 → 给计算顶点分配节点 → 独立核对分工"]
-    G --> W["Redis 下发 → TCP 交换与分层计算 → 写回并同步 → 确认"]
-    W --> V["独立校验 · 字节、SHA-256、读量及逐节点收发"]
+    G --> W["Redis 下发指令 → 助手读取 → 分层计算与 TCP 交换"]
+    W --> T["逐节点共享发、收额度 · 各 10 Gbps 或关闭限速"]
+    T --> Z["目标写回并同步 → 确认"]
+    Z --> V["独立校验 · 字节、SHA-256、读量及逐节点收发"]
     V --> F["反馈 · 以端到端中位数选优，保留多目标前沿"]
     X -.->|超时或失败| R["保留记录，淘汰该候选"]
     R --> F
@@ -58,6 +60,7 @@ k × (peak × H + traffic × E) + compute × W
 ```bash
 python3 -B script/build_hyper_agents.py -j 4
 build/hyper_agents/hyper_placement_test
+build/hyper_agents/hyper_pacing_test
 python3 -B -m unittest discover -s test -p 'test_hyper_agents.py'
 python3 -B script/run_hyper_agents.py verify --k 12 --lost 0 --block-mib 1 \
   --work-dir build/runs/agents-check
@@ -67,16 +70,24 @@ python3 -B script/run_hyper_agents.py verify --k 12 --lost 0 --block-mib 1 \
 
 ## 搜索和回放的入口
 
-[运行器](../script/run_hyper_agents.py)接受 `k = 8、10、12、16、20、24、28`，固定 4 个校验块，总宽度上限为 32。故障列从 0 开始。块大小以整 MiB 指定，每个子块至少 32 B。各次运行使用新目录。默认超时为每个子进程 180 秒，修复控制进程和工作进程的地址空间各限 16 GiB。
+[运行器](../script/run_hyper_agents.py)接受 `k = 8、10、12、16、20、24、28、32`，固定 4 个校验块。32+4 复用[实验 007 验证的 36 列容量](../experiments/007_parallel_repair/source/source_manifest.json)，构建时单独核验 `ec/Clay.hh` 的适配摘要。各个编译单元统一使用 36 列的布局。准备阶段仅编码本次使用的 Clay 数据。故障列从 0 开始。块大小以整 MiB 指定，上限 256 MiB，每个子块至少 32 B。各次运行使用新目录。默认超时为每个子进程 180 秒，修复控制进程和工作进程的地址空间各限 32 GiB。
 
 以下命令说明后续实验的使用方式。两轮搜索、每份策略三次，含基线在内最多执行 15 次独立修复。回放会核对条带参数、块大小、故障位置与分工摘要。
 
 ```bash
-python3 -B script/run_hyper_agents.py search --k 20 --lost 0 --block-mib 8 \
+python3 -B script/run_hyper_agents.py search --k 20 --lost 0 --block-mib 256 --gbps 10 \
   --rounds 2 --repeats 3 --work-dir build/runs/agents-search
-python3 -B script/run_hyper_agents.py replay --k 20 --lost 0 --block-mib 8 \
+python3 -B script/run_hyper_agents.py replay --k 20 --lost 0 --block-mib 256 --gbps 10 \
   --policy build/runs/agents-search/selected.json --work-dir build/runs/agents-replay
 ```
+
+## 如何模拟网络
+
+`--gbps 10` 让每个逻辑节点的所有 TCP 连接共享发送配额，接收方向另有独立的 10 Gbps。默认 `--gbps 0` 关闭限速。回放时显式指定带宽，可以用相同分工对照两种条件。Redis 只传递指令和确认，不参与数据限速。主机网卡设置保持原样。
+
+[限速器](../protocol/hyper_pacing.hh)在每次成功收发后按实际字节推进该方向的单调时钟，超前便等待。单次系统调用最多 32 KiB，允许累积最多 128 KiB 的空闲额度。每个方向由一个线程顺序处理所有对端。可用[校准程序](../test/hyper_pacing_test.cc)检查一对一、四对一、一对四及双向传输。它把 256 MiB 有效载荷除以完整传输时间，双向按每个方向分别计算。短突发和线程唤醒会引起波动。没有额外模拟物理链路的协议开销、传播时延、拥塞或丢包。
+
+每块使用一份完整的 Clay 图。四组宽度 20+4、24+4、28+4、32+4 的 256 MiB 块按子分块数均分，计算子包依次为 64、16、4、1 KiB。TCP 调用可以按 32 KiB 拆分打包后的传输，独立于计算子包大小。
 
 ## 如何核对时间
 
@@ -86,7 +97,7 @@ python3 -B script/run_hyper_agents.py replay --k 20 --lost 0 --block-mib 8 \
 | `rounds.jsonl` | 每轮的观测、候选参数、父代、是否接纳、最优和前沿。`offline_ns` 分别记录感知、提案、整组执行及反馈开销，单位为纳秒。 |
 | `selected.json`、`status.json` | 选定规则、分工摘要与中位时间，以及整次运行状态和墙钟。搜索中位数用于选优，性能结论需独立复测。 |
 | 每次尝试的 `trial.json` | `measurement.elapsed_ms` 是单块时间。`phases_ms` 分解为建图、分工、分工检查、其余决策开销、指令翻译、下发、执行和协调。 |
-| `control.json`、`worker.json` | 原始单调时钟和计数。`worker.json.nodes` 以物理节点为键，逐段保留解包、准备、读、各层计算与交换、写回和同步的起止毫秒数。 |
+| `control.json`、`worker.json` | 原始单调时钟和计数。`worker.json.nodes` 以物理节点为键，逐段保留解包、准备、读、各层计算与交换、写回和同步的起止毫秒数。`ports` 记录各方向实际收发字节和限速等待纳秒数，等待包含在线程时间线内。 |
 
 请求时钟从协调器开始准备工作到收到全部完成确认，包含在线着色、分工检查、Redis 下发、TCP 数据传输、写回和 `fdatasync`。准备输入、建立连接、读入冻结规则、离线提案和事后独立校验单列于请求之外。离线一轮的执行墙钟还包括拉起进程、传输环境和校验，不能当作单块时延。
 

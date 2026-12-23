@@ -106,6 +106,28 @@ class AgentsTest(unittest.TestCase):
         result, phases = measure(case, [0, 2, 1], ctl, workers)
         self.assertEqual(sum(phases.values()), result.elapsed_ms)
         self.assertEqual(phases['execution'], 11)  # simultaneous nodes counted once
+        workers['ports'] = {
+            str(i): dict(tx=w[8][i], rx=w[9][i], tx_sleep_ns=0, rx_sleep_ns=0)
+            for i in (1, 2, 3)}
+        for rate in (10, 0):
+            workers['data_gbps'] = rate
+            self.assertEqual(measure(case, [0, 2, 1], ctl, workers)[0], result)
+        sink = workers['ports']['3']
+        sink['rx_sleep_ns'] = 100
+        with self.assertRaisesRegex(ValueError, 'unexpected throttling'):
+            measure(case, [0, 2, 1], ctl, workers)
+        workers['data_gbps'] = 10
+        sink['rx'] -= 1
+        with self.assertRaisesRegex(ValueError, 'unmetered I/O'):
+            measure(case, [0, 2, 1], ctl, workers)
+        sink['rx'] += 1
+        # Another 16 MiB cannot fit into the 11 ms window at 10 Gbps.
+        w[8][1] = workers['ports']['1']['tx'] = 4 + (16 << 20)
+        w[9][2] = workers['ports']['2']['rx'] = 1 + (16 << 20)
+        with self.assertRaisesRegex(ValueError, 'exceeded'):
+            measure(case, [0, 2, 1], ctl, workers)
+        w[8][1], w[9][2] = 4, 1
+        del workers['data_gbps']
         for index, wrong in [(4, 16), (5, 0), (8, [0, 6, 4, 0]), (9, [0, 1, 2, 7])]:
             before, w[index] = w[index], wrong
             with self.assertRaises(ValueError):
