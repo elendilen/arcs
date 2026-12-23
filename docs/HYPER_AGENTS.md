@@ -54,6 +54,8 @@ python3 -B script/run_hyper_team.py --k 20 --lost 0 --packet-kib 16 \
 
 [数据准备](../script/hyper_prepare.cc)使用原生 Clay 编码图对同一子包的不同字节区间分别编码。生成后组装完整子包，只保留每个助手参与修复的四分之一位置及隔离的完整真值。各子条带独立生成。外层文件偏移为 64 位，传给编码库的单次参数保持原接口。运行期间只传递封存的健康输入和空输出。大块依赖充足的物理内存，运行器在准备前检查可用内存。
 
+详见[实验 010](../experiments/010_hierarchical/ANALYSIS.md)的逐步对照和[批次明细](../experiments/010_hierarchical/results/analysis/batches.csv)。不要直接对比两个实验版本的用时，负载检查的净影响以独立 RG 复测为准。
+
 ## 离线迭代如何影响下一轮
 
 ```mermaid

@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-23",
+  "report": {
+    "experiment": "010_hierarchical",
+    "title": "实验 010　用 Clay 对称性组织单块修复的多智能体",
+    "markdown": "experiments/010_hierarchical/report.md",
+    "markdown_sha256": "9b67c4da79b8a88f3d5f9ddd4aae61193894888b6f94022abb7ebd04512eeed7",
+    "pdf": "experiments/010_hierarchical/report.pdf",
+    "pdf_sha256": "fff6451db6d04dd8e29945adb67b74f9b182c7aca2ee6f2d1e464540163a1c8f",
+    "pdf_bytes": 409545,
+    "pages": 7,
+    "source_images": 2,
+    "embedded_pdf_images": 2,
+    "image_draw_operations": 2,
+    "required_sections_text_verified": true,
+    "assets": [
+      {
+        "path": "experiments/010_hierarchical/results/analysis/figures/latency.png",
+        "sha256": "0e7517857f47acd1fe0d388fe7454673a5a1be7472cb29446471270896940fc1"
+      },
+      {
+        "path": "experiments/010_hierarchical/results/analysis/figures/pressure.png",
+        "sha256": "f0bad889e591d7d6dc1d341279da7c52219c80b9da66717480274285c95ea59a"
+      }
+    ]
+  }
+}

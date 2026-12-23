@@ -1,8 +1,8 @@
 # ARCS
 
-ARCS 研究宽条带 Clay 修复中的任务组织与调度。集中式路径提供 FIFO 基线、文件读写、Redis 网络传输、整体解码和独立校验。新增的 [HyperParaRC 单块修复多智能体路径](docs/HYPER_AGENTS.md)在完整计算图上迭代选择计算节点，目标是缩短从接到请求到写回确认的时间。首版采用规则驱动的智能体，未训练或调用模型。
+ARCS 研究宽条带 Clay 修复中的任务组织与调度。集中式路径提供 FIFO 基线、文件读写、Redis 网络传输、整体解码和独立校验。新增的 [HyperParaRC 单块修复多智能体路径](docs/HYPER_AGENTS.md)支持完整计算图上的离线搜索，也能共享对称模板并在单块修复过程中调整组间、组内和节点调度，目标是缩短从接到请求到写回确认的时间。首版采用规则驱动的智能体，未训练或调用模型。
 
-集中式路径固定四个校验块，支持逐组验证 `8+4、12+4、16+4、20+4、24+4、28+4、32+4、36+4`。8+4 至 32+4 默认每块 8 MiB，36+4 默认每块 32 MiB。ARCS 基线实验统一用 32 MiB，实验 005 的 HyperParaRC 用 2 MiB，实验 007 和 008 默认用 8 MiB，实验 009 用 256 MiB。目录沿用 NCBlob 的布局，编码在 `ec/`，依赖在 `lib/`，执行在 `core/`，任务和通信在 `task/`、`protocol/`。构建不依赖本机存放在 `reference/` 的参考工程副本。
+集中式路径固定四个校验块，支持逐组验证 `8+4、12+4、16+4、20+4、24+4、28+4、32+4、36+4`。8+4 至 32+4 默认每块 8 MiB，36+4 默认每块 32 MiB。ARCS 基线实验统一用 32 MiB，实验 005 的 HyperParaRC 用 2 MiB，实验 007 和 008 默认用 8 MiB，实验 009 用 256 MiB，实验 010 统一用 16 KiB 子包，块长 256 MiB 至 4 GiB。目录沿用 NCBlob 的布局，编码在 `ec/`，依赖在 `lib/`，执行在 `core/`，任务和通信在 `task/`、`protocol/`。构建不依赖本机存放在 `reference/` 的参考工程副本。
 
 ## 构建
 
@@ -64,7 +64,7 @@ python3 script/validate_system.py --work-dir build/validation/my_acceptance
 
 ## 仓库内容
 
-`main` 保存系统代码、配置模板、测试、研究文档，以及实验 001 至 009 的方案、脚本、报告、图表和精简结果。构建产物、原始数据块、完整运行日志、本机配置和参考工程副本留在原开发环境。仅查看报告和图表无需下载原始数据。
+`main` 保存系统代码、配置模板、测试、研究文档，以及实验 001 至 010 的方案、脚本、报告、图表和精简结果。构建产物、原始数据块、完整运行日志、本机配置和参考工程副本留在原开发环境。仅查看报告和图表无需下载原始数据。
 
 历史报告中的归档路径保持原样。指向实验 001、002 的服务器环境记录、实验 005 的上游源码与控制器日志的链接仅在完整归档中可用。依赖逐节点日志的分析还需要原始记录。实验 005 使用 [HyperParaRC 的指定提交](https://github.com/ukulililixl/hyperpararc/tree/ab52bcbfba2448f7cefa9f184ebc83e8ee1c6d1c)，若需复现实验，应将该版本的源码放在 `experiments/005_hyperpararc/source/HyperParaRC/`。实验观测修改见 [observations.patch](experiments/005_hyperpararc/results/build/hyper/observations.patch)。
 
@@ -87,6 +87,7 @@ python3 script/validate_system.py --work-dir build/validation/my_acceptance
 - [实验 007 完整报告](experiments/007_parallel_repair/report.md)（[PDF](experiments/007_parallel_repair/report.pdf)）比较 WiseCode 和 Clay + HyperParaRC 在线并行修复。含[单块与整节点对照](experiments/007_parallel_repair/results/analysis/figures/comparison.png)、[耗时分解](experiments/007_parallel_repair/results/analysis/figures/hyper_time.png)及[复现步骤](experiments/007_parallel_repair/PLAN.md)。
 - [实验 008 完整报告](experiments/008_symmetry/report.md)（[PDF](experiments/008_symmetry/report.pdf)）在改进图访问的 HyperParaRC 全图基线上比较单对称、双对称、模板下发与 WiseCode。含[调度增长](experiments/008_symmetry/results/analysis/figures/02_growth.png)、[整节点修复](experiments/008_symmetry/results/analysis/figures/05_node.png)和[复现步骤](experiments/008_symmetry/PLAN.md)。
 - [实验 009 单块修复与多智能体调度](experiments/009_agent_repair/ANALYSIS.md)（[PDF](experiments/009_agent_repair/report.pdf)）实测 20+4 至 32+4 的 256 MiB 单块修复。含[每方向 10 Gbps 与不限速对照](experiments/009_agent_repair/results/analysis/figures/latency.png)、[请求分解](experiments/009_agent_repair/results/analysis/figures/breakdown.png)和[逐节点分层时间](experiments/009_agent_repair/results/analysis/nodes.csv)。
+- [实验 010 分层多智能体与单块内反馈](experiments/010_hierarchical/ANALYSIS.md)（[PDF](experiments/010_hierarchical/report.pdf)）比较完整图、静态模板、就绪执行和动态改派。包含[逐阶段对照](experiments/010_hierarchical/results/analysis/figures/latency.png)、[各批任务峰值](experiments/010_hierarchical/results/analysis/figures/pressure.png)及[独立复测方案](experiments/010_hierarchical/GUARD.md)。
 
 工作代码的来源和补丁见 `source_manifest.json`。完整运行 `script/check_sources.py` 需要原开发环境的参考归档。新实验统一放在 `experiments/<编号>/`。
 

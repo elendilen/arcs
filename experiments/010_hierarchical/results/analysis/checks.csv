@@ -1,0 +1,21 @@
+run,k,lost,block_mib,packet_kib,mode,status,failure,sha256
+verify-small,8,5,2,16,A,failed,RuntimeError('child exit -11,
+verify-small,8,5,2,16,F,verified,,54835b59a1ee974d9b69e64feccab878e40fde9bfa7f128813b8489a86c62856
+verify-small,8,5,2,16,R,failed,RuntimeError('child exit -11,
+verify-small,8,5,2,16,S,failed,RuntimeError('child exit -11,
+verify-small,8,5,2,16,X,verified,,54835b59a1ee974d9b69e64feccab878e40fde9bfa7f128813b8489a86c62856
+verify-init,8,5,2,16,A,verified,,54835b59a1ee974d9b69e64feccab878e40fde9bfa7f128813b8489a86c62856
+verify-init,8,5,2,16,F,verified,,54835b59a1ee974d9b69e64feccab878e40fde9bfa7f128813b8489a86c62856
+verify-init,8,5,2,16,R,verified,,54835b59a1ee974d9b69e64feccab878e40fde9bfa7f128813b8489a86c62856
+verify-init,8,5,2,16,S,verified,,54835b59a1ee974d9b69e64feccab878e40fde9bfa7f128813b8489a86c62856
+verify-init,8,5,2,16,X,verified,,54835b59a1ee974d9b69e64feccab878e40fde9bfa7f128813b8489a86c62856
+verify-64,20,0,256,64,A,verified,,7d41e114c03526b2ac80fd20abfdbff5fc3202f16cf44c1e58a9b9371f325b59
+verify-64,20,0,256,64,F,verified,,7d41e114c03526b2ac80fd20abfdbff5fc3202f16cf44c1e58a9b9371f325b59
+verify-64,20,0,256,64,R,verified,,7d41e114c03526b2ac80fd20abfdbff5fc3202f16cf44c1e58a9b9371f325b59
+verify-64,20,0,256,64,S,verified,,7d41e114c03526b2ac80fd20abfdbff5fc3202f16cf44c1e58a9b9371f325b59
+verify-64,20,0,256,64,X,verified,,7d41e114c03526b2ac80fd20abfdbff5fc3202f16cf44c1e58a9b9371f325b59
+verify-wide,32,35,256,1,A,verified,,07d43eae9397b9b0fc7d2bec061617dd3e9035a79e8704340325784b63b0ad2f
+verify-wide,32,35,256,1,F,verified,,07d43eae9397b9b0fc7d2bec061617dd3e9035a79e8704340325784b63b0ad2f
+verify-wide,32,35,256,1,R,verified,,07d43eae9397b9b0fc7d2bec061617dd3e9035a79e8704340325784b63b0ad2f
+verify-wide,32,35,256,1,S,verified,,07d43eae9397b9b0fc7d2bec061617dd3e9035a79e8704340325784b63b0ad2f
+verify-wide,32,35,256,1,X,verified,,07d43eae9397b9b0fc7d2bec061617dd3e9035a79e8704340325784b63b0ad2f
