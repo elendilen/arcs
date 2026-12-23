@@ -2,7 +2,7 @@
 
 ARCS 研究宽条带 Clay 修复中的任务组织与调度。当前阶段先搭建真实文件读写、Redis 网络传输、整体解码与独立校验的修复系统，提供 FIFO 基线和通用策略接口；暂不训练或调用模型。
 
-编码参数固定四个校验块，支持逐组验证 `8+4、12+4、16+4、20+4、24+4、28+4、32+4、36+4`。8+4 至 32+4 默认每块 8 MiB，36+4 默认每块 32 MiB。ARCS 基线实验统一用 32 MiB，独立的 HyperParaRC 实验用 2 MiB。目录沿用 NCBlob 的布局，编码在 `ec/`，依赖在 `lib/`，执行在 `core/`，任务和通信在 `task/`、`protocol/`。构建不依赖本机存放在 `reference/` 的参考工程副本。
+编码参数固定四个校验块，支持逐组验证 `8+4、12+4、16+4、20+4、24+4、28+4、32+4、36+4`。8+4 至 32+4 默认每块 8 MiB，36+4 默认每块 32 MiB。ARCS 基线实验统一用 32 MiB，实验 005 的 HyperParaRC 用 2 MiB，实验 007 和 008 默认用 8 MiB。目录沿用 NCBlob 的布局，编码在 `ec/`，依赖在 `lib/`，执行在 `core/`，任务和通信在 `task/`、`protocol/`。构建不依赖本机存放在 `reference/` 的参考工程副本。
 
 ## 构建
 
@@ -43,7 +43,7 @@ python3 script/validate_system.py --work-dir build/validation/my_acceptance
 
 ## 仓库内容
 
-`main` 保存系统代码、配置模板、测试、研究文档，以及实验 001 至 007 的方案、脚本、报告、图表和精简结果。构建产物、原始数据块、完整运行日志、本机配置和参考工程副本留在原开发环境。仅查看报告和图表无需下载原始数据。
+`main` 保存系统代码、配置模板、测试、研究文档，以及实验 001 至 008 的方案、脚本、报告、图表和精简结果。构建产物、原始数据块、完整运行日志、本机配置和参考工程副本留在原开发环境。仅查看报告和图表无需下载原始数据。
 
 历史报告中的归档路径保持原样。指向实验 001、002 的服务器环境记录、实验 005 的上游源码与控制器日志的链接仅在完整归档中可用。依赖逐节点日志的分析还需要原始记录。实验 005 使用 [HyperParaRC 的指定提交](https://github.com/ukulililixl/hyperpararc/tree/ab52bcbfba2448f7cefa9f184ebc83e8ee1c6d1c)，若需复现实验，应将该版本的源码放在 `experiments/005_hyperpararc/source/HyperParaRC/`。实验观测修改见 [observations.patch](experiments/005_hyperpararc/results/build/hyper/observations.patch)。
 
@@ -64,7 +64,7 @@ python3 script/validate_system.py --work-dir build/validation/my_acceptance
 - [实验 005 完整报告](experiments/005_hyperpararc/report.md)（[PDF](experiments/005_hyperpararc/report.pdf)）测量 HyperParaRC 在线分配子块计算的时间，附[调度占比图](experiments/005_hyperpararc/results/analysis/figures/scheduling_share.png)和[耗时分解图](experiments/005_hyperpararc/results/analysis/figures/repair_seconds.png)。
 - [实验 006 完整报告](experiments/006_wisecode/report.md)（[PDF](experiments/006_wisecode/report.pdf)）比较 WiseCode 独立复现与 Clay 在 20+4、32+4 的存储开销、单块写回时间与整节点吞吐。
 - [实验 007 完整报告](experiments/007_parallel_repair/report.md)（[PDF](experiments/007_parallel_repair/report.pdf)）比较 WiseCode 和 Clay + HyperParaRC 在线并行修复。含[单块与整节点对照](experiments/007_parallel_repair/results/analysis/figures/comparison.png)、[耗时分解](experiments/007_parallel_repair/results/analysis/figures/hyper_time.png)及[复现步骤](experiments/007_parallel_repair/PLAN.md)。
-- [实验 008 待审方案](experiments/008_symmetry/PLAN.md)（[PDF](experiments/008_symmetry/PLAN.pdf)）拟验证按修复面复用分工和只下发模板能否降低 HyperParaRC 的在线调度成本。尚未启动实验。
+- [实验 008 完整报告](experiments/008_symmetry/report.md)（[PDF](experiments/008_symmetry/report.pdf)）在改进图访问的 HyperParaRC 全图基线上比较单对称、双对称、模板下发与 WiseCode。含[调度增长](experiments/008_symmetry/results/analysis/figures/02_growth.png)、[整节点修复](experiments/008_symmetry/results/analysis/figures/05_node.png)和[复现步骤](experiments/008_symmetry/PLAN.md)。
 
 工作代码的来源和补丁见 `source_manifest.json`。完整运行 `script/check_sources.py` 需要原开发环境的参考归档。新实验统一放在 `experiments/<编号>/`。
 
@@ -79,6 +79,10 @@ python3 experiments/006_wisecode/scripts/report.py
 # 实验 007 可直接用公开的逐轮数据重画图表并导出报告
 python3 experiments/007_parallel_repair/scripts/analyze.py
 python3 experiments/007_parallel_repair/scripts/report.py
+# 实验 008 从公开结果重画六张图，导出报告并核对口径
+python3 experiments/008_symmetry/scripts/figures.py
+python3 experiments/008_symmetry/scripts/report.py
+python3 experiments/008_symmetry/scripts/verify_results.py
 ```
 
-导出依赖可安装在项目本地 `.deps/reporting/`，详见 [导出脚本](experiments/export_reports.py)。前三份报告的摘要见 `experiments/report_exports.json`，实验 004 至 007 的摘要见各自的 `results/report_export.json`。
+导出依赖可安装在项目本地 `.deps/reporting/`，详见 [导出脚本](experiments/export_reports.py)。前三份报告的摘要见 `experiments/report_exports.json`，实验 004 至 008 的摘要见各自的 `results/report_export.json`。

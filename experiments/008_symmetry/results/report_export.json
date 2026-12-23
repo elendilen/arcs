@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-23",
+  "report": {
+    "experiment": "008_symmetry",
+    "title": "实验 008　利用 Clay 对称性压缩 HyperParaRC 在线调度",
+    "markdown": "experiments/008_symmetry/report.md",
+    "markdown_sha256": "5df46deae52977f881041699d75256438d7f45aa56b33ebe34dd7ef551053746",
+    "pdf": "experiments/008_symmetry/report.pdf",
+    "pdf_sha256": "69e462442230e4d8abb1f766a2294176fd7802b343ad620e9f0838d9325c06d2",
+    "pdf_bytes": 1081774,
+    "pages": 11,
+    "source_images": 6,
+    "embedded_pdf_images": 6,
+    "image_draw_operations": 6,
+    "required_sections_text_verified": true,
+    "assets": [
+      {
+        "path": "experiments/008_symmetry/results/analysis/figures/01_time.png",
+        "sha256": "7857a4e9661c2fba5596cc1ccb5e03585d898de07eec387b5b67c00f174d72c3"
+      },
+      {
+        "path": "experiments/008_symmetry/results/analysis/figures/02_growth.png",
+        "sha256": "ad6207542890346ed2e0c09496704edd75a30be0c74d32680021551729b6f2c3"
+      },
+      {
+        "path": "experiments/008_symmetry/results/analysis/figures/03_payload.png",
+        "sha256": "fb9b0e6eceab4979813d972b069af2d3c3edfcf10d3e2bea84fbd03b34270457"
+      },
+      {
+        "path": "experiments/008_symmetry/results/analysis/figures/04_resources.png",
+        "sha256": "b462681cb5fb654c41a35d7a0ed0df89468a8086c0bdd8a34baa96168b171806"
+      },
+      {
+        "path": "experiments/008_symmetry/results/analysis/figures/05_node.png",
+        "sha256": "d0ae053f958b439ffcf441b7bf3ee356e06e49ca0995d58e278fdd0d444210a1"
+      },
+      {
+        "path": "experiments/008_symmetry/results/analysis/figures/06_size.png",
+        "sha256": "54d76af7a79951a0bc9a9b36be0790e2104182921367d590e4026922c4de3699"
+      }
+    ]
+  }
+}

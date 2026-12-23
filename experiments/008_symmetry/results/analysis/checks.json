@@ -1,0 +1,23 @@
+{
+  "additional_isolation_trials": 48,
+  "archived_attempts": {
+    "error": 1,
+    "interrupted": 4
+  },
+  "compared_vertices": 2542540,
+  "conditions": 205,
+  "figures": 6,
+  "isolation_blocks": 26400,
+  "native_decision_cases": 92,
+  "pages": 11,
+  "per_suite": {
+    "E1": 255,
+    "E2": 96,
+    "E3": 240,
+    "E4": 24
+  },
+  "structure_checks": 192,
+  "validation_trials": 60,
+  "verified_blocks": 82431,
+  "verified_trials": 615
+}

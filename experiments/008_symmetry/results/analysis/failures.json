@@ -1,0 +1,32 @@
+[
+  {
+    "trial": "n24-k20-b8-f-1-s100-hyper_orig-w0-o1-r1-attempt-1798007071853773193",
+    "stage": "E3",
+    "status": "interrupted",
+    "reason": "driver interrupted before verification"
+  },
+  {
+    "trial": "n24-k20-b8-f-1-s100-sym_double-w0-o1-r1-attempt-1798007071853862345",
+    "stage": "E3",
+    "status": "interrupted",
+    "reason": "driver interrupted before verification"
+  },
+  {
+    "trial": "n24-k20-b8-f-1-s100-sym_single-w0-o1-r1-attempt-1798007071853899651",
+    "stage": "E3",
+    "status": "interrupted",
+    "reason": "driver interrupted before verification"
+  },
+  {
+    "trial": "n24-k20-b8-f-1-s100-wisecode-w0-o1-r1-attempt-1798007071854286092",
+    "stage": "E3",
+    "status": "interrupted",
+    "reason": "driver interrupted before verification"
+  },
+  {
+    "trial": "n6-k4-b8-f-2-s6-sym_double-w0-o1-r0-attempt-1798005798250853265",
+    "stage": "verify",
+    "status": "error",
+    "reason": "initial worker exit; passed on retry after explicit GF(2^8) initialization"
+  }
+]

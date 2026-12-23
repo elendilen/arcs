@@ -1,0 +1,236 @@
+{
+  "repository": "https://github.com/ukulililixl/hyperpararc",
+  "commit": "ab52bcbfba2448f7cefa9f184ebc83e8ee1c6d1c",
+  "source": "experiments/005_hyperpararc/source/HyperParaRC/src",
+  "files": {
+    "common/Config.hh": {
+      "original": "0889b346915fdf19d183088306ca58904bd7237eab6b704005d69bb7f6de7f44",
+      "experiment": "0889b346915fdf19d183088306ca58904bd7237eab6b704005d69bb7f6de7f44"
+    },
+    "common/Coordinator.hh": {
+      "original": "2f3f346de1f4ec1b7ae507d2379280765ba73a5a949294ac83f788f6480b134f",
+      "experiment": "2f3f346de1f4ec1b7ae507d2379280765ba73a5a949294ac83f788f6480b134f"
+    },
+    "common/DataPacket.hh": {
+      "original": "41e87c57589284972e696440e5d71a9e45576c8822e36751734d92aab7def48e",
+      "experiment": "41e87c57589284972e696440e5d71a9e45576c8822e36751734d92aab7def48e"
+    },
+    "common/Globaldata.cc": {
+      "original": "5481c65fc0a99b7fbe991d5f94adbeee6fce655112a3b6f780ce3b7e7a18c984",
+      "experiment": "5481c65fc0a99b7fbe991d5f94adbeee6fce655112a3b6f780ce3b7e7a18c984"
+    },
+    "common/Globaldata.hh": {
+      "original": "7fae4a92ed3e72e343c6d7eea8f8e304c82ef64438444d36c39ed5395b13044d",
+      "experiment": "7fae4a92ed3e72e343c6d7eea8f8e304c82ef64438444d36c39ed5395b13044d"
+    },
+    "common/Stripe.cc": {
+      "original": "9f22ab009b908cba8cbe60a165cd2423ed2b7c158d4bde5b3cf022f153910499",
+      "experiment": "a966279e9894d160d2b54b97268128ea91995e402b10586cafd16e338d3a4ffe"
+    },
+    "common/Stripe.hh": {
+      "original": "78de58bbf0240c415949a4546d609f23aff784df4d343f2688f1ef6f9320a774",
+      "experiment": "fc5fbd2e39682abee0f3d0e462215a83fc9bf09aa022d7c190454e6e4ad99fb0"
+    },
+    "common/StripeStore.hh": {
+      "original": "f29ab1f04a2eb019ef2fdb1ac5062eb7cc70d5b9c3bc0f72884bba5a953b7387",
+      "experiment": "f29ab1f04a2eb019ef2fdb1ac5062eb7cc70d5b9c3bc0f72884bba5a953b7387"
+    },
+    "common/TradeoffPoints.cc": {
+      "original": "7535a02beee245447e43d7993b4734b26fb4248b948c8e9fdeec4eb7029f89cc",
+      "experiment": "7535a02beee245447e43d7993b4734b26fb4248b948c8e9fdeec4eb7029f89cc"
+    },
+    "common/TradeoffPoints.hh": {
+      "original": "e1ed3d5a436f4f094d06034a3bdcac89b2d7fd14ea497342a7bec0d1c8d1ba18",
+      "experiment": "e1ed3d5a436f4f094d06034a3bdcac89b2d7fd14ea497342a7bec0d1c8d1ba18"
+    },
+    "common/Worker.hh": {
+      "original": "aa51ec9fbf6d72344b0ea0617e581f56d7e12c91d493cb886925f313947da99b",
+      "experiment": "aa51ec9fbf6d72344b0ea0617e581f56d7e12c91d493cb886925f313947da99b"
+    },
+    "ec/BUTTERFLY.hh": {
+      "original": "43d97c7e75b99ff0e2e372bc06684ec7b277ec90c992ce9f6bd25144fca432d8",
+      "experiment": "43d97c7e75b99ff0e2e372bc06684ec7b277ec90c992ce9f6bd25144fca432d8"
+    },
+    "ec/Clay.cc": {
+      "original": "7142d963baf8befbe9a892150f411e83dba85754752054a4521e4cb55fc5189d",
+      "experiment": "6ac52ad729cb130a7c5d774198cacf50d07dfd435e542b5770e53036ee033d65"
+    },
+    "ec/Clay.hh": {
+      "original": "7e278bd5205f74f090c8141c417fda0e4b14a42ca333981f238a0b267e4dd62f",
+      "experiment": "7e278bd5205f74f090c8141c417fda0e4b14a42ca333981f238a0b267e4dd62f"
+    },
+    "ec/Computation.cc": {
+      "original": "52cf7190508661e936afc6140c22a3bb16432c544991d5f1c2629417ce37e736",
+      "experiment": "52cf7190508661e936afc6140c22a3bb16432c544991d5f1c2629417ce37e736"
+    },
+    "ec/Computation.hh": {
+      "original": "84bebf03644541dedff424f0ff8a00f8e1f5fbc5bc01359eec93d14ffb650a87",
+      "experiment": "84bebf03644541dedff424f0ff8a00f8e1f5fbc5bc01359eec93d14ffb650a87"
+    },
+    "ec/ECBase.cc": {
+      "original": "6c1ae8aa7ea4a3576cde40f94065c538d847eafc4ea6bbd1ebc1bdf8dc731d63",
+      "experiment": "6c1ae8aa7ea4a3576cde40f94065c538d847eafc4ea6bbd1ebc1bdf8dc731d63"
+    },
+    "ec/ECBase.hh": {
+      "original": "2abc41d0a5f65f85ed6a06ffb636a291502622c856cca717dd39821a65cd9b4d",
+      "experiment": "2abc41d0a5f65f85ed6a06ffb636a291502622c856cca717dd39821a65cd9b4d"
+    },
+    "ec/ECDAG.cc": {
+      "original": "0e0ada6d6c59f99b5e27434d3c51c503257a2f532b6f3a2aacce46abc5c563ab",
+      "experiment": "cd3bf2ce91856f024c0bf4334f9f920f502638ef5b967e74e6bfcba565ccbc19"
+    },
+    "ec/ECDAG.hh": {
+      "original": "dffac3d5c9d1d89cf142601f38f07ee8f3f6be46aec81727d1c3f7ba8ee80e63",
+      "experiment": "47b0ef9de68ba71458ca82f4cc6da2248d5e8918020b03c3328efffe98f4680b"
+    },
+    "ec/ECNode.cc": {
+      "original": "f5e0c43780b69d16090f6575aa59f475ea473d259e3bf1d7a8b4e8bc04d4d0e7",
+      "experiment": "f5e0c43780b69d16090f6575aa59f475ea473d259e3bf1d7a8b4e8bc04d4d0e7"
+    },
+    "ec/ECNode.hh": {
+      "original": "3f252352f26bfcfc636e758ca65a666089bc7c5093518b90d227820aafb5ac1d",
+      "experiment": "3f252352f26bfcfc636e758ca65a666089bc7c5093518b90d227820aafb5ac1d"
+    },
+    "ec/HHXORPlus.hh": {
+      "original": "d63de3b669a7a3b04a406095b0ee55e8cb61381478822a06e88aaa2dcce2d68a",
+      "experiment": "d63de3b669a7a3b04a406095b0ee55e8cb61381478822a06e88aaa2dcce2d68a"
+    },
+    "ec/NodeBatchTask.hh": {
+      "original": "f5401292231a33f85eb6ddb4120bcc406e4d817e09468105576ee6bdd78b4e5f",
+      "experiment": "f5401292231a33f85eb6ddb4120bcc406e4d817e09468105576ee6bdd78b4e5f"
+    },
+    "ec/RDP.hh": {
+      "original": "35c9de5cfec4daabeb957175c15a8ef105d55a899264641a6fa574a7a231ce92",
+      "experiment": "35c9de5cfec4daabeb957175c15a8ef105d55a899264641a6fa574a7a231ce92"
+    },
+    "ec/RSCONV.hh": {
+      "original": "c050edaedce7039c82385bc67ac13a71b8dd132a51519d1c4eb2ed339b81e082",
+      "experiment": "c050edaedce7039c82385bc67ac13a71b8dd132a51519d1c4eb2ed339b81e082"
+    },
+    "ec/RSPIPE.hh": {
+      "original": "829c5072f9d6ede64061c8adf50d72b563b655bcb8979d1238cc38081992f66f",
+      "experiment": "829c5072f9d6ede64061c8adf50d72b563b655bcb8979d1238cc38081992f66f"
+    },
+    "ec/Task.hh": {
+      "original": "941a7e47faeb58d0abe1c269a2e08728faba707dad9d80a1cf86270741eb4d02",
+      "experiment": "941a7e47faeb58d0abe1c269a2e08728faba707dad9d80a1cf86270741eb4d02"
+    },
+    "inc/include.hh": {
+      "original": "4230fc9441869ab2e7841ae4c5c832779a72a8ce5240efed388ead37da74e201",
+      "experiment": "4230fc9441869ab2e7841ae4c5c832779a72a8ce5240efed388ead37da74e201"
+    },
+    "protocol/AGCommand.hh": {
+      "original": "00eaddfba211d79c8c366ad921a916d7bd7b8f51097f2d2136a5949a60afcd22",
+      "experiment": "00eaddfba211d79c8c366ad921a916d7bd7b8f51097f2d2136a5949a60afcd22"
+    },
+    "sol/BalanceSolution.cc": {
+      "original": "2674e95d856ceb15c0b7df58734ede584f323329d2a1be05ea26e1697d8f1250",
+      "experiment": "2674e95d856ceb15c0b7df58734ede584f323329d2a1be05ea26e1697d8f1250"
+    },
+    "sol/BalanceSolution.hh": {
+      "original": "5252df45adee9f31ce037aff89a9fbb8af12faa1e0649682ed66ec664e451fce",
+      "experiment": "5252df45adee9f31ce037aff89a9fbb8af12faa1e0649682ed66ec664e451fce"
+    },
+    "sol/CentSolution.hh": {
+      "original": "f51fdc8b70f9a942e1a45c9186f01be68399c2c601960fed989c7268964acb75",
+      "experiment": "f51fdc8b70f9a942e1a45c9186f01be68399c2c601960fed989c7268964acb75"
+    },
+    "sol/FlowGraph.hh": {
+      "original": "9ec14f7ea19cfaf8d867ea30bc3b492afff3792b12605dbc661a5a590f6ec2ee",
+      "experiment": "9ec14f7ea19cfaf8d867ea30bc3b492afff3792b12605dbc661a5a590f6ec2ee"
+    },
+    "sol/OfflineSolution.hh": {
+      "original": "991fcbbb90c580ef50ff4c061f6baa54807870d3ba3180a1d104fc05505d3c48",
+      "experiment": "991fcbbb90c580ef50ff4c061f6baa54807870d3ba3180a1d104fc05505d3c48"
+    },
+    "sol/ParallelSolution.hh": {
+      "original": "cc915f5f4400b13d204a888befa5e052385b57bc85949fb8a90b9c65732fcbd9",
+      "experiment": "cc915f5f4400b13d204a888befa5e052385b57bc85949fb8a90b9c65732fcbd9"
+    },
+    "sol/RepairBatch.cc": {
+      "original": "b3cfb3efc760df23abf77c7150aad9534de47eeca5088d6e09a31bc75962d014",
+      "experiment": "b3cfb3efc760df23abf77c7150aad9534de47eeca5088d6e09a31bc75962d014"
+    },
+    "sol/RepairBatch.hh": {
+      "original": "bfc5ce4dea10cd6232e63dcd1aae1f1c5c9f39e6a5313aa77270bd60a585dfae",
+      "experiment": "bfc5ce4dea10cd6232e63dcd1aae1f1c5c9f39e6a5313aa77270bd60a585dfae"
+    },
+    "sol/SecSolution.hh": {
+      "original": "a32bd4baab68b9679d80d704c3f965d716bb854834b2ee15ba7c2a7a2ea26dc2",
+      "experiment": "a32bd4baab68b9679d80d704c3f965d716bb854834b2ee15ba7c2a7a2ea26dc2"
+    },
+    "sol/SolutionBase.cc": {
+      "original": "a0ff20b898ba94e1c2f4d8047490226b59731c267e22768c8d77c0c999c707da",
+      "experiment": "a0ff20b898ba94e1c2f4d8047490226b59731c267e22768c8d77c0c999c707da"
+    },
+    "sol/SolutionBase.hh": {
+      "original": "5db1d7dc1df85c7214d217bef2fd06953cda302f100effc5cde48257d0637ba6",
+      "experiment": "5db1d7dc1df85c7214d217bef2fd06953cda302f100effc5cde48257d0637ba6"
+    },
+    "util/BlockingQueue.hh": {
+      "original": "23c592533a1ba3f11d6b87f33a6b961c9c9f14057b8b3eebf50a3772abf25149",
+      "experiment": "23c592533a1ba3f11d6b87f33a6b961c9c9f14057b8b3eebf50a3772abf25149"
+    },
+    "util/DistUtil.cc": {
+      "original": "cc211d131aaafae69e3a00f4a41cce04a92a17577e76b1625a6d15ba5c0b3acd",
+      "experiment": "cc211d131aaafae69e3a00f4a41cce04a92a17577e76b1625a6d15ba5c0b3acd"
+    },
+    "util/DistUtil.hh": {
+      "original": "898a15cc35b1b6e179bab1d9ce94767bce6a365b944e7b748e98fdcb65b9bc13",
+      "experiment": "898a15cc35b1b6e179bab1d9ce94767bce6a365b944e7b748e98fdcb65b9bc13"
+    },
+    "util/KfsAttr.h": {
+      "original": "f3ebbfae2dcba2d10cf3c37ecfce952980ddb1dbab6cde2b9616d26e3b05da6f",
+      "experiment": "f3ebbfae2dcba2d10cf3c37ecfce952980ddb1dbab6cde2b9616d26e3b05da6f"
+    },
+    "util/KfsClient.h": {
+      "original": "40432f93195ac3672b9d3b0129cfa85e870fa1853155bd18248241df0d8d9e1f",
+      "experiment": "40432f93195ac3672b9d3b0129cfa85e870fa1853155bd18248241df0d8d9e1f"
+    },
+    "util/Logger.hh": {
+      "original": "02bd6e5fe0ba687b134cac739767d838eab266478b1e349f528ef32c2ea86072",
+      "experiment": "02bd6e5fe0ba687b134cac739767d838eab266478b1e349f528ef32c2ea86072"
+    },
+    "util/RedisUtil.hh": {
+      "original": "edeba7d4263975add1290caf1c3e048082016fcd50c203cb714a8f6d9060a02f",
+      "experiment": "edeba7d4263975add1290caf1c3e048082016fcd50c203cb714a8f6d9060a02f"
+    },
+    "util/galois.h": {
+      "original": "a1dc10ba791075b281b1477c7d33b3456a5b2da42dc1b12af84a5a918e9170bc",
+      "experiment": "a1dc10ba791075b281b1477c7d33b3456a5b2da42dc1b12af84a5a918e9170bc"
+    },
+    "util/hdfs.h": {
+      "original": "aedac73c05f857ad40c06a03755592501dde410128f375d40c1179b924c7585b",
+      "experiment": "aedac73c05f857ad40c06a03755592501dde410128f375d40c1179b924c7585b"
+    },
+    "util/jerasure.h": {
+      "original": "a6332be8149e5094b7bdafe50935d8d45922ff52188a6ced6c5b1ae4225041c9",
+      "experiment": "a6332be8149e5094b7bdafe50935d8d45922ff52188a6ced6c5b1ae4225041c9"
+    },
+    "util/kfsdecls.h": {
+      "original": "f376c560140a7a77d4b80d44bd1d89465f72d21704e0a1c8b147ad2c7c0f83da",
+      "experiment": "f376c560140a7a77d4b80d44bd1d89465f72d21704e0a1c8b147ad2c7c0f83da"
+    },
+    "util/kfstypes.h": {
+      "original": "43b9d1918bc47462b9703f228c895ce17801174e79abc11a079e194382e99d86",
+      "experiment": "43b9d1918bc47462b9703f228c895ce17801174e79abc11a079e194382e99d86"
+    },
+    "util/tinyxml2.cpp": {
+      "original": "cbcc6982ee63ad7ad75cd4513fbbc33644016345007faa92dc4d5cf23d17833c",
+      "experiment": "cbcc6982ee63ad7ad75cd4513fbbc33644016345007faa92dc4d5cf23d17833c"
+    },
+    "util/tinyxml2.h": {
+      "original": "86da58e0218b7b8afc892c336c632119aef48e7f487b6ab0ded9bcb59e96d4ec",
+      "experiment": "86da58e0218b7b8afc892c336c632119aef48e7f487b6ab0ded9bcb59e96d4ec"
+    }
+  },
+  "adaptations": "scripts/build.py:adapt",
+  "derived_from": {
+    "experiments/007_parallel_repair/scripts/graph.hh": "2d5a8e3dc740820e19dbb35e3bcc3aa8d44129174e701873ed5d4021c3ad739c",
+    "experiments/007_parallel_repair/scripts/wise.hh": "032231a780567e39dbdb2c6508725f69cf8e3f079094f1c4f3042ee4da3a24a9",
+    "experiments/007_parallel_repair/scripts/build.py": "fc5dc409ca98fd43f27c5936a3cc76ed5560e1f0849e087f3b971f0656fef622",
+    "experiments/007_parallel_repair/scripts/tcp.hh": "c3a089aa04b2c8ed237dfe1f7f49deb7806adc82d922b05840d795a7932069cf",
+    "experiments/006_wisecode/scripts/coefficients.hh": "54ff08507ed5220e05c8953700f1c4e67402eb6af37d52154ec10c5eb5f0519b",
+    "experiments/006_wisecode/scripts/coefficients.py": "e11252fd8550c960a12559ed664674aff5b19fced2710f8d77bd116498b0d224"
+  }
+}

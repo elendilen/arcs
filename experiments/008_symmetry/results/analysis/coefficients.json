@@ -1,0 +1,122 @@
+{
+  "gf_checks": 289,
+  "parameters": "lambda36 prefix",
+  "shapes": [
+    {
+      "n": 6,
+      "k": 4,
+      "m": 2,
+      "alpha": 8,
+      "all_erased_pairs_checked": 15
+    },
+    {
+      "n": 10,
+      "k": 8,
+      "m": 2,
+      "alpha": 8,
+      "all_erased_pairs_checked": 45
+    },
+    {
+      "n": 14,
+      "k": 10,
+      "m": 4,
+      "alpha": 64,
+      "template_width": 12,
+      "distinct_parameters": 56,
+      "checked_invertible_16x16_per_group": [
+        15,
+        1,
+        1
+      ],
+      "checked_invertible_16x16_total": 17,
+      "singular_in_accepted_candidate": 0,
+      "inter_group_cases_covered_by_theorems": 984,
+      "additional_256x256_spot_checks": 54
+    },
+    {
+      "n": 16,
+      "k": 12,
+      "m": 4,
+      "alpha": 64,
+      "template_width": 12,
+      "distinct_parameters": 64,
+      "checked_invertible_16x16_per_group": [
+        70,
+        1,
+        1
+      ],
+      "checked_invertible_16x16_total": 72,
+      "singular_in_accepted_candidate": 0,
+      "inter_group_cases_covered_by_theorems": 1748,
+      "additional_256x256_spot_checks": 54
+    },
+    {
+      "n": 20,
+      "k": 16,
+      "m": 4,
+      "alpha": 64,
+      "template_width": 12,
+      "distinct_parameters": 80,
+      "checked_invertible_16x16_per_group": [
+        70,
+        70,
+        1
+      ],
+      "checked_invertible_16x16_total": 141,
+      "singular_in_accepted_candidate": 0,
+      "inter_group_cases_covered_by_theorems": 4704,
+      "additional_256x256_spot_checks": 54
+    },
+    {
+      "n": 24,
+      "k": 20,
+      "m": 4,
+      "alpha": 64,
+      "template_width": 12,
+      "distinct_parameters": 96,
+      "checked_invertible_16x16_per_group": [
+        70,
+        70,
+        70
+      ],
+      "checked_invertible_16x16_total": 210,
+      "singular_in_accepted_candidate": 0,
+      "inter_group_cases_covered_by_theorems": 10416,
+      "additional_256x256_spot_checks": 54
+    },
+    {
+      "n": 28,
+      "k": 24,
+      "m": 4,
+      "alpha": 64,
+      "template_width": 12,
+      "distinct_parameters": 112,
+      "checked_invertible_16x16_per_group": [
+        495,
+        70,
+        70
+      ],
+      "checked_invertible_16x16_total": 635,
+      "singular_in_accepted_candidate": 0,
+      "inter_group_cases_covered_by_theorems": 19840,
+      "additional_256x256_spot_checks": 54
+    },
+    {
+      "n": 32,
+      "k": 28,
+      "m": 4,
+      "alpha": 64,
+      "template_width": 12,
+      "distinct_parameters": 128,
+      "checked_invertible_16x16_per_group": [
+        495,
+        495,
+        70
+      ],
+      "checked_invertible_16x16_total": 1060,
+      "singular_in_accepted_candidate": 0,
+      "inter_group_cases_covered_by_theorems": 34900,
+      "additional_256x256_spot_checks": 54
+    }
+  ]
+}
