@@ -31,7 +31,17 @@ python3 -B script/build_hyper_agents.py -j 4
 python3 -B script/run_hyper_agents.py verify --k 12 --lost 0 --block-mib 1 --work-dir build/runs/agents-check
 ```
 
-单块调度最高支持 32+4、每块 256 MiB。`--gbps 10` 按逻辑节点的收发方向分别限速，默认 `--gbps 0` 使用未限速的本机回环。执行 `build/hyper_agents/hyper_pacing_test` 可以校准两种条件下的传输速率。
+上述离线搜索入口最高支持 32+4、每块 256 MiB。`--gbps 10` 按逻辑节点的收发方向分别限速，默认 `--gbps 0` 使用未限速的本机回环。执行 `build/hyper_agents/hyper_pacing_test` 可以校准两种条件下的传输速率。
+
+## 运行分层多智能体调度
+
+同一请求内按批次反馈，支持每块至多 4 GiB。默认每个逻辑节点的收、发方向各限 10 Gbps，计算子包 16 KiB。先看[结构和内存条件](docs/HYPER_AGENTS.md)。
+
+```bash
+python3 -B script/build_hyper_team.py -j 6
+build/hyper_agents/hyper_team_test
+python3 -B script/run_hyper_team.py --k 20 --block-mib 256 --packet-kib 16 --work-dir build/runs/team-check
+```
 
 ## 运行 FIFO 集中式修复
 

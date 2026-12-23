@@ -1007,6 +1007,11 @@
       ]
     },
     {
+      "path": "metrics/hyper_team.py",
+      "sha256": "1a37550e5a4a2fddb8669078c6d48176b115e04f3993e018dbe3336fe5f90398",
+      "reuse": "new"
+    },
+    {
       "path": "metrics/hyper_trace.hh",
       "sha256": "72ae09c2d5d83a9c7d8da35cd00f055d834f7d45201bfd6b9541c91ab6c6d803",
       "reuse": "new"
@@ -1099,6 +1104,36 @@
       ]
     },
     {
+      "path": "scheduler/hyper/team.hh",
+      "sha256": "27e3cdfd875ab177d174eb3f82ebe25a2aa1c0156f5ba97e0e3b9bd19cf45684",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "experiments/008_symmetry/scripts/template.hh",
+          "sha256": "6c75eb37ec9ed1ffc86827153f618c471bc5b4fc936f099c6baecbc8d99d768f"
+        },
+        {
+          "path": "experiments/008_symmetry/scripts/plan.hh",
+          "sha256": "84bfce2d49265d1487c5b0fc550ba6e7c0c6997b267545757c3a5a3c83e95da5"
+        }
+      ]
+    },
+    {
+      "path": "scheduler/hyper/team_worker.hh",
+      "sha256": "3f98964729fb497277829f6b23d2f5158449078b4aab6c9f7998a98c6d26293e",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "experiments/008_symmetry/scripts/data.hh",
+          "sha256": "6a3fda401c1f870da57504cbdcd9f869b7f67a58f08fda91b4571512e2ea41f7"
+        },
+        {
+          "path": "experiments/008_symmetry/scripts/plan.hh",
+          "sha256": "84bfce2d49265d1487c5b0fc550ba6e7c0c6997b267545757c3a5a3c83e95da5"
+        }
+      ]
+    },
+    {
       "path": "scheduler/policy.cc",
       "sha256": "46b160afe497ba0d6352b3eb638943b546d72a24780b1b09610ed4fcfd1ac910",
       "reuse": "new"
@@ -1157,14 +1192,51 @@
       ]
     },
     {
+      "path": "script/build_hyper_team.py",
+      "sha256": "c4fe61a8b7f1f49979b49b524adfb3ed4498d05e76fda047a193cdb4536bc998",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "script/build_hyper_agents.py",
+          "sha256": "994510545fc68983be775a91cb36dff876ee4cc910e960220682ae02997a06c1"
+        }
+      ]
+    },
+    {
       "path": "script/check_sources.py",
-      "sha256": "2e045a24bda8eabc4d8973b47b8a54bf0d2295753562ec366875c427032ecf9c",
+      "sha256": "9f8f08d55351b417f5e3150c46a2a7bb08d02e660053f01938b28c5b941b596d",
       "reuse": "new"
     },
     {
       "path": "script/clay_tool.cc",
       "sha256": "3bc63c2080c01645ada102a10713d9edc301180832520b05a46eb9e47d8a41c6",
       "reuse": "new"
+    },
+    {
+      "path": "script/hyper_prepare.cc",
+      "sha256": "c35c7bdacbf68032ae531337de2b0ea679a42b73e04821e60d4135dc7849b092",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "experiments/008_symmetry/scripts/prepare.cc",
+          "sha256": "7da9831485c0f0bc1d728f8d3634e8e51b0a51933f6ddbd634238938c23ce152"
+        },
+        {
+          "path": "experiments/008_symmetry/scripts/encode.hh",
+          "sha256": "1d11258ecb9c5c2c50733da6ee98b44aa5285aec3e1e685b2cb187e22cea10ff"
+        }
+      ]
+    },
+    {
+      "path": "script/hyper_team.cc",
+      "sha256": "bbf449ec58e829f8ce047fcb35568e79e45f552aa7e4a478835852dd054ad255",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "experiments/008_symmetry/scripts/bench.cc",
+          "sha256": "2f488479fea69a77f5b983196231065ac06a4ea5d6937911c3daf73861183dca"
+        }
+      ]
     },
     {
       "path": "script/run_hyper_agents.py",
@@ -1178,6 +1250,17 @@
         {
           "path": "experiments/008_symmetry/scripts/prepare.cc",
           "sha256": "7da9831485c0f0bc1d728f8d3634e8e51b0a51933f6ddbd634238938c23ce152"
+        }
+      ]
+    },
+    {
+      "path": "script/run_hyper_team.py",
+      "sha256": "4a8c11ba17487072dd51161687889d6d27aca33c3c4700cb6bc00bbbf648f9cb",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "script/run_hyper_agents.py",
+          "sha256": "eee1c24f42e9bab1973112cc2d8e98e37fed4f2b30dd4c6d2a3740e94d7f9e89"
         }
       ]
     },
@@ -1232,6 +1315,17 @@
       "path": "test/hyper_placement_test.cc",
       "sha256": "dfe122617fecb5c623d892b83d1a2a7bfa7c4b32a18a29e478a829833112ae28",
       "reuse": "new"
+    },
+    {
+      "path": "test/hyper_team_test.cc",
+      "sha256": "43610ca25693c7cf5201d62e50ceff137756ce95c86e0063ee7a80fc494e11dc",
+      "reuse": "adapted",
+      "sources": [
+        {
+          "path": "experiments/008_symmetry/scripts/check.cc",
+          "sha256": "5ff2b6b86a37d58c6560b585998f4a03f7f05adec09ad67a6e0886270cb72b11"
+        }
+      ]
     },
     {
       "path": "test/protocol_test.cc",
