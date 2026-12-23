@@ -64,6 +64,7 @@ python3 script/validate_system.py --work-dir build/validation/my_acceptance
 - [实验 005 完整报告](experiments/005_hyperpararc/report.md)（[PDF](experiments/005_hyperpararc/report.pdf)）测量 HyperParaRC 在线分配子块计算的时间，附[调度占比图](experiments/005_hyperpararc/results/analysis/figures/scheduling_share.png)和[耗时分解图](experiments/005_hyperpararc/results/analysis/figures/repair_seconds.png)。
 - [实验 006 完整报告](experiments/006_wisecode/report.md)（[PDF](experiments/006_wisecode/report.pdf)）比较 WiseCode 独立复现与 Clay 在 20+4、32+4 的存储开销、单块写回时间与整节点吞吐。
 - [实验 007 完整报告](experiments/007_parallel_repair/report.md)（[PDF](experiments/007_parallel_repair/report.pdf)）比较 WiseCode 和 Clay + HyperParaRC 在线并行修复。含[单块与整节点对照](experiments/007_parallel_repair/results/analysis/figures/comparison.png)、[耗时分解](experiments/007_parallel_repair/results/analysis/figures/hyper_time.png)及[复现步骤](experiments/007_parallel_repair/PLAN.md)。
+- [实验 008 待审方案](experiments/008_symmetry/PLAN.md)（[PDF](experiments/008_symmetry/PLAN.pdf)）拟验证按修复面复用分工和只下发模板能否降低 HyperParaRC 的在线调度成本。尚未启动实验。
 
 工作代码的来源和补丁见 `source_manifest.json`。完整运行 `script/check_sources.py` 需要原开发环境的参考归档。新实验统一放在 `experiments/<编号>/`。
 
